@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>上海市重点部门关键人员任职时间轴与变动看板</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; padding: 0; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+    .chip-active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .tab-active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased flex flex-col h-full overflow-hidden">
+
+  <header class="shrink-0 bg-[var(--card)] border-b border-[var(--border)] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-xs shrink-0">任免</div>
+      <div class="min-w-0">
+        <h1 class="text-sm sm:text-base font-semibold truncate">上海市重点部门关键人员任职时间轴与变动看板</h1>
+        <p class="text-xs text-[var(--muted-foreground)] truncate">核验截至 2026-12-22 · 13 个核心机构 · 39 条公开任免记录（不含未核实编造数据）</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <input id="searchInput" type="text" placeholder="搜索姓名/部门/职务..."
+        class="w-40 sm:w-52 px-3 py-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+      <button id="exportCsvBtn" class="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] hover:bg-[var(--background)] whitespace-nowrap">导出 CSV</button>
+    </div>
+  </header>
+
+  <div class="shrink-0 bg-[var(--card)] border-b border-[var(--border)] px-4 flex flex-wrap items-center justify-between gap-2">
+    <nav class="flex items-center gap-5 shrink-0">
+      <button data-tab="timeline" class="tab-btn tab-active py-2.5 text-xs font-medium whitespace-nowrap">任职时间轴 (2023–2026)</button>
+      <button data-tab="table" class="tab-btn py-2.5 text-xs font-medium text-[var(--muted-foreground)] whitespace-nowrap">详细变动表 (<span id="countSpan">39</span>)</button>
+    </nav>
+    <div id="statusChips" class="flex items-center gap-1.5 py-1.5 overflow-x-auto"></div>
+  </div>
+
+  <!-- Summary KPIs -->
+  <div class="shrink-0 bg-[var(--background)] border-b border-[var(--border)] px-4 py-2 grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs" id="kpiBar"></div>
+
+  <main class="flex-1 min-h-0 overflow-auto p-4 bg-[var(--background)]">
+    <!-- Timeline View -->
+    <section id="view-timeline" class="max-w-5xl mx-auto space-y-4"></section>
+
+    <!-- Table View -->
+    <section id="view-table" class="hidden max-w-6xl mx-auto overflow-x-auto bg-[var(--card)] border border-[var(--border)] rounded-xl">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead class="bg-[var(--background)] border-b border-[var(--border)] text-[var(--muted-foreground)]">
+          <tr>
+            <th class="px-3 py-2.5 font-medium whitespace-nowrap">部门</th>
+            <th class="px-3 py-2.5 font-medium whitespace-nowrap">姓名</th>
+            <th class="px-3 py-2.5 font-medium whitespace-nowrap">职务</th>
+            <th class="px-3 py-2.5 font-medium whitespace-nowrap">开始时间</th>
+            <th class="px-3 py-2.5 font-medium whitespace-nowrap">结束时间</th>
+            <th class="px-3 py-2.5 font-medium whitespace-nowrap">状态</th>
+            <th class="px-3 py-2.5 font-medium min-w-[200px]">变动说明</th>
+            <th class="px-3 py-2.5 font-medium whitespace-nowrap">公开来源</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody" class="divide-y divide-[var(--border)]"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const RECORDS = [{"id":"ten_01","org_id":"zcbm_fgw","org_name":"市发改委","person":"顾军","role":"主任","start_date":"","end_date":"2026-03-31","status":"已卸任","change_note":"2026-03-31 市十六届人大常委会第29次会议决定免去","source":"解放日报/澎湃新闻 2026-03-31"},{"id":"ten_02","org_id":"zcbm_fgw","org_name":"市发改委","person":"刘健","role":"主任","start_date":"2026-03-31","end_date":"","status":"在任","change_note":"接替顾军；市十六届人大常委会第29次会议决定任命（兼市政府副秘书长）","source":"解放日报 2026-03-31"},{"id":"ten_03","org_id":"zcbm_fgw","org_name":"市发改委","person":"陈彦峰","role":"副主任","start_date":"2024-03-01","end_date":"","status":"在任","change_note":"市政府任免信息公布任命","source":"澎湃新闻 2024-03-01"},{"id":"ten_04","org_id":"zcbm_zjw","org_name":"市住建委","person":"胡广杰","role":"主任","start_date":"","end_date":"2024-12-31","status":"已卸任","change_note":"2024-12-31 市十六届人大常委会第18次会议决定免去","source":"界面新闻 2024-12-31"},{"id":"ten_05","org_id":"zcbm_zjw","org_name":"市住建委","person":"王桢","role":"主任","start_date":"2024-12-31","end_date":"","status":"在任","change_note":"接替胡广杰；市十六届人大常委会第18次会议决定任命","source":"解放日报/财联社 2024-12-31"},{"id":"ten_06","org_id":"zcbm_zjw","org_name":"市住建委","person":"洪继梁","role":"副主任","start_date":"2025-01-10","end_date":"","status":"在任","change_note":"上海市人民政府文件任命","source":"shanghai.gov.cn 2025-01-17"},{"id":"ten_07","org_id":"zcbm_gzj","org_name":"市规资局","person":"张玉鑫","role":"局长","start_date":"","end_date":"2026-11-20","status":"已卸任","change_note":"2026-11-20 市十六届人大常委会第35次会议决定免去","source":"解放日报/上观新闻 2026-11-20"},{"id":"ten_08","org_id":"zcbm_gzj","org_name":"市规资局","person":"孙珊","role":"局长","start_date":"2026-11-20","end_date":"","status":"在任","change_note":"接替张玉鑫；市十六届人大常委会第35次会议决定任命","source":"解放日报/澎湃新闻 2026-11-20"},{"id":"ten_09","org_id":"zcbm_gzj","org_name":"市规资局","person":"宋唯","role":"副局长","start_date":"2025-04-10","end_date":"","status":"在任","change_note":"市政府人事任免公开披露（公开报道日）","source":"解放日报 2025-04-10"},{"id":"ten_10","org_id":"zcbm_gzj","org_name":"市规资局","person":"李玉梅","role":"副局长（挂职）","start_date":"2025-10-14","end_date":"","status":"在任","change_note":"市政府通知挂职任命","source":"shanghai.gov.cn 2025-10-20"},{"id":"ten_11","org_id":"zcbm_czj","org_name":"市财政局","person":"王华杰","role":"局长","start_date":"","end_date":"2024-08-21","status":"已卸任","change_note":"2024-08-21 市十六届人大常委会决定免去","source":"界面新闻 2024-08-21"},{"id":"ten_12","org_id":"zcbm_czj","org_name":"市财政局","person":"王蔚静","role":"局长","start_date":"2024-08-21","end_date":"","status":"在任","change_note":"接替王华杰；市十六届人大常委会决定任命","source":"界面新闻 2024-08-21"},{"id":"ten_13","org_id":"zcbm_czj","org_name":"市财政局","person":"申红","role":"副局长","start_date":"2024-04-08","end_date":"","status":"在任","change_note":"上海市人民政府通知任命","source":"shanghai.gov.cn 2024-04-22"},{"id":"ten_14","org_id":"zcbm_czj","org_name":"市财政局","person":"沈洁","role":"副局长","start_date":"2024-12-05","end_date":"","status":"在任","change_note":"上海市人民政府通知任命","source":"shanghai.gov.cn 2024-12-16"},{"id":"ten_15","org_id":"ts_gzw","org_name":"市国资委","person":"贺青","role":"党委书记、主任","start_date":"2023-11","end_date":"2026-07-06","status":"跨岗升任","change_note":"2026-03 升任上海市副市长，兼任市国资委主任至 2026-07-06","source":"证券时报/中国经济网 2026-07-06"},{"id":"ten_16","org_id":"ts_gzw","org_name":"市国资委","person":"周小全","role":"党委书记、主任","start_date":"2026-07-06","end_date":"","status":"在任","change_note":"接替贺青；2026-07-06 市国资委系统干部大会宣布","source":"gzw.sh.gov.cn/中国经济网 2026-07-06"},{"id":"ten_17","org_id":"zcbm_jtw","org_name":"市交通委","person":"于福林","role":"主任","start_date":"","end_date":"2025-11-26","status":"已卸任","change_note":"2025-11-26 市十六届人大常委会第25次会议决定免去","source":"中国交通新闻网 2025-11-28"},{"id":"ten_18","org_id":"zcbm_jtw","org_name":"市交通委","person":"肖辉","role":"副主任","start_date":"2025-02","end_date":"2025-11-26","status":"跨岗升任","change_note":"原青浦区副区长；2025-11 升任市交通委主任","source":"zgjtqx.org.cn 2025-11-27"},{"id":"ten_19","org_id":"zcbm_jtw","org_name":"市交通委","person":"肖辉","role":"党组书记、主任","start_date":"2025-11-26","end_date":"","status":"在任","change_note":"接替于福林；市十六届人大常委会第25次会议决定任命","source":"解放日报 2025-11-26"},{"id":"ten_20","org_id":"zcbm_sjj","org_name":"市审计局","person":"刘向民","role":"局长","start_date":"2020-10-27","end_date":"2026-11-20","status":"已卸任","change_note":"2026-11-20 市十六届人大常委会第35次会议决定免去（公开信息暂未见继任者）","source":"澎湃新闻 2020-10-27 / 凤凰网 2026-11-20"},{"id":"ten_21","org_id":"zcbm_sjj","org_name":"市审计局","person":"杜娟","role":"副局长","start_date":"2025-04-25","end_date":"2026-10-19","status":"已卸任","change_note":"2026-10-19 市政府发布免去通知","source":"shanghai.gov.cn 2025-05-22 / 澎湃新闻 2026-10-19"},{"id":"ten_22","org_id":"zcbm_sjj","org_name":"市审计局","person":"薛波","role":"副局长（挂职）","start_date":"2026-10-26","end_date":"","status":"在任","change_note":"市政府通知挂职任命","source":"shanghai.gov.cn 2026-11-06"},{"id":"ten_23","org_id":"zcbm_sjj2","org_name":"市数据局","person":"徐惠丽","role":"局长（首任）","start_date":"2024-01-18","end_date":"","status":"已卸任(截止待补)","change_note":"2024-01-18 首任任命；后续由邵军接任，具体卸任日期未在本次检索结果明确","source":"财联社/中国经济网 2024-01-18"},{"id":"ten_24","org_id":"zcbm_sjj2","org_name":"市数据局","person":"邵军","role":"局长","start_date":"","end_date":"2026-11-20","status":"跨部门调任","change_note":"2026-11-20 免去市数据局局长职务，同日转任市科委主任","source":"中国经济网/解放日报 2026-11-20"},{"id":"ten_25","org_id":"zcbm_sjj2","org_name":"市数据局","person":"钱晓","role":"副局长","start_date":"2025-04-11","end_date":"","status":"在任","change_note":"市政府通知任命","source":"shanghai.gov.cn 2025-04-25"},{"id":"ten_26","org_id":"zcbm_sjj2","org_name":"市数据局","person":"翁轶丛","role":"副局长","start_date":"2025-04-11","end_date":"","status":"在任","change_note":"市政府通知任命","source":"shanghai.gov.cn 2025-04-25"},{"id":"ten_27","org_id":"zcbm_kw","org_name":"市科委","person":"骆大进","role":"主任","start_date":"","end_date":"2026-11-20","status":"跨部门调任","change_note":"2026-11-20 免去市科委主任职务，转任浦东新区区委副书记、区政府党组书记","source":"上观新闻/国际金融报 2026-11-20"},{"id":"ten_28","org_id":"zcbm_kw","org_name":"市科委","person":"邵军","role":"主任","start_date":"2026-11-20","end_date":"","status":"在任","change_note":"接替骆大进；由市数据局局长转任","source":"解放日报/国际金融报 2026-11-20"},{"id":"ten_29","org_id":"zcbm_scjg","org_name":"市市场监管局","person":"李泽龙","role":"局长","start_date":"2026-01-30","end_date":"","status":"在任","change_note":"市十六届人大常委会第28次会议决定任命","source":"解放日报/界面新闻 2026-01-30"},{"id":"ten_30","org_id":"zcbm_scjg","org_name":"市市场监管局","person":"崔浩","role":"副局长（兼市药监局局长）","start_date":"2026-10-19","end_date":"","status":"在任","change_note":"2026-10-19 公开任免，同时任命为市药品监督管理局局长","source":"澎湃新闻 2026-10-19"},{"id":"ten_31","org_id":"zcbm_jxw","org_name":"市经信委","person":"张英","role":"主任","start_date":"2023-11-23","end_date":"2025-09-25","status":"已卸任","change_note":"2025-09-25 市十六届人大常委会第24次会议决定免去","source":"中国经济网/人民网 2025-09-26"},{"id":"ten_32","org_id":"zcbm_jxw","org_name":"市经信委","person":"潘焱","role":"副主任","start_date":"2025-09-18","end_date":"","status":"在任","change_note":"市政府通知任命","source":"shanghai.gov.cn 2025-09-26"},{"id":"ten_33","org_id":"zcbm_jxw","org_name":"市经信委","person":"葛东波","role":"副主任","start_date":"","end_date":"2026-10-19","status":"已卸任","change_note":"2026-10-19 市政府发布免去通知","source":"上观新闻 2026-10-20"},{"id":"ten_34","org_id":"zcbm_jxw","org_name":"市经信委","person":"俞文杰","role":"副主任（挂职）","start_date":"2026-05-22","end_date":"","status":"在任","change_note":"市政府通知挂职任命","source":"shanghai.gov.cn 2026-05-27"},{"id":"ten_35","org_id":"zcbm_jxw","org_name":"市经信委","person":"裘薇","role":"副主任","start_date":"2026-11-20","end_date":"","status":"在任","change_note":"市政府通知任命","source":"shanghai.gov.cn / 解放日报 2026-11-21"},{"id":"ten_36","org_id":"soe_cit_ct","org_name":"市城投集团","person":"蒋曙杰","role":"党委书记、董事长","start_date":"","end_date":"2025-09-26","status":"被查免职","change_note":"2025-08-18 通报接受审查调查；2025-09-26 市政府免职（后双开）","source":"财新网 2025-08-18 / 北京日报 2025-09-26"},{"id":"ten_37","org_id":"soe_cit_ct","org_name":"市城投集团","person":"杭迎伟","role":"董事长","start_date":"2025-12","end_date":"","status":"在任","change_note":"沪府任〔2025〕135号，上交所债券公告披露变动","source":"上交所公告 2025-12-16"},{"id":"ten_38","org_id":"soe_cit_ct","org_name":"市城投集团","person":"宋博","role":"总裁","start_date":"2025-12-12","end_date":"","status":"在任","change_note":"2025-12-12 公开人事任免报道","source":"大河财立方 2025-12-12"},{"id":"ten_39","org_id":"sw_jrb","org_name":"市委金融办","person":"李俊杰","role":"常务副主任（兼地方金融监管局长）","start_date":"2026-07-05","end_date":"","status":"在任","change_note":"2026-07-05 市委金融办领导班子宣布会","source":"中国经济网 2026-07-06"}];
+
+    const STATUSES = ["ALL", "在任", "已卸任", "跨部门调任", "跨岗升任", "被查免职"];
+    const state = { tab: "timeline", status: "ALL", search: "" };
+
+    const MIN_MS = new Date("2023-01-01").getTime();
+    const MAX_MS = new Date("2026-12-31").getTime();
+    const SPAN = MAX_MS - MIN_MS;
+
+    function toMs(str, isEnd) {
+      if (!str) return isEnd ? new Date("2026-12-22").getTime() : MIN_MS;
+      const parts = str.split("-");
+      const y = parts[0], m = parts[1] || "01", d = parts[2] || (isEnd ? "28" : "01");
+      return new Date(`${y}-${m}-${d}`).getTime();
+    }
+
+    function pct(ms) {
+      return Math.max(0, Math.min(100, ((ms - MIN_MS) / SPAN) * 100));
+    }
+
+    function statusColor(s) {
+      if (s === "在任") return "var(--success)";
+      if (s === "被查免职") return "var(--error)";
+      if (s === "跨部门调任" || s === "跨岗升任") return "var(--warning)";
+      return "var(--muted-foreground)";
+    }
+
+    function filtered() {
+      return RECORDS.filter(r => {
+        if (state.status !== "ALL") {
+          if (state.status === "已卸任" && !r.status.startsWith("已卸任")) return false;
+          else if (state.status !== "已卸任" && r.status !== state.status) return false;
+        }
+        if (state.search) {
+          const q = state.search.toLowerCase();
+          if (!`${r.org_name} ${r.person} ${r.role} ${r.change_note} ${r.status}`.toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderKPIs() {
+      const counts = {
+        "在任": RECORDS.filter(r => r.status === "在任").length,
+        "已卸任": RECORDS.filter(r => r.status.startsWith("已卸任")).length,
+        "跨部门调任": RECORDS.filter(r => r.status === "跨部门调任").length,
+        "跨岗升任": RECORDS.filter(r => r.status === "跨岗升任").length,
+        "被查免职": RECORDS.filter(r => r.status === "被查免职").length
+      };
+      const items = [
+        ["在任（已核验）", counts["在任"], "var(--success)"],
+        ["已卸任/免职", counts["已卸任"], "var(--muted-foreground)"],
+        ["跨部门调任", counts["跨部门调任"], "var(--warning)"],
+        ["跨岗升任", counts["跨岗升任"], "var(--primary)"],
+        ["被查免职", counts["被查免职"], "var(--error)"]
+      ];
+      document.getElementById("kpiBar").innerHTML = items.map(([label, val, col]) => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-1.5 flex items-center justify-between">
+          <span class="text-[var(--muted-foreground)]">${label}</span>
+          <span class="font-semibold font-mono tabular-nums" style="color:${col}">${val}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderChips() {
+      const el = document.getElementById("statusChips");
+      el.innerHTML = STATUSES.map(s => `
+        <button data-st="${s}" class="st-chip px-2 py-1 rounded text-xs border border-[var(--border)] whitespace-nowrap ${state.status === s ? 'chip-active' : 'bg-[var(--background)] text-[var(--muted-foreground)]'}">${s === 'ALL' ? '全部' : s}</button>
+      `).join("");
+      el.querySelectorAll(".st-chip").forEach(b => b.onclick = () => { state.status = b.dataset.st; renderAll(); });
+    }
+
+    function renderTimeline() {
+      const list = filtered();
+      const grouped = new Map();
+      list.forEach(r => {
+        if (!grouped.has(r.org_name)) grouped.set(r.org_name, []);
+        grouped.get(r.org_name).push(r);
+      });
+
+      const years = [2023, 2024, 2025, 2026];
+      const headerHtml = `
+        <div class="flex items-center text-[11px] text-[var(--muted-foreground)] pb-1 px-3">
+          <div class="w-40 sm:w-48 shrink-0 font-medium">姓名 · 职务</div>
+          <div class="flex-1 relative h-4 border-b border-[var(--border)]">
+            ${years.map(y => `<span class="absolute top-0" style="left:${pct(new Date(y+'-01-01').getTime())}%">${y}</span>`).join("")}
+            <span class="absolute top-0 right-0">2026-12</span>
+          </div>
+        </div>
+      `;
+
+      let html = "";
+      grouped.forEach((rows, org) => {
+        html += `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+            <div class="px-3 py-2 bg-[var(--background)]/60 border-b border-[var(--border)] flex items-center justify-between">
+              <span class="text-xs font-semibold">${org}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">${rows.length} 条记录</span>
+            </div>
+            ${headerHtml}
+            <div class="divide-y divide-[var(--border)]/60">
+              ${rows.map(r => {
+                const startKnown = !!r.start_date;
+                const endKnown = !!r.end_date;
+                const left = pct(toMs(r.start_date, false));
+                const right = pct(toMs(r.end_date, true));
+                const width = Math.max(2.5, right - left);
+                const col = statusColor(r.status);
+                const labelDate = `${r.start_date || '起始未披露'} → ${r.end_date || (r.status === '在任' ? '至今' : '截止待补')}`;
+                return `
+                  <div class="px-3 py-2.5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-0 hover:bg-[var(--background)]/40 transition">
+                    <div class="w-full sm:w-48 shrink-0 pr-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-medium">${r.person}</span>
+                        <span class="text-[11px] px-1.5 py-0.2 rounded border" style="color:${col};border-color:${col}44;background:${col}14">${r.status}</span>
+                      </div>
+                      <div class="text-[11px] text-[var(--muted-foreground)] truncate">${r.role}</div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="relative h-5 rounded bg-[var(--background)] border border-[var(--border)]/60 overflow-hidden">
+                        <div class="absolute inset-y-0.5 rounded-sm transition-all"
+                          title="${r.change_note}（来源：${r.source}）"
+                          style="left:${left}%;width:${width}%;background:${col};opacity:${startKnown ? 0.9 : 0.45};${!startKnown ? 'border-left:2px dashed var(--foreground);' : ''}">
+                        </div>
+                      </div>
+                      <div class="flex flex-wrap items-center justify-between gap-2 mt-1 text-[11px] text-[var(--muted-foreground)]">
+                        <span class="font-mono">${labelDate}</span>
+                        <span class="truncate max-w-full sm:max-w-[65%]">${r.change_note}</span>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById("view-timeline").innerHTML = html || `<p class="text-xs text-[var(--muted-foreground)] py-10 text-center">无匹配记录</p>`;
+    }
+
+    function renderTable() {
+      const list = filtered();
+      document.getElementById("tableBody").innerHTML = list.map(r => {
+        const col = statusColor(r.status);
+        return `
+          <tr class="hover:bg-[var(--background)]/50">
+            <td class="px-3 py-2 font-medium whitespace-nowrap">${r.org_name}</td>
+            <td class="px-3 py-2 font-medium whitespace-nowrap">${r.person}</td>
+            <td class="px-3 py-2 whitespace-nowrap">${r.role}</td>
+            <td class="px-3 py-2 font-mono whitespace-nowrap text-[var(--muted-foreground)]">${r.start_date || '待补/未披露'}</td>
+            <td class="px-3 py-2 font-mono whitespace-nowrap text-[var(--muted-foreground)]">${r.end_date || (r.status === '在任' ? '至今' : '待补')}</td>
+            <td class="px-3 py-2 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded text-[11px]" style="color:${col};background:${col}18">${r.status}</span></td>
+            <td class="px-3 py-2 text-[var(--muted-foreground)]">${r.change_note}</td>
+            <td class="px-3 py-2 text-[var(--muted-foreground)] whitespace-nowrap">${r.source}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      document.getElementById("countSpan").textContent = filtered().length;
+      renderChips();
+      if (state.tab === "timeline") renderTimeline();
+      else renderTable();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.onclick = () => {
+      state.tab = btn.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("tab-active", b === btn);
+        b.classList.toggle("text-[var(--muted-foreground)]", b !== btn);
+      });
+      document.getElementById("view-timeline").classList.toggle("hidden", state.tab !== "timeline");
+      document.getElementById("view-table").classList.toggle("hidden", state.tab !== "table");
+      renderAll();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value.trim();
+      renderAll();
+    });
+
+    document.getElementById("exportCsvBtn").onclick = () => {
+      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = [["id","机构ID","机构简称","姓名","职务","开始日期","结束日期","状态","变动说明","公开来源"]];
+      filtered().forEach(r => rows.push([r.id, r.org_id, r.org_name, r.person, r.role, r.start_date || "待补/未披露", r.end_date || (r.status==="在任"?"至今":"待补"), r.status, r.change_note, r.source]));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["\uFEFF" + rows.map(r => r.map(esc).join(",")).join("\n")], { type: "text/csv" }));
+      a.download = "shanghai_tenure_records.csv";
+      a.click();
+    };
+
+    renderKPIs();
+    renderAll();
+  </script>
+</body>
+</html>
