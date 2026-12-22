@@ -1,10 +1,14 @@
 import json
 import csv
 from collections import Counter
+from pathlib import Path
 
-V2_JSON = "/home/antigravity/shanghai_org/shanghai_full_graph_v2.json"
-OUT_JSON = "/home/antigravity/shanghai_org/shanghai_230_top_leaders_master.json"
-OUT_CSV = "/home/antigravity/shanghai_org/shanghai_230_top_leaders_master.csv"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data"
+
+V2_JSON = DATA_DIR / "shanghai_full_graph_v2.json"
+OUT_JSON = DATA_DIR / "shanghai_230_top_leaders_master.json"
+OUT_CSV = DATA_DIR / "shanghai_230_top_leaders_master.csv"
 
 with open(V2_JSON, "r", encoding="utf-8") as f:
     v2 = json.load(f)

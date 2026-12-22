@@ -1,9 +1,13 @@
 import json
 import csv
 from collections import Counter
+from pathlib import Path
 
-OUT_JSON = "/home/antigravity/shanghai_org/shanghai_tenure_records.json"
-OUT_CSV = "/home/antigravity/shanghai_org/shanghai_tenure_records.csv"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data"
+
+OUT_JSON = DATA_DIR / "shanghai_tenure_records.json"
+OUT_CSV = DATA_DIR / "shanghai_tenure_records.csv"
 
 records = [
     # 市发改委

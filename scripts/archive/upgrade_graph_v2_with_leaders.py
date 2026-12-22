@@ -1,8 +1,10 @@
 import json
 import re
+from pathlib import Path
 
-HTML_PATH = "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c0225464-fea0-4c1a-9d69-eac691622796/shanghai_org_graph_v2.html"
-MASTER_PATH = "/home/antigravity/shanghai_org/shanghai_230_top_leaders_master.json"
+ROOT_DIR = Path(__file__).resolve().parent.parent.parent
+HTML_PATH = ROOT_DIR / "docs" / "shanghai_org_graph_v2.html"
+MASTER_PATH = ROOT_DIR / "data" / "shanghai_230_top_leaders_master.json"
 
 with open(MASTER_PATH, "r", encoding="utf-8") as f:
     master = json.load(f)

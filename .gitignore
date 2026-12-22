@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Temporary / Editor files
+*.swp
+*.swo
+.vscode/
+.idea/

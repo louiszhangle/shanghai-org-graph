@@ -3,9 +3,11 @@
 import json
 import re
 from collections import Counter
+from pathlib import Path
 
-MASTER_JSON = "/home/antigravity/shanghai_org/shanghai_230_top_leaders_master.json"
-HTML_PATH = "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c0225464-fea0-4c1a-9d69-eac691622796/shanghai_org_graph_v2.html"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+MASTER_JSON = ROOT_DIR / "data" / "shanghai_230_top_leaders_master.json"
+HTML_PATH = ROOT_DIR / "docs" / "shanghai_org_graph_v2.html"
 
 with open(MASTER_JSON, encoding="utf-8") as f:
     master = json.load(f)
