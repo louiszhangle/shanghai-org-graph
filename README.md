@@ -46,6 +46,7 @@ shanghai-org-graph/
 │   ├── shanghai_230_top_leaders_master.csv    # 一把手总表 CSV（便于 Excel 直接打开）
 │   ├── shanghai_tenure_records.json           # 历史任期记录（顶层键：metadata, records）
 │   ├── shanghai_tenure_records.csv            # 历史任期记录 CSV
+│   ├── shanghai_org_graph.db                  # 统一 SQLite 数据库（6 表 + 5 分析视图）
 │   └── archive/                               # v1 历史归档数据
 │       ├── shanghai_municipal_orgs.json
 │       ├── shanghai_municipal_orgs.csv
@@ -55,6 +56,8 @@ shanghai-org-graph/
 │   ├── build_230_leaders_master.py            # 一把手总表唯一真源脚本
 │   ├── build_tenure_data.py                   # 生成 39 条历史任期记录
 │   ├── sync_leaders_to_graph_v2.py            # 幂等同步脚本：刷新一把手字段与计数进 v2 HTML
+│   ├── build_sqlite_db.py                     # 幂等构建统一 SQLite 数据库（含外键校验）
+│   ├── query_graph.py                         # 只读多跳图谱与任免查询 CLI 工具
 │   └── archive/
 │       └── upgrade_graph_v2_with_leaders.py   # 一次性 UI 升级脚本（已执行，勿重复运行）
 └── docs/                                      # 交互式可视化产物（可直接托管于 GitHub Pages）
@@ -87,6 +90,25 @@ python3 scripts/build_tenure_data.py
 
 # 4. 将最新一把手总表幂等同步进 docs/shanghai_org_graph_v2.html
 python3 scripts/sync_leaders_to_graph_v2.py
+
+# 5. 原子重建统一 SQLite 数据库（data/shanghai_org_graph.db）
+python3 scripts/build_sqlite_db.py
+```
+
+## SQLite 统一存储与多跳查询
+
+`data/shanghai_org_graph.db` 整合了图谱节点、关系边、风险标签、230 机构一把手总表与历史任期记录（共 6 张基础表：`metadata`、`nodes`、`node_tags`、`edges`、`leaders`、`tenure_records`），并预置 5 个分析视图（`v_org_leaders`、`v_vacant_or_changed_orgs`、`v_category_coverage`、`v_project_approval_chains`、`v_cross_org_person_moves`）。
+
+可通过零依赖只读 CLI 直接查询（支持 `--json` 输出）：
+
+```bash
+python3 scripts/query_graph.py summary                      # 数据库总览与分类覆盖率
+python3 scripts/query_graph.py vacant                       # 查看 11 个原任已免/待补继任机构
+python3 scripts/query_graph.py search 城投                  # 检索机构、一把手与监督关注点
+python3 scripts/query_graph.py chain proj_01                # 穿透项目审批、拨付、审计链及责任机构一把手
+python3 scripts/query_graph.py neighbors proj_01 --hops 2   # 多跳关系穿透（1–4 跳）
+python3 scripts/query_graph.py person 邵军                  # 追踪个人现任与历史跨部门调任轨迹
+python3 scripts/query_graph.py sql "SELECT * FROM v_cross_org_person_moves"
 ```
 
 ### 字段约定
@@ -96,4 +118,4 @@ python3 scripts/sync_leaders_to_graph_v2.py
 
 ## 后续路线图
 
-详见 [HANDOFF.md](./HANDOFF.md)，主要包括：剩余 30 个长尾节点补采、统一存储层（SQLite / Neo4j）、将一把手总表任职时间并入甘特图、合规异常分析规则引擎，以及接入公开政府采购/交易中心真实项目数据。
+详见 [HANDOFF.md](./HANDOFF.md)，主要包括：剩余 30 个长尾节点补采、将一把手总表任职时间并入甘特图、合规异常分析规则引擎，以及接入公开政府采购/交易中心真实项目数据。
