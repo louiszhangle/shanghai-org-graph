@@ -78,8 +78,8 @@ def main() -> None:
     conn.execute("PRAGMA foreign_keys = ON;")
     cur = conn.cursor()
 
-    # Clear previously generated auto city ties (idempotent rebuild) while keeping ALL Yangpu manual/deep ties untouched!
-    cur.execute("DELETE FROM person_ties_public WHERE tie_id LIKE 'tie_city_%'")
+    # Clear previously generated auto city ties ONLY (tie_city_0001..9999) while keeping ALL manual/deep ties (incl. tie_city_w2_*) untouched!
+    cur.execute("DELETE FROM person_ties_public WHERE tie_id GLOB 'tie_city_[0-9][0-9][0-9][0-9]'")
 
     # Load existing Yangpu/manual pairs to avoid redundant duplicates
     existing_pairs: set[tuple[str, str, str]] = set()
