@@ -49,6 +49,23 @@ VACANT_FORMER_LEADERS = {
     "d_hp_gzw": ("沈丹娜", "党委书记、主任", "2025-02", "month", "跨岗升任", "内部提拔", "原主任沈丹娜 2025-02 升任黄浦区副区长"),
 }
 
+# Verified predecessor tenures explicitly cited in master registry (e.g. "接替杭迎伟")
+# Tuple: (full_name, org_id, role, end_date, end_precision, status, move_type, change_note, source)
+VERIFIED_PREDECESSORS = [
+    (
+        "杭迎伟",
+        "soe_ind_jg",
+        "党委书记、董事长",
+        "2025-12",
+        "month",
+        "跨部门调任",
+        "平级跨部门",
+        "原上海建工集团党委书记、董事长，2025-12 调任上海城投集团党委书记、董事长（由蒋曙杰接替）",
+        "上海建工/上海城投官网及 230 机构一把手总表（接替杭迎伟）",
+    ),
+]
+
+
 
 def map_sector(category: str) -> str:
     if category == "司法机关":
@@ -290,6 +307,33 @@ def main() -> None:
             }
             p["career_history"].append(rec)
             career_dedup.add((pkey, org_id, title, "在任"))
+
+    # 2b. Add verified predecessors cited in master registry
+    for fname, org_id, frole, f_end, f_eprec, f_status, f_move, f_note, f_src in VERIFIED_PREDECESSORS:
+        node = nodes_by_id[org_id]
+        p = ensure_person(fname, org_id, fname, f_src, node.get("admin_rank"))
+        pkey = get_person_key(fname, org_id)
+        if (pkey, org_id, frole, f_status) not in career_dedup:
+            p["career_history"].append({
+                "org_id": org_id,
+                "org_name_raw": node["name"],
+                "org_sector": map_sector(node["category"]),
+                "role": frole,
+                "role_level": node.get("admin_rank"),
+                "is_top_leader": True,
+                "start_date": None,
+                "start_precision": "unknown",
+                "end_date": f_end,
+                "end_precision": f_eprec,
+                "tenure_status": f_status,
+                "move_type": f_move,
+                "change_note": f_note,
+                "source": f_src,
+                "source_url": None,
+                "verified_as_of": AS_OF_DATE,
+                "legacy_tenure_id": None,
+            })
+            career_dedup.add((pkey, org_id, frole, f_status))
 
     # 3. Sort career histories chronologically, assign move_type, person_status, and deterministic IDs
     persons_out = []

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build unified SQLite storage layer (data/shanghai_org_graph.db) from Phase 1 + Phase 2 JSON sources.
+"""Build unified SQLite storage layer (data/shanghai_org_graph.db) from Phase 1 + Phase 2 + Phase 3 JSON sources.
 
 Idempotent: builds into a temporary file, validates foreign keys and row counts,
 then atomically replaces data/shanghai_org_graph.db.
@@ -18,6 +18,8 @@ LEADERS_JSON = DATA_DIR / "shanghai_230_top_leaders_master.json"
 TENURE_JSON = DATA_DIR / "shanghai_tenure_records.json"
 PERSONS_JSON = DATA_DIR / "shanghai_persons_career.json"
 PHASE2_SQL = SCHEMA_DIR / "phase2_migration.sql"
+PHASE3_JSON = DATA_DIR / "shanghai_phase3_procurements.json"
+PHASE3_SQL = SCHEMA_DIR / "phase3_migration.sql"
 
 DB_PATH = DATA_DIR / "shanghai_org_graph.db"
 TMP_DB_PATH = DATA_DIR / "shanghai_org_graph.db.tmp"
@@ -214,6 +216,7 @@ def build_db() -> None:
     leaders = json.loads(LEADERS_JSON.read_text(encoding="utf-8"))
     tenure = json.loads(TENURE_JSON.read_text(encoding="utf-8"))
     persons_data = json.loads(PERSONS_JSON.read_text(encoding="utf-8")) if PERSONS_JSON.exists() else None
+    phase3_data = json.loads(PHASE3_JSON.read_text(encoding="utf-8")) if PHASE3_JSON.exists() else None
 
     if TMP_DB_PATH.exists():
         TMP_DB_PATH.unlink()
@@ -223,6 +226,8 @@ def build_db() -> None:
         conn.executescript(SCHEMA_SQL)
         if PHASE2_SQL.exists():
             conn.executescript(PHASE2_SQL.read_text(encoding="utf-8"))
+        if PHASE3_SQL.exists():
+            conn.executescript(PHASE3_SQL.read_text(encoding="utf-8"))
 
         # 1. Metadata
         meta_rows = [
@@ -260,6 +265,17 @@ def build_db() -> None:
                     persons_data["metadata"].get("schema_version"),
                     persons_data["metadata"].get("note"),
                     json.dumps(persons_data["metadata"], ensure_ascii=False),
+                )
+            )
+        if phase3_data:
+            meta_rows.append(
+                (
+                    "phase3_procurements",
+                    phase3_data["metadata"].get("title"),
+                    phase3_data["metadata"].get("as_of_date"),
+                    phase3_data["metadata"].get("schema_version"),
+                    phase3_data["metadata"].get("compliance_boundary"),
+                    json.dumps(phase3_data["metadata"], ensure_ascii=False),
                 )
             )
         conn.executemany(
@@ -462,13 +478,106 @@ def build_db() -> None:
                 edu_rows,
             )
 
+        # 7. Phase 3: Companies, Company Links, Real Procurements, Procurement Bidders
+        comp_rows, clink_rows, proc_rows, bidder_rows = [], [], [], []
+        if phase3_data:
+            for c in phase3_data.get("companies") or []:
+                comp_rows.append(
+                    (
+                        c["company_id"],
+                        c["full_name"],
+                        c["short_name"],
+                        c.get("stock_code"),
+                        c["company_type"],
+                        c.get("ultimate_parent"),
+                        c.get("linked_org_id"),
+                        c["source"],
+                    )
+                )
+            for lk in phase3_data.get("company_links") or []:
+                clink_rows.append(
+                    (
+                        lk["link_id"],
+                        lk["source_company_id"],
+                        lk["target_company_id"],
+                        lk["link_type"],
+                        lk.get("ownership_pct"),
+                        lk["source"],
+                    )
+                )
+            for pr in phase3_data.get("procurements") or []:
+                proc_rows.append(
+                    (
+                        pr["proc_id"],
+                        pr["project_name"],
+                        pr.get("project_code"),
+                        pr.get("lot_group"),
+                        pr["owner_org_id"],
+                        pr["owner_entity_raw"],
+                        pr.get("district_org_id"),
+                        pr.get("agency_company_id"),
+                        pr.get("procurement_method", "公开招标"),
+                        pr.get("amount_wan_rmb"),
+                        pr["award_date"],
+                        pr.get("status", "已中标"),
+                        int(pr.get("is_simulated", 0)),
+                        pr["source"],
+                        pr.get("source_url"),
+                    )
+                )
+                for b in pr.get("bidders") or []:
+                    bidder_rows.append(
+                        (
+                            pr["proc_id"],
+                            b["company_id"],
+                            b["bid_rank"],
+                            b.get("bid_amount_wan_rmb"),
+                            int(bool(b.get("is_winner"))),
+                            b["source"],
+                        )
+                    )
+
+            conn.executemany(
+                """INSERT INTO companies (
+                    company_id, full_name, short_name, stock_code,
+                    company_type, ultimate_parent, linked_org_id, source
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                comp_rows,
+            )
+            conn.executemany(
+                """INSERT INTO company_links (
+                    link_id, source_company_id, target_company_id,
+                    link_type, ownership_pct, source
+                ) VALUES (?, ?, ?, ?, ?, ?)""",
+                clink_rows,
+            )
+            conn.executemany(
+                """INSERT INTO procurements (
+                    proc_id, project_name, project_code, lot_group,
+                    owner_org_id, owner_entity_raw, district_org_id, agency_company_id,
+                    procurement_method, amount_wan_rmb, award_date, status,
+                    is_simulated, source, source_url
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                proc_rows,
+            )
+            conn.executemany(
+                """INSERT INTO procurement_bidders (
+                    proc_id, company_id, bid_rank, bid_amount_wan_rmb, is_winner, source
+                ) VALUES (?, ?, ?, ?, ?, ?)""",
+                bidder_rows,
+            )
+
         # Integrity verification
         fk_errors = conn.execute("PRAGMA foreign_key_check;").fetchall()
         assert not fk_errors, f"Foreign key check failed: {fk_errors}"
 
         counts = {
             tbl: conn.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0]
-            for tbl in ("nodes", "node_tags", "edges", "leaders", "tenure_records", "persons", "person_aliases", "career_history")
+            for tbl in (
+                "nodes", "node_tags", "edges", "leaders", "tenure_records",
+                "persons", "person_aliases", "career_history",
+                "companies", "company_links", "procurements", "procurement_bidders",
+            )
         }
         assert counts["nodes"] == len(graph["nodes"]), counts
         assert counts["edges"] == len(hier_edges) + len(cross_edges), counts
@@ -476,6 +585,10 @@ def build_db() -> None:
         assert counts["tenure_records"] == len(tenure["records"]), counts
         assert counts["persons"] == len(p_rows), counts
         assert counts["career_history"] == len(car_rows), counts
+        assert counts["companies"] == len(comp_rows), counts
+        assert counts["company_links"] == len(clink_rows), counts
+        assert counts["procurements"] == len(proc_rows), counts
+        assert counts["procurement_bidders"] == len(bidder_rows), counts
 
         conn.commit()
     finally:
@@ -493,6 +606,10 @@ def build_db() -> None:
     print(
         f"Phase 2: persons={counts['persons']}, aliases={counts['person_aliases']}, "
         f"career_history={counts['career_history']}, education={len(edu_rows)}"
+    )
+    print(
+        f"Phase 3: companies={counts['companies']}, company_links={counts['company_links']}, "
+        f"procurements={counts['procurements']}, procurement_bidders={counts['procurement_bidders']}"
     )
 
 

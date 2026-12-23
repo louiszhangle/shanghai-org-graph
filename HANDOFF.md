@@ -1,6 +1,6 @@
 # 项目交接文档（HANDOFF.md）
 
-> **更新时间**：2026-12-22  
+> **更新时间**：2026-12-23  
 > **仓库目录**：`shanghai-org-graph/`（脚本均已改为基于 `__file__` 的相对路径）  
 > **交互产出目录**：`docs/`
 
@@ -66,17 +66,21 @@
   - 集成至 `scripts/build_sqlite_db.py`（全库现含 11 表 + 8 视图，`v_cotenure_pairs` 已识别 **21 对**共事重叠关系，`v_revolving_door_candidates` 已识别 **4 条**政企/市区交流轨迹），并在 `scripts/query_graph.py` 新增 `cotenure` 与 `revolving` 子命令。
 
 - [x] **扩展任期时间轴至 Phase 2 全量履历看板**：
-  - 新增幂等生成脚本 `scripts/sync_phase2_to_timeline.py`，将 `data/shanghai_org_graph.db` 中的 **237 位规范化人员、246 条履历（含 117 条明确起止/变动）、9 条跨岗/政企流转轨迹与 21 对共事重叠网络**同步进 `docs/shanghai_tenure_timeline.html`（4 视图 Tab + 板块/状态筛选 + 独立 `:root` 主题变量 + CSV 导出），并同步更新 `docs/index.html`。
+  - 新增幂等生成脚本 `scripts/sync_phase2_to_timeline.py`，将 `data/shanghai_org_graph.db` 中的 **237 位规范化人员、247 条履历（含 118 条明确起止/变动）、10 条跨岗/政企流转轨迹与 21 对共事重叠网络**同步进 `docs/shanghai_tenure_timeline.html`（4 视图 Tab + 板块/状态筛选 + 独立 `:root` 主题变量 + CSV 导出），并同步更新 `docs/index.html`。
+- [x] **Phase 3 真实公开招投标、工商穿透与合规风控规则引擎**：
+  - 新增 `schemas/phase3_migration.sql`（4 张新表 `companies` / `company_links` / `procurements` / `procurement_bidders` + 2 个穿透视图 `v_procurement_winner_penetration` / `v_same_parent_bid_clusters`），全库升级至 **15 表 + 10 视图**；
+  - 新增 `scripts/build_phase3_procurements.py`，围绕 **上海城投集团（`soe_cit_ct`）+ 普陀区基建与城市更新（`dist_pt` / `d_pt_soe`）** 接入 **6 笔 2026 年真实公开中标/候选公示（总金额 19.16 亿元、12 家企业、7 条母子公司股权穿透链路、9 条投标候选记录）**，同步补齐杭迎伟（上海建工→上海城投）已核验履历；
+  - 新增 `scripts/run_risk_rules.py`，实测运行 5 条确定性合规风控规则并生成 `data/compliance_risk_signals.json` 与 `docs/COMPLIANCE_RISK_REPORT.md`，实测命中 **R1 调任跟随 5 条**（含杭迎伟/上海建工、胡广杰/普陀区基建）、**R2 陪标/同母公司关联集群 2 条**（S5 施工 6 标中铁一局 vs 中铁上海局同属中国中铁且报价差 0.69%、S5 施工 4/5 标上海建工与隧道股份互为 #1/#2）、R3 变动连带 11 条、R4 政企流转 4 条、R5 共事重叠 Top 10。
 
 ### 待完成（按优先级建议）
+- [ ] **扩展 Phase 3 真实招投标样本与多年度基线**：在现有 6 笔 2026 年样本基础上，接入 2023–2025 年同切口历史中标公告以计算“调任前后中标份额突变率”与高频中标代理聚集度。
+- [ ] **将 Phase 3 风控线索接入交互式看板**：在 `docs/` 中新增合规风控实测面板或将 `compliance_risk_signals.json` 集成进主图谱/时间轴。
 - [ ] **剩余 30 个长尾节点补采（可选）**：
   - **市委系统（6 个）**：`sw_yjs`（市委研究室）、`sw_gab`（市委国安办）、`sw_xsb`（市委巡视办）、`sw_jggw`（市级机关工委）、`sw_jqgw`（市郊区工委）、`sw_jyj`（市委机要局）
   - **市属国企（1 个）**：`soe_ind_shls`（上海新集体经济合作联社）
   - **区属城投平台（1 个）**：`d_pd_soe_tk`（上海浦东投资控股（集团）有限公司）
   - **区属核心部门（22 个）**：浦东卫健委、黄浦规资、徐汇（财政/国资）、静安规资、虹口国资、闵行（建管/国资）、宝山国资、嘉定（建管/财政/国资）、金山（建管/规资/财政/国资）、松江（建管/国资）、青浦（建管/国资）、奉贤国资、崇明国资
   - *说明*：建议通过各区门户「政府公报 / 人事任免 PDF」定向补采；内部机要/办事机构若无公开披露，保持 `待核验采集`。
-- [ ] **合规异常分析规则引擎**：设计并实现基于公开数据的风险提示规则（例如：高敏部门/平台一把手高频变动、集中立项窗口期、跨部门调动前后项目/中标方关联等）。
-- [ ] **真实招投标数据替换模拟项目**：当前 6 个 `Project` 节点为流程演示用的模拟数据，后续可接入公开政府采购网/交易中心公告进行实证替换。
 
 ---
 
@@ -89,9 +93,11 @@
 | `data/shanghai_230_top_leaders_master.json` | 230 机构一把手总表（含 `metadata` 与 `rows` 两个顶层键） |
 | `data/shanghai_230_top_leaders_master.csv` | UTF-8-BOM 编码总表，便于 Excel 直接打开 |
 | `scripts/sync_leaders_to_graph_v2.py` | **幂等同步脚本**：将 master JSON 的领导字段与计数刷新进 `docs/shanghai_org_graph_v2.html` |
-| `scripts/build_sqlite_db.py` | **统一存储层构建脚本**：原子生成 `data/shanghai_org_graph.db`（6 表 + 5 分析视图） |
-| `scripts/query_graph.py` | **只读查询 CLI**：支持多跳遍历、审批链穿透、人员追踪与只读 SQL |
-| `data/shanghai_org_graph.db` | 统一 SQLite 数据库（376 KB，整合图谱/一把手/任期记录） |
+| `scripts/build_phase3_procurements.py` | **Phase 3 真实采购构建脚本**：生成 `data/shanghai_phase3_procurements.json/.csv`（6 笔真实公开标段、12 家企业、7 条股权穿透） |
+| `scripts/run_risk_rules.py` | **合规风控规则引擎**：执行 R1–R5 确定性规则，生成 `data/compliance_risk_signals.json` 与 `docs/COMPLIANCE_RISK_REPORT.md` |
+| `scripts/build_sqlite_db.py` | **统一存储层构建脚本**：原子生成 `data/shanghai_org_graph.db`（Phase 1+2+3 共 15 表 + 10 视图） |
+| `scripts/query_graph.py` | **只读查询 CLI**：支持多跳遍历、审批链穿透、人员追踪、共事网络与政企流转 |
+| `data/shanghai_org_graph.db` | 统一 SQLite 数据库（约 668 KB，整合图谱/一把手/任期/履历/真实采购与工商穿透） |
 | `scripts/archive/upgrade_graph_v2_with_leaders.py` | 一次性 UI 升级脚本（已在 v2 HTML 上执行完毕，**勿重复直接运行**） |
 | `scripts/build_extended_graph.py` | 构建 v2 扩展图谱（254 节点、397 边） |
 | `data/shanghai_full_graph_v2.json` | v2 图谱数据（顶层键：`metadata`, `nodes`, `cross_edges`） |
@@ -112,8 +118,12 @@
 在仓库根目录每次向 `scripts/build_230_leaders_master.py` 的 `verified` 字典新增/修订条目后，依次执行：
 ```bash
 python3 scripts/build_230_leaders_master.py
+python3 scripts/migrate_phase2_persons.py
+python3 scripts/build_phase3_procurements.py
 python3 scripts/sync_leaders_to_graph_v2.py
 python3 scripts/build_sqlite_db.py
+python3 scripts/sync_phase2_to_timeline.py
+python3 scripts/run_risk_rules.py
 ```
 若本地已安装 Node.js，可抽取 `docs/shanghai_org_graph_v2.html` 最后一个 `<script>` 标签运行 `node --check` 验证语法无误。
 

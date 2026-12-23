@@ -4,7 +4,7 @@
     "schema_version": "2.0",
     "as_of_date": "2026-12-22",
     "compliance_boundary": "严格基于公开政务、人大任免、权威媒体及上市公司公告整理；严禁编造日期或采集非公开个人隐私。",
-    "note": "由 230 机构一把手总表与 39 条历史任期记录自动迁移生成，共 237 位规范化人员、246 条履历记录。"
+    "note": "由 230 机构一把手总表与 39 条历史任期记录自动迁移生成，共 237 位规范化人员、247 条履历记录。"
   },
   "persons": [
     {
@@ -4597,6 +4597,26 @@
       "verified_as_of": "2026-12-22",
       "career_history": [
         {
+          "org_id": "soe_ind_jg",
+          "org_name_raw": "上海建工集团股份有限公司",
+          "org_sector": "市属国企",
+          "role": "党委书记、董事长",
+          "role_level": "市管国企",
+          "is_top_leader": true,
+          "start_date": null,
+          "start_precision": "unknown",
+          "end_date": "2025-12",
+          "end_precision": "month",
+          "tenure_status": "跨部门调任",
+          "move_type": "平级跨部门",
+          "change_note": "原上海建工集团党委书记、董事长，2025-12 调任上海城投集团党委书记、董事长（由蒋曙杰接替）",
+          "source": "上海建工/上海城投官网及 230 机构一把手总表（接替杭迎伟）",
+          "source_url": null,
+          "verified_as_of": "2026-12-22",
+          "legacy_tenure_id": null,
+          "career_id": "car_0123"
+        },
+        {
           "org_id": "soe_cit_ct",
           "org_name_raw": "上海城投（集团）有限公司",
           "org_sector": "市属国企",
@@ -4608,13 +4628,13 @@
           "end_date": null,
           "end_precision": "ongoing",
           "tenure_status": "在任",
-          "move_type": "首次核验",
+          "move_type": "平级跨部门",
           "change_note": "沪府任〔2025〕135号，上交所债券公告披露变动",
           "source": "上交所公告 2025-12-16",
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_37",
-          "career_id": "car_0123"
+          "career_id": "car_0124"
         }
       ],
       "education_records": []
@@ -4652,7 +4672,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0124"
+          "career_id": "car_0125"
         }
       ],
       "education_records": []
@@ -4690,7 +4710,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0125"
+          "career_id": "car_0126"
         }
       ],
       "education_records": []
@@ -4728,7 +4748,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0126"
+          "career_id": "car_0127"
         }
       ],
       "education_records": []
@@ -4766,7 +4786,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0127"
+          "career_id": "car_0128"
         }
       ],
       "education_records": []
@@ -4804,7 +4824,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0128"
+          "career_id": "car_0129"
         }
       ],
       "education_records": []
@@ -4842,7 +4862,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_14",
-          "career_id": "car_0129"
+          "career_id": "car_0130"
         }
       ],
       "education_records": []
@@ -4880,7 +4900,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0130"
+          "career_id": "car_0131"
         }
       ],
       "education_records": []
@@ -4918,7 +4938,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_06",
-          "career_id": "car_0131"
+          "career_id": "car_0132"
         }
       ],
       "education_records": []
@@ -4956,7 +4976,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_32",
-          "career_id": "car_0132"
+          "career_id": "car_0133"
         }
       ],
       "education_records": []
@@ -4994,7 +5014,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0133"
+          "career_id": "car_0134"
         }
       ],
       "education_records": []
@@ -5032,7 +5052,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0134"
+          "career_id": "car_0135"
         }
       ],
       "education_records": []
@@ -5070,7 +5090,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0135"
+          "career_id": "car_0136"
         }
       ],
       "education_records": []
@@ -5108,7 +5128,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0136"
+          "career_id": "car_0137"
         }
       ],
       "education_records": []
@@ -5146,7 +5166,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0137"
+          "career_id": "car_0138"
         }
       ],
       "education_records": []
@@ -5184,7 +5204,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0138"
+          "career_id": "car_0139"
         }
       ],
       "education_records": []
@@ -5222,7 +5242,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0139"
+          "career_id": "car_0140"
         }
       ],
       "education_records": []
@@ -5260,7 +5280,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_11",
-          "career_id": "car_0140"
+          "career_id": "car_0141"
         }
       ],
       "education_records": []
@@ -5298,7 +5318,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0141"
+          "career_id": "car_0142"
         }
       ],
       "education_records": []
@@ -5336,7 +5356,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0142"
+          "career_id": "car_0143"
         }
       ],
       "education_records": []
@@ -5374,7 +5394,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0143"
+          "career_id": "car_0144"
         }
       ],
       "education_records": []
@@ -5412,7 +5432,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0144"
+          "career_id": "car_0145"
         }
       ],
       "education_records": []
@@ -5450,7 +5470,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0145"
+          "career_id": "car_0146"
         }
       ],
       "education_records": []
@@ -5488,7 +5508,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_05",
-          "career_id": "car_0146"
+          "career_id": "car_0147"
         }
       ],
       "education_records": []
@@ -5526,7 +5546,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0147"
+          "career_id": "car_0148"
         }
       ],
       "education_records": []
@@ -5564,7 +5584,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0148"
+          "career_id": "car_0149"
         }
       ],
       "education_records": []
@@ -5602,7 +5622,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0149"
+          "career_id": "car_0150"
         }
       ],
       "education_records": []
@@ -5640,7 +5660,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0150"
+          "career_id": "car_0151"
         }
       ],
       "education_records": []
@@ -5678,7 +5698,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0151"
+          "career_id": "car_0152"
         }
       ],
       "education_records": []
@@ -5716,7 +5736,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_12",
-          "career_id": "car_0152"
+          "career_id": "car_0153"
         }
       ],
       "education_records": []
@@ -5754,7 +5774,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0153"
+          "career_id": "car_0154"
         }
       ],
       "education_records": []
@@ -5792,7 +5812,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0154"
+          "career_id": "car_0155"
         }
       ],
       "education_records": []
@@ -5830,7 +5850,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0155"
+          "career_id": "car_0156"
         }
       ],
       "education_records": []
@@ -5868,7 +5888,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0156"
+          "career_id": "car_0157"
         }
       ],
       "education_records": []
@@ -5906,7 +5926,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_13",
-          "career_id": "car_0157"
+          "career_id": "car_0158"
         }
       ],
       "education_records": []
@@ -5944,7 +5964,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0158"
+          "career_id": "car_0159"
         },
         {
           "org_id": "zs_jgsw",
@@ -5964,7 +5984,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0159"
+          "career_id": "car_0160"
         }
       ],
       "education_records": []
@@ -6002,7 +6022,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0160"
+          "career_id": "car_0161"
         }
       ],
       "education_records": []
@@ -6040,7 +6060,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0161"
+          "career_id": "car_0162"
         }
       ],
       "education_records": []
@@ -6078,7 +6098,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0162"
+          "career_id": "car_0163"
         }
       ],
       "education_records": []
@@ -6116,7 +6136,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0163"
+          "career_id": "car_0164"
         }
       ],
       "education_records": []
@@ -6154,7 +6174,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0164"
+          "career_id": "car_0165"
         }
       ],
       "education_records": []
@@ -6192,7 +6212,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0165"
+          "career_id": "car_0166"
         }
       ],
       "education_records": []
@@ -6230,7 +6250,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0166"
+          "career_id": "car_0167"
         }
       ],
       "education_records": []
@@ -6268,7 +6288,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0167"
+          "career_id": "car_0168"
         }
       ],
       "education_records": []
@@ -6306,7 +6326,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0168"
+          "career_id": "car_0169"
         }
       ],
       "education_records": []
@@ -6344,7 +6364,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_26",
-          "career_id": "car_0169"
+          "career_id": "car_0170"
         }
       ],
       "education_records": []
@@ -6382,7 +6402,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0170"
+          "career_id": "car_0171"
         }
       ],
       "education_records": []
@@ -6420,7 +6440,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0171"
+          "career_id": "car_0172"
         }
       ],
       "education_records": []
@@ -6458,7 +6478,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_18",
-          "career_id": "car_0172"
+          "career_id": "car_0173"
         },
         {
           "org_id": "zcbm_jtw",
@@ -6478,7 +6498,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_19",
-          "career_id": "car_0173"
+          "career_id": "car_0174"
         }
       ],
       "education_records": []
@@ -6516,7 +6536,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_04",
-          "career_id": "car_0174"
+          "career_id": "car_0175"
         },
         {
           "org_id": "dist_pt",
@@ -6536,7 +6556,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0175"
+          "career_id": "car_0176"
         }
       ],
       "education_records": []
@@ -6574,7 +6594,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0176"
+          "career_id": "car_0177"
         }
       ],
       "education_records": []
@@ -6612,7 +6632,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0177"
+          "career_id": "car_0178"
         }
       ],
       "education_records": []
@@ -6650,7 +6670,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0178"
+          "career_id": "car_0179"
         }
       ],
       "education_records": []
@@ -6688,7 +6708,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0179"
+          "career_id": "car_0180"
         }
       ],
       "education_records": []
@@ -6726,7 +6746,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_33",
-          "career_id": "car_0180"
+          "career_id": "car_0181"
         }
       ],
       "education_records": []
@@ -6764,7 +6784,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0181"
+          "career_id": "car_0182"
         }
       ],
       "education_records": []
@@ -6802,7 +6822,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0182"
+          "career_id": "car_0183"
         }
       ],
       "education_records": []
@@ -6840,7 +6860,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0183"
+          "career_id": "car_0184"
         }
       ],
       "education_records": []
@@ -6878,7 +6898,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_36",
-          "career_id": "car_0184"
+          "career_id": "car_0185"
         }
       ],
       "education_records": []
@@ -6916,7 +6936,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0185"
+          "career_id": "car_0186"
         }
       ],
       "education_records": []
@@ -6954,7 +6974,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0186"
+          "career_id": "car_0187"
         }
       ],
       "education_records": []
@@ -6992,7 +7012,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0187"
+          "career_id": "car_0188"
         }
       ],
       "education_records": []
@@ -7030,7 +7050,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_22",
-          "career_id": "car_0188"
+          "career_id": "car_0189"
         }
       ],
       "education_records": []
@@ -7068,7 +7088,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0189"
+          "career_id": "car_0190"
         }
       ],
       "education_records": []
@@ -7106,7 +7126,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0190"
+          "career_id": "car_0191"
         }
       ],
       "education_records": []
@@ -7144,7 +7164,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_35",
-          "career_id": "car_0191"
+          "career_id": "car_0192"
         }
       ],
       "education_records": []
@@ -7182,7 +7202,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0192"
+          "career_id": "car_0193"
         }
       ],
       "education_records": []
@@ -7220,7 +7240,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_15",
-          "career_id": "car_0193"
+          "career_id": "car_0194"
         }
       ],
       "education_records": []
@@ -7258,7 +7278,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0194"
+          "career_id": "car_0195"
         }
       ],
       "education_records": []
@@ -7296,7 +7316,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0195"
+          "career_id": "car_0196"
         }
       ],
       "education_records": []
@@ -7334,7 +7354,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0196"
+          "career_id": "car_0197"
         }
       ],
       "education_records": []
@@ -7372,7 +7392,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0197"
+          "career_id": "car_0198"
         }
       ],
       "education_records": []
@@ -7410,7 +7430,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0198"
+          "career_id": "car_0199"
         }
       ],
       "education_records": []
@@ -7448,7 +7468,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0199"
+          "career_id": "car_0200"
         }
       ],
       "education_records": []
@@ -7486,7 +7506,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0200"
+          "career_id": "car_0201"
         }
       ],
       "education_records": []
@@ -7524,7 +7544,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0201"
+          "career_id": "car_0202"
         }
       ],
       "education_records": []
@@ -7562,7 +7582,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_24",
-          "career_id": "car_0202"
+          "career_id": "car_0203"
         },
         {
           "org_id": "zcbm_kw",
@@ -7582,7 +7602,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_28",
-          "career_id": "car_0203"
+          "career_id": "car_0204"
         }
       ],
       "education_records": []
@@ -7620,7 +7640,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0204"
+          "career_id": "car_0205"
         }
       ],
       "education_records": []
@@ -7658,7 +7678,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0205"
+          "career_id": "car_0206"
         }
       ],
       "education_records": []
@@ -7696,7 +7716,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0206"
+          "career_id": "car_0207"
         }
       ],
       "education_records": []
@@ -7734,7 +7754,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0207"
+          "career_id": "car_0208"
         }
       ],
       "education_records": []
@@ -7772,7 +7792,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0208"
+          "career_id": "car_0209"
         }
       ],
       "education_records": []
@@ -7812,7 +7832,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0209"
+          "career_id": "car_0210"
         }
       ],
       "education_records": []
@@ -7850,7 +7870,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0210"
+          "career_id": "car_0211"
         }
       ],
       "education_records": []
@@ -7888,7 +7908,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0211"
+          "career_id": "car_0212"
         }
       ],
       "education_records": []
@@ -7926,7 +7946,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0212"
+          "career_id": "car_0213"
         }
       ],
       "education_records": []
@@ -7964,7 +7984,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0213"
+          "career_id": "car_0214"
         }
       ],
       "education_records": []
@@ -8002,7 +8022,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_25",
-          "career_id": "car_0214"
+          "career_id": "car_0215"
         }
       ],
       "education_records": []
@@ -8040,7 +8060,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0215"
+          "career_id": "car_0216"
         }
       ],
       "education_records": []
@@ -8078,7 +8098,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0216"
+          "career_id": "car_0217"
         }
       ],
       "education_records": []
@@ -8116,7 +8136,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0217"
+          "career_id": "car_0218"
         }
       ],
       "education_records": []
@@ -8156,7 +8176,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0218"
+          "career_id": "car_0219"
         }
       ],
       "education_records": []
@@ -8194,7 +8214,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0219"
+          "career_id": "car_0220"
         }
       ],
       "education_records": []
@@ -8232,7 +8252,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_03",
-          "career_id": "car_0220"
+          "career_id": "car_0221"
         }
       ],
       "education_records": []
@@ -8270,7 +8290,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0221"
+          "career_id": "car_0222"
         }
       ],
       "education_records": []
@@ -8308,7 +8328,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0222"
+          "career_id": "car_0223"
         }
       ],
       "education_records": []
@@ -8346,7 +8366,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0223"
+          "career_id": "car_0224"
         }
       ],
       "education_records": []
@@ -8384,7 +8404,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0224"
+          "career_id": "car_0225"
         }
       ],
       "education_records": []
@@ -8422,7 +8442,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0225"
+          "career_id": "car_0226"
         }
       ],
       "education_records": []
@@ -8460,7 +8480,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0226"
+          "career_id": "car_0227"
         }
       ],
       "education_records": []
@@ -8498,7 +8518,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0227"
+          "career_id": "car_0228"
         }
       ],
       "education_records": []
@@ -8536,7 +8556,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_01",
-          "career_id": "car_0228"
+          "career_id": "car_0229"
         }
       ],
       "education_records": []
@@ -8574,7 +8594,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0229"
+          "career_id": "car_0230"
         }
       ],
       "education_records": []
@@ -8612,7 +8632,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0230"
+          "career_id": "car_0231"
         }
       ],
       "education_records": []
@@ -8650,7 +8670,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0231"
+          "career_id": "car_0232"
         }
       ],
       "education_records": []
@@ -8688,7 +8708,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0232"
+          "career_id": "car_0233"
         }
       ],
       "education_records": []
@@ -8726,7 +8746,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0233"
+          "career_id": "car_0234"
         }
       ],
       "education_records": []
@@ -8766,7 +8786,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": "ten_27",
-          "career_id": "car_0234"
+          "career_id": "car_0235"
         },
         {
           "org_id": "dist_pd",
@@ -8786,7 +8806,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0235"
+          "career_id": "car_0236"
         }
       ],
       "education_records": []
@@ -8824,7 +8844,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0236"
+          "career_id": "car_0237"
         }
       ],
       "education_records": []
@@ -8862,7 +8882,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0237"
+          "career_id": "car_0238"
         }
       ],
       "education_records": []
@@ -8900,7 +8920,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0238"
+          "career_id": "car_0239"
         }
       ],
       "education_records": []
@@ -8938,7 +8958,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0239"
+          "career_id": "car_0240"
         }
       ],
       "education_records": []
@@ -8976,7 +8996,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0240"
+          "career_id": "car_0241"
         }
       ],
       "education_records": []
@@ -9014,7 +9034,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0241"
+          "career_id": "car_0242"
         }
       ],
       "education_records": []
@@ -9052,7 +9072,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0242"
+          "career_id": "car_0243"
         }
       ],
       "education_records": []
@@ -9090,7 +9110,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0243"
+          "career_id": "car_0244"
         }
       ],
       "education_records": []
@@ -9128,7 +9148,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0244"
+          "career_id": "car_0245"
         }
       ],
       "education_records": []
@@ -9166,7 +9186,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0245"
+          "career_id": "car_0246"
         }
       ],
       "education_records": []
@@ -9204,7 +9224,7 @@
           "source_url": null,
           "verified_as_of": "2026-12-22",
           "legacy_tenure_id": null,
-          "career_id": "car_0246"
+          "career_id": "car_0247"
         }
       ],
       "education_records": []

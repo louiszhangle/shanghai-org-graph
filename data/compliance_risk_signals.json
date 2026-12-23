@@ -1,0 +1,407 @@
+{
+  "metadata": {
+    "title": "上海市组织架构与公开招投标合规异常分析实测报告（Phase 3）",
+    "generated_at": "2026-12-23 19:15",
+    "compliance_disclaimer": "本报告全部数据来自公开政务、招投标平台及上市公司公告；输出内容仅为客观关联线索与合规复核优先级提示，不构成对任何单位或个人的违法违纪定性。",
+    "signal_counts": {
+      "rule1_follow_official": 5,
+      "rule2_bid_clusters": 2,
+      "rule3_vacant_ripple": 11,
+      "rule4_revolving_door": 4,
+      "rule5_top_cotenure": 10
+    }
+  },
+  "rule1_follow_the_official": [
+    {
+      "rule_id": "R1_FOLLOW_OFFICIAL_DIRECT",
+      "severity": "HIGH",
+      "pattern": "前任职主体（或其全资子公司）在新任职机构发包项目中标/候选",
+      "person_id": "per_0119",
+      "person": "杭迎伟",
+      "trajectory": "上海建工(党委书记、董事长) -> 上海城投集团(董事长)",
+      "transfer_date": "2025-12",
+      "proc_id": "proc_real_02",
+      "project_name": "S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工4标",
+      "award_date": "2026-11-13",
+      "amount_wan_rmb": 79285.6666,
+      "bidder": "上海建工",
+      "ultimate_parent": "上海建工集团",
+      "bid_rank": 1,
+      "review_note": "高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。",
+      "source": "S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"
+    },
+    {
+      "rule_id": "R1_FOLLOW_OFFICIAL_DIRECT",
+      "severity": "HIGH",
+      "pattern": "前任职主体（或其全资子公司）在新任职机构发包项目中标/候选",
+      "person_id": "per_0119",
+      "person": "杭迎伟",
+      "trajectory": "上海建工(党委书记、董事长) -> 上海城投集团(董事长)",
+      "transfer_date": "2025-12",
+      "proc_id": "proc_real_03",
+      "project_name": "S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工5标",
+      "award_date": "2026-11-13",
+      "amount_wan_rmb": 39798.4719,
+      "bidder": "上海建工",
+      "ultimate_parent": "上海建工集团",
+      "bid_rank": 2,
+      "review_note": "高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。",
+      "source": "S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"
+    },
+    {
+      "rule_id": "R1_FOLLOW_OFFICIAL_REGULATOR",
+      "severity": "MEDIUM",
+      "pattern": "市级住建监管条线调任区级主官后，市属龙头建工/城建系中标辖区重点工程",
+      "person_id": "per_0168",
+      "person": "胡广杰",
+      "trajectory": "市住建委(主任) -> 普陀区(区委书记)",
+      "transfer_date": "2024-12-31",
+      "proc_id": "proc_real_02",
+      "project_name": "S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工4标",
+      "award_date": "2026-11-13",
+      "amount_wan_rmb": 79285.6666,
+      "bidder": "上海建工",
+      "ultimate_parent": "上海建工集团",
+      "bid_rank": 1,
+      "review_note": "属正常大型市属国企参与区域基建背景下的条线交叉信号，适合在接入多年度中标基线后做份额突变对比。",
+      "source": "S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"
+    },
+    {
+      "rule_id": "R1_FOLLOW_OFFICIAL_REGULATOR",
+      "severity": "MEDIUM",
+      "pattern": "市级住建监管条线调任区级主官后，市属龙头建工/城建系中标辖区重点工程",
+      "person_id": "per_0168",
+      "person": "胡广杰",
+      "trajectory": "市住建委(主任) -> 普陀区(区委书记)",
+      "transfer_date": "2024-12-31",
+      "proc_id": "proc_real_03",
+      "project_name": "S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工5标",
+      "award_date": "2026-11-13",
+      "amount_wan_rmb": 39798.4719,
+      "bidder": "上海城建市政",
+      "ultimate_parent": "隧道股份（上海城建集团）",
+      "bid_rank": 1,
+      "review_note": "属正常大型市属国企参与区域基建背景下的条线交叉信号，适合在接入多年度中标基线后做份额突变对比。",
+      "source": "S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"
+    },
+    {
+      "rule_id": "R1_FOLLOW_OFFICIAL_REGULATOR",
+      "severity": "MEDIUM",
+      "pattern": "市级住建监管条线调任区级主官后，市属龙头建工/城建系中标辖区重点工程",
+      "person_id": "per_0168",
+      "person": "胡广杰",
+      "trajectory": "市住建委(主任) -> 普陀区(区委书记)",
+      "transfer_date": "2024-12-31",
+      "proc_id": "proc_real_01",
+      "project_name": "普陀区石泉路75弄整体结构性修缮（改造）工程",
+      "award_date": "2026-05-18",
+      "amount_wan_rmb": 5813.3038,
+      "bidder": "上海建工二建",
+      "ultimate_parent": "上海建工集团",
+      "bid_rank": 1,
+      "review_note": "属正常大型市属国企参与区域基建背景下的条线交叉信号，适合在接入多年度中标基线后做份额突变对比。",
+      "source": "上海市房管局住宅修缮工程招投标电子化交易平台 2026-05-18"
+    }
+  ],
+  "rule2_bid_clusters": [
+    {
+      "rule_id": "R2_SAME_PARENT_LOT",
+      "severity": "HIGH",
+      "pattern": "同一标段第一/第二中标候选人归属同一最终母公司集团",
+      "proc_id": "proc_real_04",
+      "project_name": "S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工6标",
+      "award_date": "2026-11-13",
+      "shared_ultimate_parent": "中国中铁股份有限公司",
+      "bidder_a": "中铁一局 (#1, 56398.8202万元)",
+      "bidder_b": "中铁上海局 (#2, 56789.1888万元)",
+      "bid_spread_pct": 0.69,
+      "review_note": "两家候选人同属【中国中铁股份有限公司】，报价差仅 0.69%；建议核查招标文件对同一母公司下属独立法人同时投标的合规条款。",
+      "source": "S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"
+    },
+    {
+      "rule_id": "R2_CROSS_LOT_ALTERNATING",
+      "severity": "MEDIUM",
+      "pattern": "同一工程多标段中两大集团互为第一/第二中标候选人",
+      "lot_group": "S5_HUJIA_2026",
+      "group_pair": "上海建工集团 <-> 隧道股份（上海城建集团）",
+      "lot_a": "proc_real_02 (上海建工 #1 / 上海隧道工程 #2)",
+      "lot_b": "proc_real_03 (上海城建市政 #1 / 上海建工 #2)",
+      "review_note": "两家头部集团在相邻标段交叉互列第一/第二候选人，属典型“寡头/分标”监测特征，建议结合历史多项目中标分布评估竞争充分性。",
+      "source": "S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"
+    }
+  ],
+  "rule3_vacant_ripple": [
+    {
+      "org_id": "zcbm_sjj",
+      "org_name": "市审计局",
+      "category": "组成部门",
+      "leader_title": "原局长刘向民 2026-11-20 免去",
+      "tenure_start_or_as_of": "2026-11-20",
+      "leader_source": "凤凰网/人大常委会第35次会议 2026-11-20",
+      "direct_out_links": 4,
+      "affected_targets": "市财政局(财政预算审计),市国资委(国资与经济责任审计),越江隧道工程[模拟](竣工决算审计),城投财务部长(资金池审计抽查)"
+    },
+    {
+      "org_id": "zcbm_sjj2",
+      "org_name": "市数据局",
+      "category": "组成部门",
+      "leader_title": "原局长邵军 2026-11-20 转任科委",
+      "tenure_start_or_as_of": "2026-11-20",
+      "leader_source": "解放日报 2026-11-20",
+      "direct_out_links": 2,
+      "affected_targets": "数据集团(公共数据授权协同),智慧交通采购[模拟](信息化项目审查)"
+    },
+    {
+      "org_id": "zs_xfb",
+      "org_name": "市信访办",
+      "category": "直属机构",
+      "leader_title": "主任",
+      "tenure_start_or_as_of": "2026-08变动",
+      "leader_source": "shanghai.gov.cn 2024-01-05 / 2026-08",
+      "direct_out_links": 1,
+      "affected_targets": "市纪委监委(信访举报移交)"
+    },
+    {
+      "org_id": "d_hp_gzw",
+      "org_name": "黄浦区国资委",
+      "category": "区属核心部门",
+      "leader_title": "党委书记、主任",
+      "tenure_start_or_as_of": "2025-02变动",
+      "leader_source": "新华日报 / 黄浦区人大 2025-02-02",
+      "direct_out_links": 0,
+      "affected_targets": null
+    },
+    {
+      "org_id": "soe_cit_nt",
+      "org_name": "农投集团",
+      "category": "市属国企",
+      "leader_title": "原董事长张国坤 2026-01 被查、10月公诉",
+      "tenure_start_or_as_of": "2026-01-16",
+      "leader_source": "财联社/凤凰网 2026-10-12",
+      "direct_out_links": 0,
+      "affected_targets": null
+    },
+    {
+      "org_id": "soe_ind_dfgj",
+      "org_name": "东方国际",
+      "category": "市属国企",
+      "leader_title": "原董事长童继生2025免职（沪府任〔2025〕75号），总裁朱毅",
+      "tenure_start_or_as_of": "2025-04/2025-06",
+      "leader_source": "chinamoney.com.cn 公告 / 腾讯新闻 2025-10-05",
+      "direct_out_links": 0,
+      "affected_targets": null
+    },
+    {
+      "org_id": "soe_ind_dhls",
+      "org_name": "东浩兰生集团",
+      "category": "市属国企",
+      "leader_title": "原董事长曹炜被“双开”（继任待核验）",
+      "tenure_start_or_as_of": "公开通报",
+      "leader_source": "中国经济网上海人物库",
+      "direct_out_links": 0,
+      "affected_targets": null
+    },
+    {
+      "org_id": "soe_ind_hj",
+      "org_name": "华建集团",
+      "category": "市属国企",
+      "leader_title": "原董事长顾伟华 2026-11-21 因年龄原因辞任",
+      "tenure_start_or_as_of": "2026-11-21",
+      "leader_source": "财联社 2026-11-21",
+      "direct_out_links": 0,
+      "affected_targets": null
+    },
+    {
+      "org_id": "sw_jmrh",
+      "org_name": "市委军民融合办",
+      "category": "市委系统",
+      "leader_title": "常务副主任",
+      "tenure_start_or_as_of": "2026-07-21处分",
+      "leader_source": "新华社 2026-07-21",
+      "direct_out_links": 0,
+      "affected_targets": null
+    },
+    {
+      "org_id": "sw_zfw",
+      "org_name": "市委政法委",
+      "category": "市委系统",
+      "leader_title": "市委政法委书记",
+      "tenure_start_or_as_of": "2026-08/09变动",
+      "leader_source": "新华网 / 联合早报 2026-08-29 / 维基百科",
+      "direct_out_links": 0,
+      "affected_targets": null
+    },
+    {
+      "org_id": "zcbm_jxw",
+      "org_name": "市经信委",
+      "category": "组成部门",
+      "leader_title": "原主任张英 2025-09-25 免去（继任待核验）",
+      "tenure_start_or_as_of": "2025-09-25",
+      "leader_source": "中国经济网/川观新闻 2025-09-25",
+      "direct_out_links": 0,
+      "affected_targets": null
+    }
+  ],
+  "rule4_revolving_door": [
+    {
+      "person_id": "per_0002",
+      "full_name": "于福林",
+      "sector_count": 2,
+      "org_count": 2,
+      "sector_trajectory": "市交通委[党政机关:主任] -> 上港集团[市属国企:董事长]"
+    },
+    {
+      "person_id": "per_0081",
+      "full_name": "徐惠丽",
+      "sector_count": 1,
+      "org_count": 2,
+      "sector_trajectory": "市数据局[党政机关:局长（首任）] -> 黄浦区[党政机关:区委书记]"
+    },
+    {
+      "person_id": "per_0168",
+      "full_name": "胡广杰",
+      "sector_count": 1,
+      "org_count": 2,
+      "sector_trajectory": "市住建委[党政机关:主任] -> 普陀区[党政机关:区委书记]"
+    },
+    {
+      "person_id": "per_0226",
+      "full_name": "骆大进",
+      "sector_count": 1,
+      "org_count": 2,
+      "sector_trajectory": "市科委[党政机关:主任] -> 浦东新区[党政机关:代区长]"
+    }
+  ],
+  "rule5_top_cotenure": [
+    {
+      "org_id": "zcbm_czj",
+      "org_name": "市财政局",
+      "person_a_id": "per_0148",
+      "person_a_name": "王蔚静",
+      "person_a_role": "局长",
+      "person_b_id": "per_0153",
+      "person_b_name": "申红",
+      "person_b_role": "副局长",
+      "overlap_start": "2024-08-21",
+      "overlap_end": "2026-12-23",
+      "overlap_days": 854
+    },
+    {
+      "org_id": "zcbm_czj",
+      "org_name": "市财政局",
+      "person_a_id": "per_0125",
+      "person_a_name": "沈洁",
+      "person_a_role": "副局长",
+      "person_b_id": "per_0148",
+      "person_b_name": "王蔚静",
+      "person_b_role": "局长",
+      "overlap_start": "2024-12-05",
+      "overlap_end": "2026-12-23",
+      "overlap_days": 748
+    },
+    {
+      "org_id": "zcbm_czj",
+      "org_name": "市财政局",
+      "person_a_id": "per_0125",
+      "person_a_name": "沈洁",
+      "person_a_role": "副局长",
+      "person_b_id": "per_0153",
+      "person_b_name": "申红",
+      "person_b_role": "副局长",
+      "overlap_start": "2024-12-05",
+      "overlap_end": "2026-12-23",
+      "overlap_days": 748
+    },
+    {
+      "org_id": "zcbm_zjw",
+      "org_name": "市住建委",
+      "person_a_id": "per_0127",
+      "person_a_name": "洪继梁",
+      "person_a_role": "副主任",
+      "person_b_id": "per_0142",
+      "person_b_name": "王桢",
+      "person_b_role": "主任",
+      "overlap_start": "2025-01-10",
+      "overlap_end": "2026-12-23",
+      "overlap_days": 712
+    },
+    {
+      "org_id": "zcbm_sjj2",
+      "org_name": "市数据局",
+      "person_a_id": "per_0164",
+      "person_a_name": "翁轶丛",
+      "person_a_role": "副局长",
+      "person_b_id": "per_0206",
+      "person_b_name": "钱晓",
+      "person_b_role": "副局长",
+      "overlap_start": "2025-04-11",
+      "overlap_end": "2026-12-23",
+      "overlap_days": 621
+    },
+    {
+      "org_id": "zcbm_sjj",
+      "org_name": "市审计局",
+      "person_a_id": "per_0018",
+      "person_a_name": "刘向民",
+      "person_a_role": "局长",
+      "person_b_id": "per_0113",
+      "person_b_name": "杜娟",
+      "person_b_role": "副局长",
+      "overlap_start": "2025-04-25",
+      "overlap_end": "2026-10-19",
+      "overlap_days": 542
+    },
+    {
+      "org_id": "zcbm_gzj",
+      "org_name": "市规资局",
+      "person_a_id": "per_0049",
+      "person_a_name": "宋唯",
+      "person_a_role": "副局长",
+      "person_b_id": "per_0110",
+      "person_b_name": "李玉梅",
+      "person_b_role": "副局长（挂职）",
+      "overlap_start": "2025-10-14",
+      "overlap_end": "2026-12-23",
+      "overlap_days": 435
+    },
+    {
+      "org_id": "soe_cit_ct",
+      "org_name": "上海城投集团",
+      "person_a_id": "per_0048",
+      "person_a_name": "宋博",
+      "person_a_role": "总裁",
+      "person_b_id": "per_0119",
+      "person_b_name": "杭迎伟",
+      "person_b_role": "董事长",
+      "overlap_start": "2025-12-12",
+      "overlap_end": "2026-12-23",
+      "overlap_days": 376
+    },
+    {
+      "org_id": "zcbm_fgw",
+      "org_name": "市发改委",
+      "person_a_id": "per_0017",
+      "person_a_name": "刘健",
+      "person_a_role": "主任",
+      "person_b_id": "per_0212",
+      "person_b_name": "陈彦峰",
+      "person_b_role": "副主任",
+      "overlap_start": "2026-03-31",
+      "overlap_end": "2026-12-23",
+      "overlap_days": 267
+    },
+    {
+      "org_id": "zcbm_jxw",
+      "org_name": "市经信委",
+      "person_a_id": "per_0008",
+      "person_a_name": "俞文杰",
+      "person_a_role": "副主任（挂职）",
+      "person_b_id": "per_0128",
+      "person_b_name": "潘焱",
+      "person_b_role": "副主任",
+      "overlap_start": "2026-05-22",
+      "overlap_end": "2026-12-23",
+      "overlap_days": 215
+    }
+  ]
+}

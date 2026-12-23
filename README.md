@@ -4,13 +4,14 @@
 
 > **合规边界说明**：本项目严格限定于公开政务、人大任免、权威媒体及上市公司公告等可溯源信息整理；图谱中的 6 个 `Project` 节点为流程演示用脱敏模拟数据，不代表真实涉案项目；未获权威公开披露的机构一把手严格留空并标记为 `待核验采集`。
 
-## 核心数据规模（截至 2026-12-22）
+## 核心数据规模（截至 2026-12-23）
 
 | 数据集 | 规模 | 说明 |
 | --- | --- | --- |
 | 扩展组织架构图谱（v2） | **254 个节点 / 397 条关系边** | 230 `Organization`（市级 124 + 区级 106）+ 18 `Position` + 6 模拟 `Project`；含层级边 253 条、跨部门/业务/监管/审批边 144 条 |
 | 230 机构一把手总表 | **200 / 230（87.0%）已核验** | `已核验` 189 个、`原任已免/待补继任` 11 个、`待核验采集` 30 个（均附官方核验入口） |
-| 重点部门任期时间轴 | **39 条已核验记录** | 覆盖 13 个核心部门与市城投集团（2023–2026 公开任免起止与跨岗调动轨迹） |
+| Phase 2 人员主档与履历 | **237 人 / 247 条履历** | 含 10 条跨岗/政企流转轨迹、21 对共事重叠关系，已全量同步进交互式甘特时间轴 |
+| Phase 3 真实采购与工商穿透 | **6 笔真实标段 / 12 家企业 / 7 条股权穿透** | 聚焦上海城投集团 + 普陀区基建（总金额 19.16 亿元、9 条投标候选记录），已运行 R1–R5 合规风控规则实测 |
 
 ## 分类核验覆盖率（230 个机构节点）
 
@@ -46,15 +47,19 @@ shanghai-org-graph/
 │   ├── shanghai_230_top_leaders_master.csv    # 一把手总表 CSV（便于 Excel 直接打开）
 │   ├── shanghai_tenure_records.json           # 历史任期记录（顶层键：metadata, records）
 │   ├── shanghai_tenure_records.csv            # 历史任期记录 CSV
-│   ├── shanghai_persons_career.json           # Phase 2 人员主档与履历总表（237 人、246 条）
+│   ├── shanghai_persons_career.json           # Phase 2 人员主档与履历总表（237 人、247 条）
 │   ├── shanghai_persons_career.csv            # Phase 2 履历宽表 CSV（UTF-8-BOM）
-│   ├── shanghai_org_graph.db                  # 统一 SQLite 数据库（Phase 1 + Phase 2 共 11 表 + 8 视图）
+│   ├── shanghai_phase3_procurements.json      # Phase 3 真实公开中标与工商股权穿透数据
+│   ├── shanghai_phase3_procurements.csv       # Phase 3 真实公开招投标宽表 CSV
+│   ├── compliance_risk_signals.json           # Phase 3 合规风控规则实测输出（R1–R5）
+│   ├── shanghai_org_graph.db                  # 统一 SQLite 数据库（Phase 1+2+3 共 15 表 + 10 视图）
 │   └── archive/                               # v1 历史归档数据
 │       ├── shanghai_municipal_orgs.json
 │       ├── shanghai_municipal_orgs.csv
 │       └── shanghai_municipal_edges.csv
-├── schemas/                                   # Phase 2 Schema 规范与 SQL 迁移 DDL
+├── schemas/                                   # Phase 2/3 Schema 规范与 SQL 迁移 DDL
 │   ├── phase2_migration.sql                   # Phase 2 增量建表与共事/流转视图 DDL
+│   ├── phase3_migration.sql                   # Phase 3 真实采购与企业股权穿透建表/视图 DDL
 │   ├── person_career_record.schema.json       # JSON Schema (Draft 2020-12)
 │   └── sample_person_career.json              # Schema 2.0 核验样本
 ├── scripts/                                   # 可复现构建与同步脚本（均使用相对路径）
@@ -62,16 +67,20 @@ shanghai-org-graph/
 │   ├── build_230_leaders_master.py            # 一把手总表唯一真源脚本
 │   ├── build_tenure_data.py                   # 生成 39 条历史任期记录
 │   ├── migrate_phase2_persons.py              # 自动迁移生成 Phase 2 人员主档与履历总表
+│   ├── build_phase3_procurements.py           # 生成 Phase 3 真实采购与工商股权穿透数据集
 │   ├── sync_leaders_to_graph_v2.py            # 幂等同步脚本：刷新一把手字段与计数进 v2 HTML
-│   ├── build_sqlite_db.py                     # 幂等构建统一 SQLite 数据库（Phase 1 + Phase 2）
+│   ├── sync_phase2_to_timeline.py             # 幂等同步 Phase 2 全量履历/轨迹/共事网络进时间轴
+│   ├── build_sqlite_db.py                     # 幂等构建统一 SQLite 数据库（Phase 1+2+3）
+│   ├── run_risk_rules.py                      # 合规风控规则引擎（R1–R5），输出 JSON 与 Markdown 报告
 │   ├── query_graph.py                         # 只读多跳图谱、共事网络与流转查询 CLI 工具
 │   └── archive/
 │       └── upgrade_graph_v2_with_leaders.py   # 一次性 UI 升级脚本（已执行，勿重复运行）
 └── docs/                                      # 交互式可视化产物与设计文档（可托管于 GitHub Pages）
     ├── index.html                             # 导航入口页
     ├── SCHEMA_PHASE2.md                       # Phase 2 Schema 升级与人员履历设计规范
+    ├── COMPLIANCE_RISK_REPORT.md              # Phase 3 真实采购与合规风控规则实测报告
     ├── shanghai_org_graph_v2.html             # 主图谱：254 节点 + 一把手检索/筛选/红环高亮
-    ├── shanghai_tenure_timeline.html          # 2023–2026 核心部门任期甘特时间轴
+    ├── shanghai_tenure_timeline.html          # Phase 2 全量履历甘特时间轴（4 视图看板）
     └── shanghai_org_graph.html                # v1 市级机构关系图谱（历史归档）
 ```
 
@@ -99,11 +108,20 @@ python3 scripts/build_tenure_data.py
 # 4. 迁移生成 Phase 2 规范化人员主档与履历总表（data/shanghai_persons_career.json/.csv）
 python3 scripts/migrate_phase2_persons.py
 
-# 5. 将最新一把手总表幂等同步进 docs/shanghai_org_graph_v2.html
+# 5. 生成 Phase 3 真实公开招投标与工商股权穿透数据
+python3 scripts/build_phase3_procurements.py
+
+# 6. 将最新一把手总表幂等同步进 docs/shanghai_org_graph_v2.html
 python3 scripts/sync_leaders_to_graph_v2.py
 
-# 6. 原子重建统一 SQLite 数据库（data/shanghai_org_graph.db）
+# 7. 原子重建统一 SQLite 数据库（data/shanghai_org_graph.db）
 python3 scripts/build_sqlite_db.py
+
+# 8. 同步 Phase 2 全量履历/流转/共事网络进交互式甘特时间轴
+python3 scripts/sync_phase2_to_timeline.py
+
+# 9. 运行 Phase 3 合规风控规则引擎（生成 JSON 与 docs/COMPLIANCE_RISK_REPORT.md）
+python3 scripts/run_risk_rules.py
 ```
 
 ## SQLite 统一存储与多跳查询
