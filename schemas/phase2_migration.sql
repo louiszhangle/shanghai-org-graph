@@ -129,6 +129,7 @@ JOIN persons p ON p.person_id = c.person_id
 LEFT JOIN nodes n ON n.id = c.org_id
 ORDER BY
     p.person_id,
+    CASE WHEN c.end_precision = 'ongoing' THEN 1 ELSE 0 END,
     COALESCE(c.start_date, '0000-00-00'),
     COALESCE(c.end_date, '9999-99-99');
 
@@ -196,7 +197,7 @@ SELECT
     ) AS sector_trajectory
 FROM (
     SELECT * FROM career_history
-    ORDER BY person_id, COALESCE(start_date, '0000-00-00'), COALESCE(end_date, '9999-99-99')
+    ORDER BY person_id, CASE WHEN end_precision = 'ongoing' THEN 1 ELSE 0 END, COALESCE(start_date, '0000-00-00'), COALESCE(end_date, '9999-99-99')
 ) c
 JOIN persons p ON p.person_id = c.person_id
 LEFT JOIN nodes n ON n.id = c.org_id

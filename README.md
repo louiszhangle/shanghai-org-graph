@@ -46,22 +46,30 @@ shanghai-org-graph/
 │   ├── shanghai_230_top_leaders_master.csv    # 一把手总表 CSV（便于 Excel 直接打开）
 │   ├── shanghai_tenure_records.json           # 历史任期记录（顶层键：metadata, records）
 │   ├── shanghai_tenure_records.csv            # 历史任期记录 CSV
-│   ├── shanghai_org_graph.db                  # 统一 SQLite 数据库（6 表 + 5 分析视图）
+│   ├── shanghai_persons_career.json           # Phase 2 人员主档与履历总表（237 人、246 条）
+│   ├── shanghai_persons_career.csv            # Phase 2 履历宽表 CSV（UTF-8-BOM）
+│   ├── shanghai_org_graph.db                  # 统一 SQLite 数据库（Phase 1 + Phase 2 共 11 表 + 8 视图）
 │   └── archive/                               # v1 历史归档数据
 │       ├── shanghai_municipal_orgs.json
 │       ├── shanghai_municipal_orgs.csv
 │       └── shanghai_municipal_edges.csv
+├── schemas/                                   # Phase 2 Schema 规范与 SQL 迁移 DDL
+│   ├── phase2_migration.sql                   # Phase 2 增量建表与共事/流转视图 DDL
+│   ├── person_career_record.schema.json       # JSON Schema (Draft 2020-12)
+│   └── sample_person_career.json              # Schema 2.0 核验样本
 ├── scripts/                                   # 可复现构建与同步脚本（均使用相对路径）
 │   ├── build_extended_graph.py                # 生成 v2 扩展图谱（254 节点、397 边）
 │   ├── build_230_leaders_master.py            # 一把手总表唯一真源脚本
 │   ├── build_tenure_data.py                   # 生成 39 条历史任期记录
+│   ├── migrate_phase2_persons.py              # 自动迁移生成 Phase 2 人员主档与履历总表
 │   ├── sync_leaders_to_graph_v2.py            # 幂等同步脚本：刷新一把手字段与计数进 v2 HTML
-│   ├── build_sqlite_db.py                     # 幂等构建统一 SQLite 数据库（含外键校验）
-│   ├── query_graph.py                         # 只读多跳图谱与任免查询 CLI 工具
+│   ├── build_sqlite_db.py                     # 幂等构建统一 SQLite 数据库（Phase 1 + Phase 2）
+│   ├── query_graph.py                         # 只读多跳图谱、共事网络与流转查询 CLI 工具
 │   └── archive/
 │       └── upgrade_graph_v2_with_leaders.py   # 一次性 UI 升级脚本（已执行，勿重复运行）
-└── docs/                                      # 交互式可视化产物（可直接托管于 GitHub Pages）
+└── docs/                                      # 交互式可视化产物与设计文档（可托管于 GitHub Pages）
     ├── index.html                             # 导航入口页
+    ├── SCHEMA_PHASE2.md                       # Phase 2 Schema 升级与人员履历设计规范
     ├── shanghai_org_graph_v2.html             # 主图谱：254 节点 + 一把手检索/筛选/红环高亮
     ├── shanghai_tenure_timeline.html          # 2023–2026 核心部门任期甘特时间轴
     └── shanghai_org_graph.html                # v1 市级机构关系图谱（历史归档）
@@ -88,26 +96,31 @@ python3 scripts/build_230_leaders_master.py
 # 3. 重建任期记录（仅在修改 scripts/build_tenure_data.py 后需要）
 python3 scripts/build_tenure_data.py
 
-# 4. 将最新一把手总表幂等同步进 docs/shanghai_org_graph_v2.html
+# 4. 迁移生成 Phase 2 规范化人员主档与履历总表（data/shanghai_persons_career.json/.csv）
+python3 scripts/migrate_phase2_persons.py
+
+# 5. 将最新一把手总表幂等同步进 docs/shanghai_org_graph_v2.html
 python3 scripts/sync_leaders_to_graph_v2.py
 
-# 5. 原子重建统一 SQLite 数据库（data/shanghai_org_graph.db）
+# 6. 原子重建统一 SQLite 数据库（data/shanghai_org_graph.db）
 python3 scripts/build_sqlite_db.py
 ```
 
 ## SQLite 统一存储与多跳查询
 
-`data/shanghai_org_graph.db` 整合了图谱节点、关系边、风险标签、230 机构一把手总表与历史任期记录（共 6 张基础表：`metadata`、`nodes`、`node_tags`、`edges`、`leaders`、`tenure_records`），并预置 5 个分析视图（`v_org_leaders`、`v_vacant_or_changed_orgs`、`v_category_coverage`、`v_project_approval_chains`、`v_cross_org_person_moves`）。
+`data/shanghai_org_graph.db` 整合了 Phase 1 与 Phase 2 全部数据（共 11 张基础表与 8 个分析视图，含共事重叠网络 `v_cotenure_pairs` 与政企/市区流转视图 `v_revolving_door_candidates`）。
 
 可通过零依赖只读 CLI 直接查询（支持 `--json` 输出）：
 
 ```bash
-python3 scripts/query_graph.py summary                      # 数据库总览与分类覆盖率
+python3 scripts/query_graph.py summary                      # 数据库总览（Phase 1 + Phase 2）与分类覆盖率
 python3 scripts/query_graph.py vacant                       # 查看 11 个原任已免/待补继任机构
 python3 scripts/query_graph.py search 城投                  # 检索机构、一把手与监督关注点
 python3 scripts/query_graph.py chain proj_01                # 穿透项目审批、拨付、审计链及责任机构一把手
 python3 scripts/query_graph.py neighbors proj_01 --hops 2   # 多跳关系穿透（1–4 跳）
-python3 scripts/query_graph.py person 邵军                  # 追踪个人现任与历史跨部门调任轨迹
+python3 scripts/query_graph.py person 骆大进                # 追踪个人主档与规范化履历轨迹（支持同名消歧）
+python3 scripts/query_graph.py cotenure                     # 查看全库共事重叠网络与重叠天数
+python3 scripts/query_graph.py revolving                    # 查看政企互转与跨区/市区交流轨迹
 python3 scripts/query_graph.py sql "SELECT * FROM v_cross_org_person_moves"
 ```
 

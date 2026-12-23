@@ -8,6 +8,8 @@ Examples:
   python3 scripts/query_graph.py chain proj_01
   python3 scripts/query_graph.py vacant
   python3 scripts/query_graph.py person 邵军
+  python3 scripts/query_graph.py cotenure
+  python3 scripts/query_graph.py revolving
   python3 scripts/query_graph.py sql "SELECT * FROM v_category_coverage"
 """
 import argparse
@@ -52,15 +54,15 @@ def cmd_summary(conn: sqlite3.Connection, as_json: bool) -> None:
         SELECT
             (SELECT COUNT(*) FROM nodes) AS total_nodes,
             (SELECT COUNT(*) FROM nodes WHERE node_type='Organization') AS org_nodes,
-            (SELECT COUNT(*) FROM nodes WHERE node_type='Position') AS position_nodes,
-            (SELECT COUNT(*) FROM nodes WHERE node_type='Project') AS project_nodes,
             (SELECT COUNT(*) FROM edges) AS total_edges,
-            (SELECT COUNT(*) FROM edges WHERE is_hierarchy=1) AS hierarchy_edges,
-            (SELECT COUNT(*) FROM edges WHERE is_hierarchy=0) AS cross_edges,
             (SELECT COUNT(*) FROM leaders WHERE status='已核验') AS leaders_verified,
             (SELECT COUNT(*) FROM leaders WHERE status='原任已免/待补继任') AS leaders_changed,
             (SELECT COUNT(*) FROM leaders WHERE status='待核验采集') AS leaders_pending,
-            (SELECT COUNT(*) FROM tenure_records) AS tenure_records
+            (SELECT COUNT(*) FROM tenure_records) AS tenure_records,
+            (SELECT COUNT(*) FROM persons) AS persons_count,
+            (SELECT COUNT(*) FROM career_history) AS career_rows,
+            (SELECT COUNT(*) FROM v_revolving_door_candidates) AS revolving_moves,
+            (SELECT COUNT(*) FROM v_cotenure_pairs) AS cotenure_pairs
         """
     ).fetchall()
     coverage = conn.execute("SELECT * FROM v_category_coverage").fetchall()
@@ -76,7 +78,7 @@ def cmd_summary(conn: sqlite3.Connection, as_json: bool) -> None:
             )
         )
     else:
-        emit(overview, title="数据库总览")
+        emit(overview, title="数据库总览（Phase 1 + Phase 2）")
         print()
         emit(coverage, title="机构分类核验覆盖率")
 
@@ -171,40 +173,64 @@ def cmd_vacant(conn: sqlite3.Connection, as_json: bool) -> None:
 
 def cmd_person(conn: sqlite3.Connection, name: str, as_json: bool) -> None:
     like = f"%{name}%"
-    current = conn.execute(
+    persons = conn.execute(
         """
-        SELECT org_id, short_name, category, leader_name, leader_title,
-               tenure_start_or_as_of, status, source
-        FROM leaders
-        WHERE leader_name LIKE ? OR leader_title LIKE ?
-        ORDER BY org_id
+        SELECT person_id, full_name, current_status, highest_rank, disambiguation_note, primary_source
+        FROM persons
+        WHERE full_name LIKE ?
+           OR person_id IN (SELECT person_id FROM person_aliases WHERE alias_name LIKE ?)
+        ORDER BY person_id
         """,
         (like, like),
     ).fetchall()
-    history = conn.execute(
+    timeline = conn.execute(
         """
-        SELECT id, org_id, org_name, person, role, start_date, end_date, status, change_note, source
-        FROM tenure_records
-        WHERE person LIKE ?
-        ORDER BY COALESCE(NULLIF(start_date, ''), '0000-00-00'), COALESCE(NULLIF(end_date, ''), '9999-99-99')
+        SELECT person_id, full_name, org_id, org_display_name, org_sector, role,
+               start_date, start_precision, end_date, end_precision,
+               tenure_status, move_type, change_note, source
+        FROM v_person_career_timeline
+        WHERE full_name LIKE ?
+           OR person_id IN (SELECT person_id FROM person_aliases WHERE alias_name LIKE ?)
         """,
-        (like,),
+        (like, like),
     ).fetchall()
     if as_json:
         print(
             json.dumps(
                 {
-                    "current_leaders": [dict(r) for r in current],
-                    "tenure_history": [dict(r) for r in history],
+                    "persons": [dict(r) for r in persons],
+                    "career_timeline": [dict(r) for r in timeline],
                 },
                 ensure_ascii=False,
                 indent=2,
             )
         )
     else:
-        emit(current, title=f"一把手总表匹配: {name}")
+        emit(persons, title=f"人员主档匹配（Phase 2）: {name}")
         print()
-        emit(history, title=f"历史任期记录匹配: {name}")
+        emit(timeline, title=f"规范化履历轨迹: {name}")
+
+
+def cmd_cotenure(conn: sqlite3.Connection, org_id: str | None, as_json: bool) -> None:
+    if org_id:
+        rows = conn.execute(
+            "SELECT * FROM v_cotenure_pairs WHERE org_id = ? ORDER BY overlap_days DESC",
+            (org_id,),
+        ).fetchall()
+        title = f"机构 {org_id} 共事重叠对"
+    else:
+        rows = conn.execute(
+            "SELECT * FROM v_cotenure_pairs ORDER BY overlap_days DESC"
+        ).fetchall()
+        title = "全库共事重叠网络（v_cotenure_pairs）"
+    emit(rows, as_json=as_json, title=title)
+
+
+def cmd_revolving(conn: sqlite3.Connection, as_json: bool) -> None:
+    rows = conn.execute(
+        "SELECT * FROM v_revolving_door_candidates ORDER BY sector_count DESC, org_count DESC, person_id"
+    ).fetchall()
+    emit(rows, as_json=as_json, title="政企互转与跨区/市区交流轨迹（v_revolving_door_candidates）")
 
 
 def cmd_sql(conn: sqlite3.Connection, query: str, as_json: bool) -> None:
@@ -231,8 +257,13 @@ def main() -> None:
 
     sub.add_parser("vacant", help="List organizations with vacant/changed leaders")
 
-    p_person = sub.add_parser("person", help="Trace a person across leaders & tenure records")
+    p_person = sub.add_parser("person", help="Trace a person across Phase 2 persons & career_history")
     p_person.add_argument("name")
+
+    p_co = sub.add_parser("cotenure", help="Show co-tenure overlap pairs")
+    p_co.add_argument("org_id", nargs="?", default=None)
+
+    sub.add_parser("revolving", help="Show cross-sector / revolving-door / cross-district trajectories")
 
     p_sql = sub.add_parser("sql", help="Run a read-only SQL SELECT query")
     p_sql.add_argument("query")
@@ -252,6 +283,10 @@ def main() -> None:
             cmd_vacant(conn, args.json)
         elif args.cmd == "person":
             cmd_person(conn, args.name, args.json)
+        elif args.cmd == "cotenure":
+            cmd_cotenure(conn, args.org_id, args.json)
+        elif args.cmd == "revolving":
+            cmd_revolving(conn, args.json)
         elif args.cmd == "sql":
             cmd_sql(conn, args.query, args.json)
     finally:

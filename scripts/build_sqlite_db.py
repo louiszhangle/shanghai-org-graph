@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build unified SQLite storage layer (data/shanghai_org_graph.db) from JSON sources.
+"""Build unified SQLite storage layer (data/shanghai_org_graph.db) from Phase 1 + Phase 2 JSON sources.
 
 Idempotent: builds into a temporary file, validates foreign keys and row counts,
 then atomically replaces data/shanghai_org_graph.db.
@@ -11,10 +11,14 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
+SCHEMA_DIR = ROOT_DIR / "schemas"
 
 GRAPH_JSON = DATA_DIR / "shanghai_full_graph_v2.json"
 LEADERS_JSON = DATA_DIR / "shanghai_230_top_leaders_master.json"
 TENURE_JSON = DATA_DIR / "shanghai_tenure_records.json"
+PERSONS_JSON = DATA_DIR / "shanghai_persons_career.json"
+PHASE2_SQL = SCHEMA_DIR / "phase2_migration.sql"
+
 DB_PATH = DATA_DIR / "shanghai_org_graph.db"
 TMP_DB_PATH = DATA_DIR / "shanghai_org_graph.db.tmp"
 
@@ -101,7 +105,7 @@ CREATE INDEX idx_tenure_org       ON tenure_records(org_id);
 CREATE INDEX idx_tenure_person    ON tenure_records(person);
 CREATE INDEX idx_tenure_status    ON tenure_records(status);
 
--- Analytical Views
+-- Phase 1 Analytical Views
 CREATE VIEW v_org_leaders AS
 SELECT
     n.id AS org_id,
@@ -209,6 +213,7 @@ def build_db() -> None:
     graph = json.loads(GRAPH_JSON.read_text(encoding="utf-8"))
     leaders = json.loads(LEADERS_JSON.read_text(encoding="utf-8"))
     tenure = json.loads(TENURE_JSON.read_text(encoding="utf-8"))
+    persons_data = json.loads(PERSONS_JSON.read_text(encoding="utf-8")) if PERSONS_JSON.exists() else None
 
     if TMP_DB_PATH.exists():
         TMP_DB_PATH.unlink()
@@ -216,6 +221,8 @@ def build_db() -> None:
     conn = sqlite3.connect(TMP_DB_PATH)
     try:
         conn.executescript(SCHEMA_SQL)
+        if PHASE2_SQL.exists():
+            conn.executescript(PHASE2_SQL.read_text(encoding="utf-8"))
 
         # 1. Metadata
         meta_rows = [
@@ -244,12 +251,23 @@ def build_db() -> None:
                 json.dumps(tenure["metadata"], ensure_ascii=False),
             ),
         ]
+        if persons_data:
+            meta_rows.append(
+                (
+                    "persons_career_v2",
+                    persons_data["metadata"].get("title"),
+                    persons_data["metadata"].get("as_of_date"),
+                    persons_data["metadata"].get("schema_version"),
+                    persons_data["metadata"].get("note"),
+                    json.dumps(persons_data["metadata"], ensure_ascii=False),
+                )
+            )
         conn.executemany(
             "INSERT INTO metadata (dataset, title, as_of_date, version, note, raw_json) VALUES (?, ?, ?, ?, ?, ?)",
             meta_rows,
         )
 
-        # 2. Nodes (insert with FK deferred to avoid parent ordering issues)
+        # 2. Nodes
         conn.execute("PRAGMA foreign_keys = OFF;")
         node_rows = []
         tag_rows = []
@@ -293,7 +311,7 @@ def build_db() -> None:
             tag_rows,
         )
 
-        # 3. Edges (hierarchy + cross_edges)
+        # 3. Edges
         cross_edges = [
             (e["source"], e["target"], e["relation"], e["type"], 0)
             for e in graph["cross_edges"]
@@ -353,18 +371,111 @@ def build_db() -> None:
             tenure_rows,
         )
 
+        # 6. Phase 2: Persons, Aliases, Career History, Education Records
+        p_rows, alias_rows, car_rows, edu_rows = [], [], [], []
+        if persons_data:
+            for p in persons_data["persons"]:
+                p_rows.append(
+                    (
+                        p["person_id"],
+                        p["full_name"],
+                        p.get("birth_year_month"),
+                        p.get("gender"),
+                        p.get("hometown"),
+                        p.get("highest_rank"),
+                        p["current_status"],
+                        p.get("disambiguation_note"),
+                        p.get("public_bio_summary"),
+                        p["primary_source"],
+                        p.get("source_url"),
+                        p["verified_as_of"],
+                    )
+                )
+                for al in p.get("aliases") or []:
+                    alias_rows.append((al, p["person_id"], None, "display_variant"))
+                for c in p.get("career_history") or []:
+                    car_rows.append(
+                        (
+                            c["career_id"],
+                            p["person_id"],
+                            c.get("org_id"),
+                            c["org_name_raw"],
+                            c["org_sector"],
+                            c["role"],
+                            c.get("role_level"),
+                            int(bool(c.get("is_top_leader"))),
+                            c.get("start_date"),
+                            c["start_precision"],
+                            c.get("end_date"),
+                            c["end_precision"],
+                            c["tenure_status"],
+                            c.get("move_type"),
+                            c.get("change_note"),
+                            c["source"],
+                            c.get("source_url"),
+                            c["verified_as_of"],
+                            c.get("legacy_tenure_id"),
+                        )
+                    )
+                for e in p.get("education_records") or []:
+                    edu_rows.append(
+                        (
+                            e["edu_id"],
+                            p["person_id"],
+                            e["school"],
+                            e.get("department"),
+                            e.get("major"),
+                            e.get("degree"),
+                            e.get("start_year"),
+                            e.get("end_year"),
+                            e["source"],
+                            e.get("source_url"),
+                        )
+                    )
+
+            conn.executemany(
+                """INSERT INTO persons (
+                    person_id, full_name, birth_year_month, gender, hometown,
+                    highest_rank, current_status, disambiguation_note, public_bio_summary,
+                    primary_source, source_url, verified_as_of
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                p_rows,
+            )
+            conn.executemany(
+                "INSERT INTO person_aliases (alias_name, person_id, org_id, alias_type) VALUES (?, ?, ?, ?)",
+                alias_rows,
+            )
+            conn.executemany(
+                """INSERT INTO career_history (
+                    career_id, person_id, org_id, org_name_raw, org_sector, role,
+                    role_level, is_top_leader, start_date, start_precision,
+                    end_date, end_precision, tenure_status, move_type, change_note,
+                    source, source_url, verified_as_of, legacy_tenure_id
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                car_rows,
+            )
+            conn.executemany(
+                """INSERT INTO education_records (
+                    edu_id, person_id, school, department, major, degree,
+                    start_year, end_year, source, source_url
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                edu_rows,
+            )
+
         # Integrity verification
         fk_errors = conn.execute("PRAGMA foreign_key_check;").fetchall()
         assert not fk_errors, f"Foreign key check failed: {fk_errors}"
 
         counts = {
             tbl: conn.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0]
-            for tbl in ("nodes", "node_tags", "edges", "leaders", "tenure_records")
+            for tbl in ("nodes", "node_tags", "edges", "leaders", "tenure_records", "persons", "person_aliases", "career_history")
         }
         assert counts["nodes"] == len(graph["nodes"]), counts
         assert counts["edges"] == len(hier_edges) + len(cross_edges), counts
         assert counts["leaders"] == len(leaders["rows"]), counts
         assert counts["tenure_records"] == len(tenure["records"]), counts
+        assert counts["persons"] == len(p_rows), counts
+        assert counts["career_history"] == len(car_rows), counts
 
         conn.commit()
     finally:
@@ -374,10 +485,14 @@ def build_db() -> None:
     size_kb = DB_PATH.stat().st_size / 1024
     print(f"Built {DB_PATH.relative_to(ROOT_DIR)} ({size_kb:.1f} KB)")
     print(
-        f"Counts: nodes={counts['nodes']}, edges={counts['edges']} "
+        f"Phase 1: nodes={counts['nodes']}, edges={counts['edges']} "
         f"(hierarchy={len(hier_edges)}, cross={len(cross_edges)}), "
         f"node_tags={counts['node_tags']}, leaders={counts['leaders']}, "
         f"tenure_records={counts['tenure_records']}"
+    )
+    print(
+        f"Phase 2: persons={counts['persons']}, aliases={counts['person_aliases']}, "
+        f"career_history={counts['career_history']}, education={len(edu_rows)}"
     )
 
 
