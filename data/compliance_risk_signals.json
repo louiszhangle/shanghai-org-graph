@@ -1,14 +1,17 @@
 {
   "metadata": {
-    "title": "上海市组织架构与公开招投标合规异常分析实测报告（Phase 3）",
-    "generated_at": "2026-12-23 19:15",
+    "title": "上海市组织架构与公开招投标合规异常分析实测报告（Phase 3.1：含杨浦区 2023–2026 份额突变分析）",
+    "generated_at": "2026-12-23 19:29",
     "compliance_disclaimer": "本报告全部数据来自公开政务、招投标平台及上市公司公告；输出内容仅为客观关联线索与合规复核优先级提示，不构成对任何单位或个人的违法违纪定性。",
     "signal_counts": {
-      "rule1_follow_official": 5,
+      "rule1_follow_official": 6,
       "rule2_bid_clusters": 2,
       "rule3_vacant_ripple": 11,
-      "rule4_revolving_door": 4,
-      "rule5_top_cotenure": 10
+      "rule4_revolving_door": 6,
+      "rule5_top_cotenure": 10,
+      "rule6_share_shift_verticals": 3,
+      "rule7_internal_sasac_awards": 1,
+      "rule7_agencies_tracked": 6
     }
   },
   "rule1_follow_the_official": [
@@ -47,6 +50,24 @@
       "bid_rank": 2,
       "review_note": "高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。",
       "source": "S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"
+    },
+    {
+      "rule_id": "R1_FOLLOW_OFFICIAL_DIRECT",
+      "severity": "HIGH",
+      "pattern": "前任职主体（或其全资子公司）在新任职机构发包项目中标/候选",
+      "person_id": "per_0119",
+      "person": "杭迎伟",
+      "trajectory": "上海建工(党委书记、董事长) -> 上海城投集团(董事长)",
+      "transfer_date": "2025-12",
+      "proc_id": "proc_ct_2026_05",
+      "project_name": "吴淞江工程（上海段）（练祁河-蕰藻浜）桥梁工程施工2标",
+      "award_date": "2026-08-26",
+      "amount_wan_rmb": 22200.0,
+      "bidder": "上海建工",
+      "ultimate_parent": "上海建工集团",
+      "bid_rank": 1,
+      "review_note": "高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。",
+      "source": "上海建工（600170）中标公告（新浪财经/同壁财经 2026-08-26）"
     },
     {
       "rule_id": "R1_FOLLOW_OFFICIAL_REGULATOR",
@@ -251,6 +272,13 @@
       "sector_trajectory": "市交通委[党政机关:主任] -> 上港集团[市属国企:董事长]"
     },
     {
+      "person_id": "per_0039",
+      "full_name": "周海鹰",
+      "sector_count": 1,
+      "org_count": 2,
+      "sector_trajectory": "静安区[党政机关:区委常委、副区长] -> 杨浦区[党政机关:区委副书记、区长] -> 杨浦区[党政机关:区委书记]"
+    },
+    {
       "person_id": "per_0081",
       "full_name": "徐惠丽",
       "sector_count": 1,
@@ -263,6 +291,13 @@
       "sector_count": 1,
       "org_count": 2,
       "sector_trajectory": "市住建委[党政机关:主任] -> 普陀区[党政机关:区委书记]"
+    },
+    {
+      "person_id": "per_0180",
+      "full_name": "薛侃",
+      "sector_count": 1,
+      "org_count": 2,
+      "sector_trajectory": "杨浦区[党政机关:区委书记（前任区长）] -> 市委社会工作部[党政机关:市委社会工作部部长]"
     },
     {
       "person_id": "per_0226",
@@ -403,5 +438,369 @@
       "overlap_end": "2026-12-23",
       "overlap_days": 215
     }
-  ]
+  ],
+  "rule6_share_shift": [
+    {
+      "vertical": "杨浦区全口径（2023–2026 全部 11 笔真实公开标段）",
+      "cutoff_date": "2026-08-31",
+      "scope_note": "切分节点：2026-08-31（周海鹰由杨浦区区长升任区委书记，周嵘 2026-09-04 接任代区长）。统计提示：调任后窗口仅 4 个月（n=3），属早期突变初筛信号。",
+      "pre_window": {
+        "count": 8,
+        "total_amount_wan": 343040.79
+      },
+      "post_window": {
+        "count": 3,
+        "total_amount_wan": 21021.49
+      },
+      "groups": [
+        {
+          "group": "上海建工集团",
+          "pre_count": 0,
+          "pre_amount_wan": 0,
+          "pre_amount_share_pct": 0.0,
+          "pre_count_share_pct": 0.0,
+          "post_count": 3,
+          "post_amount_wan": 21021.49,
+          "post_amount_share_pct": 100.0,
+          "post_count_share_pct": 100.0,
+          "delta_amount_pp": 100.0,
+          "delta_count_pp": 100.0,
+          "shift_tag": "NEW_ENTRY（0%→新进跃升）"
+        },
+        {
+          "group": "上海市杨浦区国资委（同济科技系）",
+          "pre_count": 3,
+          "pre_amount_wan": 336351.53,
+          "pre_amount_share_pct": 98.05,
+          "pre_count_share_pct": 37.5,
+          "post_count": 0,
+          "post_amount_wan": 0,
+          "post_amount_share_pct": 0.0,
+          "post_count_share_pct": 0.0,
+          "delta_amount_pp": -98.05,
+          "delta_count_pp": -37.5,
+          "shift_tag": "DROP_TO_ZERO（份额归零）"
+        },
+        {
+          "group": "上海舜申建筑工程有限公司",
+          "pre_count": 1,
+          "pre_amount_wan": 2292.25,
+          "pre_amount_share_pct": 0.67,
+          "pre_count_share_pct": 12.5,
+          "post_count": 0,
+          "post_amount_wan": 0,
+          "post_amount_share_pct": 0.0,
+          "post_count_share_pct": 0.0,
+          "delta_amount_pp": -0.67,
+          "delta_count_pp": -12.5,
+          "shift_tag": "DROP_TO_ZERO（份额归零）"
+        },
+        {
+          "group": "上海濑江建设工程有限公司",
+          "pre_count": 1,
+          "pre_amount_wan": 2068.33,
+          "pre_amount_share_pct": 0.6,
+          "pre_count_share_pct": 12.5,
+          "post_count": 0,
+          "post_amount_wan": 0,
+          "post_amount_share_pct": 0.0,
+          "post_count_share_pct": 0.0,
+          "delta_amount_pp": -0.6,
+          "delta_count_pp": -12.5,
+          "shift_tag": "DROP_TO_ZERO（份额归零）"
+        },
+        {
+          "group": "上海中旭建设工程有限公司",
+          "pre_count": 1,
+          "pre_amount_wan": 1406.96,
+          "pre_amount_share_pct": 0.41,
+          "pre_count_share_pct": 12.5,
+          "post_count": 0,
+          "post_amount_wan": 0,
+          "post_amount_share_pct": 0.0,
+          "post_count_share_pct": 0.0,
+          "delta_amount_pp": -0.41,
+          "delta_count_pp": -12.5,
+          "shift_tag": "DROP_TO_ZERO（份额归零）"
+        },
+        {
+          "group": "上海皓科加固工程有限公司",
+          "pre_count": 1,
+          "pre_amount_wan": 479.22,
+          "pre_amount_share_pct": 0.14,
+          "pre_count_share_pct": 12.5,
+          "post_count": 0,
+          "post_amount_wan": 0,
+          "post_amount_share_pct": 0.0,
+          "post_count_share_pct": 0.0,
+          "delta_amount_pp": -0.14,
+          "delta_count_pp": -12.5,
+          "shift_tag": "DROP_TO_ZERO（份额归零）"
+        },
+        {
+          "group": "上海住建工程集团有限公司",
+          "pre_count": 1,
+          "pre_amount_wan": 442.5,
+          "pre_amount_share_pct": 0.13,
+          "pre_count_share_pct": 12.5,
+          "post_count": 0,
+          "post_amount_wan": 0,
+          "post_amount_share_pct": 0.0,
+          "post_count_share_pct": 0.0,
+          "delta_amount_pp": -0.13,
+          "delta_count_pp": -12.5,
+          "shift_tag": "DROP_TO_ZERO（份额归零）"
+        }
+      ]
+    },
+    {
+      "vertical": "杨浦区同质子口径（单笔 < 1 亿元修缮与改扩建标段，n=8）",
+      "cutoff_date": "2026-08-31",
+      "scope_note": "剔除 2023–2024 年三笔超 7 亿元超大房建项目以消除大单偏态；对比调任前（5 笔修缮）与调任后（3 笔修缮/滨江改扩建）的中标主体结构突变。",
+      "pre_window": {
+        "count": 5,
+        "total_amount_wan": 6689.26
+      },
+      "post_window": {
+        "count": 3,
+        "total_amount_wan": 21021.49
+      },
+      "groups": [
+        {
+          "group": "上海建工集团",
+          "pre_count": 0,
+          "pre_amount_wan": 0,
+          "pre_amount_share_pct": 0.0,
+          "pre_count_share_pct": 0.0,
+          "post_count": 3,
+          "post_amount_wan": 21021.49,
+          "post_amount_share_pct": 100.0,
+          "post_count_share_pct": 100.0,
+          "delta_amount_pp": 100.0,
+          "delta_count_pp": 100.0,
+          "shift_tag": "NEW_ENTRY（0%→新进跃升）"
+        },
+        {
+          "group": "上海舜申建筑工程有限公司",
+          "pre_count": 1,
+          "pre_amount_wan": 2292.25,
+          "pre_amount_share_pct": 34.27,
+          "pre_count_share_pct": 20.0,
+          "post_count": 0,
+          "post_amount_wan": 0,
+          "post_amount_share_pct": 0.0,
+          "post_count_share_pct": 0.0,
+          "delta_amount_pp": -34.27,
+          "delta_count_pp": -20.0,
+          "shift_tag": "DROP_TO_ZERO（份额归零）"
+        },
+        {
+          "group": "上海濑江建设工程有限公司",
+          "pre_count": 1,
+          "pre_amount_wan": 2068.33,
+          "pre_amount_share_pct": 30.92,
+          "pre_count_share_pct": 20.0,
+          "post_count": 0,
+          "post_amount_wan": 0,
+          "post_amount_share_pct": 0.0,
+          "post_count_share_pct": 0.0,
+          "delta_amount_pp": -30.92,
+          "delta_count_pp": -20.0,
+          "shift_tag": "DROP_TO_ZERO（份额归零）"
+        },
+        {
+          "group": "上海中旭建设工程有限公司",
+          "pre_count": 1,
+          "pre_amount_wan": 1406.96,
+          "pre_amount_share_pct": 21.03,
+          "pre_count_share_pct": 20.0,
+          "post_count": 0,
+          "post_amount_wan": 0,
+          "post_amount_share_pct": 0.0,
+          "post_count_share_pct": 0.0,
+          "delta_amount_pp": -21.03,
+          "delta_count_pp": -20.0,
+          "shift_tag": "DROP_TO_ZERO（份额归零）"
+        },
+        {
+          "group": "上海皓科加固工程有限公司",
+          "pre_count": 1,
+          "pre_amount_wan": 479.22,
+          "pre_amount_share_pct": 7.16,
+          "pre_count_share_pct": 20.0,
+          "post_count": 0,
+          "post_amount_wan": 0,
+          "post_amount_share_pct": 0.0,
+          "post_count_share_pct": 0.0,
+          "delta_amount_pp": -7.16,
+          "delta_count_pp": -20.0,
+          "shift_tag": "DROP_TO_ZERO（份额归零）"
+        },
+        {
+          "group": "上海住建工程集团有限公司",
+          "pre_count": 1,
+          "pre_amount_wan": 442.5,
+          "pre_amount_share_pct": 6.62,
+          "pre_count_share_pct": 20.0,
+          "post_count": 0,
+          "post_amount_wan": 0,
+          "post_amount_share_pct": 0.0,
+          "post_count_share_pct": 0.0,
+          "delta_amount_pp": -6.62,
+          "delta_count_pp": -20.0,
+          "shift_tag": "DROP_TO_ZERO（份额归零）"
+        }
+      ]
+    },
+    {
+      "vertical": "上海城投集团（2023–2026 共 7 笔真实公开标段）",
+      "cutoff_date": "2025-12-01",
+      "scope_note": "切分节点：2025-12-01（杭迎伟由上海建工董事长调任上海城投董事长）。统计提示：调任前样本仅收录 1 笔水表集采（n=1），需继续补采 2023–2025 年城投大型基建标段以提高基线稳健度。",
+      "pre_window": {
+        "count": 1,
+        "total_amount_wan": 5212.47
+      },
+      "post_window": {
+        "count": 6,
+        "total_amount_wan": 208018.96
+      },
+      "groups": [
+        {
+          "group": "杭州山科智能科技股份有限公司",
+          "pre_count": 1,
+          "pre_amount_wan": 5212.47,
+          "pre_amount_share_pct": 100.0,
+          "pre_count_share_pct": 100.0,
+          "post_count": 1,
+          "post_amount_wan": 9936.0,
+          "post_amount_share_pct": 4.78,
+          "post_count_share_pct": 16.67,
+          "delta_amount_pp": -95.22,
+          "delta_count_pp": -83.33,
+          "shift_tag": "DECLINE（-95.22pp）"
+        },
+        {
+          "group": "上海建工集团",
+          "pre_count": 0,
+          "pre_amount_wan": 0,
+          "pre_amount_share_pct": 0.0,
+          "pre_count_share_pct": 0.0,
+          "post_count": 2,
+          "post_amount_wan": 101485.67,
+          "post_amount_share_pct": 48.79,
+          "post_count_share_pct": 33.33,
+          "delta_amount_pp": 48.79,
+          "delta_count_pp": 33.33,
+          "shift_tag": "NEW_ENTRY（0%→新进跃升）"
+        },
+        {
+          "group": "中国中铁股份有限公司",
+          "pre_count": 0,
+          "pre_amount_wan": 0,
+          "pre_amount_share_pct": 0.0,
+          "pre_count_share_pct": 0.0,
+          "post_count": 1,
+          "post_amount_wan": 56398.82,
+          "post_amount_share_pct": 27.11,
+          "post_count_share_pct": 16.67,
+          "delta_amount_pp": 27.11,
+          "delta_count_pp": 16.67,
+          "shift_tag": "NEW_ENTRY（0%→新进跃升）"
+        },
+        {
+          "group": "隧道股份（上海城建集团）",
+          "pre_count": 0,
+          "pre_amount_wan": 0,
+          "pre_amount_share_pct": 0.0,
+          "pre_count_share_pct": 0.0,
+          "post_count": 1,
+          "post_amount_wan": 39798.47,
+          "post_amount_share_pct": 19.13,
+          "post_count_share_pct": 16.67,
+          "delta_amount_pp": 19.13,
+          "delta_count_pp": 16.67,
+          "shift_tag": "NEW_ENTRY（0%→新进跃升）"
+        },
+        {
+          "group": "中公高科养护科技股份有限公司",
+          "pre_count": 0,
+          "pre_amount_wan": 0,
+          "pre_amount_share_pct": 0.0,
+          "pre_count_share_pct": 0.0,
+          "post_count": 1,
+          "post_amount_wan": 400.0,
+          "post_amount_share_pct": 0.19,
+          "post_count_share_pct": 16.67,
+          "delta_amount_pp": 0.19,
+          "delta_count_pp": 16.67,
+          "shift_tag": "NEW_ENTRY（0%→新进跃升）"
+        }
+      ]
+    }
+  ],
+  "rule7_related_soe_and_agency": {
+    "internal_sasac_awards": [
+      {
+        "proc_id": "proc_yp_2024_01",
+        "project_name": "杨浦区黄兴路/凤城路/周家嘴路/控江路地块建设工程（同济科技公告2024-020）",
+        "award_date": "2024-05-18",
+        "amount_wan_rmb": 138315.3271,
+        "owner_entity_raw": "上海卫百辛（集团）有限公司",
+        "sasac_org": "杨浦区国资委",
+        "winner_name": "上海同济建设",
+        "ultimate_parent": "上海市杨浦区国资委（同济科技系）",
+        "source": "同济科技（600846）公告编号2024-020（上交所/巨潮资讯 2024-05-18）"
+      }
+    ],
+    "agency_concentration": [
+      {
+        "company_id": "comp_ag_yiyue",
+        "agency_name": "上海亿越咨询",
+        "scope_area": "杨浦区",
+        "tender_count": 3,
+        "total_amount_wan": 13300.92,
+        "proc_list": "proc_yp_2025_02(2025-09-15), proc_yp_2025_03(2025-11-10), proc_yp_2026_03(2026-11-20)"
+      },
+      {
+        "company_id": "comp_ag_huangpu",
+        "agency_name": "上海煌浦咨询",
+        "scope_area": "杨浦区",
+        "tender_count": 2,
+        "total_amount_wan": 921.72,
+        "proc_list": "proc_yp_2025_01(2025-02-13), proc_yp_2026_02(2026-07-24)"
+      },
+      {
+        "company_id": "comp_ag_shenxuan",
+        "agency_name": "上海申轩咨询",
+        "scope_area": "上海城投集团",
+        "tender_count": 1,
+        "total_amount_wan": 9936.0,
+        "proc_list": "proc_real_05(2026-09-18)"
+      },
+      {
+        "company_id": "comp_ag_yuejiu",
+        "agency_name": "上海月久咨询",
+        "scope_area": "普陀区",
+        "tender_count": 1,
+        "total_amount_wan": 5813.3,
+        "proc_list": "proc_real_01(2026-05-18)"
+      },
+      {
+        "company_id": "comp_ag_xiangpu",
+        "agency_name": "上海祥浦监理咨询",
+        "scope_area": "杨浦区",
+        "tender_count": 1,
+        "total_amount_wan": 5121.14,
+        "proc_list": "proc_yp_2026_05(2026-12-14)"
+      },
+      {
+        "company_id": "comp_ag_tongji_pm",
+        "agency_name": "上海同济监理咨询",
+        "scope_area": "杨浦区",
+        "tender_count": 1,
+        "total_amount_wan": 1406.96,
+        "proc_list": "proc_yp_2026_01(2026-03-31)"
+      }
+    ]
+  }
 }

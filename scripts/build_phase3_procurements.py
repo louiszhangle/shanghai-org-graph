@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Build Phase 3 real public procurement & corporate equity dataset (Shanghai Citic/Chengtou + Putuo vertical).
+"""Build Phase 3 real public procurement & corporate equity dataset (2023-2026).
+
+Verticals:
+  1. 杨浦区基建、城市更新与住宅修缮（dist_yp / d_yp_soe / d_yp_gzw）— 2023-2026 历史与现期对照样本（11 笔）
+  2. 上海城投集团（soe_cit_ct）— 2023-2026 历史与现期对照样本（7 笔）
+  3. 普陀区基建与城市更新（dist_pt / d_pt_soe）— 2026 样本（1 笔独立 + 3 笔 S5 沪嘉跨区标段）
 
 Strictly zero fabrication: every procurement record, amount, date, bidder, and parent-subsidiary
 equity link is sourced from verifiable public Shanghai procurement platforms or listed-company filings.
@@ -38,6 +43,26 @@ COMPANIES = [
         "linked_org_id": None,
         "source": "企查查/上海建工公告（上海建工 100% 持股全资子公司）",
     },
+    {
+        "company_id": "comp_scg_4j",
+        "full_name": "上海建工四建集团有限公司",
+        "short_name": "上海建工四建",
+        "stock_code": None,
+        "company_type": "国企子公司",
+        "ultimate_parent": "上海建工集团",
+        "linked_org_id": None,
+        "source": "上海建工公开年报（上海建工 100% 持股全资子公司）",
+    },
+    {
+        "company_id": "comp_scg_smedi",
+        "full_name": "上海市政工程设计研究总院（集团）有限公司",
+        "short_name": "上海市政总院",
+        "stock_code": None,
+        "company_type": "国企子公司",
+        "ultimate_parent": "上海建工集团",
+        "linked_org_id": None,
+        "source": "上海建工公开年报（上海建工 100% 持股全资核心设计工程集团）",
+    },
     # 隧道股份系
     {
         "company_id": "comp_stec_parent",
@@ -68,6 +93,37 @@ COMPANIES = [
         "ultimate_parent": "隧道股份（上海城建集团）",
         "linked_org_id": None,
         "source": "上交所债券法律意见书 2026-06（隧道股份 100% 控股一级全资子公司）",
+    },
+    # 杨浦区国资系（同济科技 / 卫百辛集团）
+    {
+        "company_id": "comp_yp_tjkj",
+        "full_name": "上海同济科技实业股份有限公司",
+        "short_name": "同济科技",
+        "stock_code": "600846.SH",
+        "company_type": "上市公司",
+        "ultimate_parent": "上海市杨浦区国资委（同济科技系）",
+        "linked_org_id": "d_yp_gzw",
+        "source": "同济科技 2024-020 公告（实际控制人为上海市杨浦区国资委）",
+    },
+    {
+        "company_id": "comp_yp_tjjs",
+        "full_name": "上海同济建设有限公司",
+        "short_name": "上海同济建设",
+        "stock_code": None,
+        "company_type": "国企子公司",
+        "ultimate_parent": "上海市杨浦区国资委（同济科技系）",
+        "linked_org_id": None,
+        "source": "同济科技 2024-020 / 2024-027 公告（同济科技 100% 全资子公司）",
+    },
+    {
+        "company_id": "comp_yp_wbx",
+        "full_name": "上海卫百辛（集团）有限公司",
+        "short_name": "上海卫百辛集团",
+        "stock_code": None,
+        "company_type": "国企子公司",
+        "ultimate_parent": "上海市杨浦区国资委（卫百辛系）",
+        "linked_org_id": "d_yp_gzw",
+        "source": "同济科技 2024-020 公告（受上海市杨浦区国资委控制的区属房管集团）",
     },
     # 中国中铁系
     {
@@ -109,7 +165,7 @@ COMPANIES = [
         "company_type": "上市公司",
         "ultimate_parent": "杭州山科智能科技股份有限公司",
         "linked_org_id": None,
-        "source": "山科智能中标公告（新浪财经/搜狐 2026-09-18）",
+        "source": "山科智能中标公告（财联社 2023-07-14；新浪财经 2026-09-18）",
     },
     {
         "company_id": "comp_zggk",
@@ -120,6 +176,67 @@ COMPANIES = [
         "ultimate_parent": "中公高科养护科技股份有限公司",
         "linked_org_id": None,
         "source": "中公高科中标公告（新浪财经/同壁财经 2026-08-13）",
+    },
+    # 杨浦区住宅修缮其他真实中标/候选企业
+    {
+        "company_id": "comp_yp_haoke",
+        "full_name": "上海皓科加固工程有限公司",
+        "short_name": "上海皓科加固",
+        "stock_code": None,
+        "company_type": "其他企业",
+        "ultimate_parent": "上海皓科加固工程有限公司",
+        "linked_org_id": None,
+        "source": "上海市房管局住宅修缮招投标平台 2025-02-13",
+    },
+    {
+        "company_id": "comp_yp_tiande",
+        "full_name": "上海天德建设（集团）有限公司",
+        "short_name": "上海天德建设",
+        "stock_code": None,
+        "company_type": "其他企业",
+        "ultimate_parent": "上海天德建设（集团）有限公司",
+        "linked_org_id": None,
+        "source": "上海市房管局住宅修缮招投标平台 2025-02-13",
+    },
+    {
+        "company_id": "comp_yp_shunshen",
+        "full_name": "上海舜申建筑工程有限公司",
+        "short_name": "上海舜申建筑",
+        "stock_code": None,
+        "company_type": "其他企业",
+        "ultimate_parent": "上海舜申建筑工程有限公司",
+        "linked_org_id": None,
+        "source": "上海市房管局住宅修缮招投标平台 2025-09-15",
+    },
+    {
+        "company_id": "comp_yp_laijiang",
+        "full_name": "上海濑江建设工程有限公司",
+        "short_name": "上海濑江建设",
+        "stock_code": None,
+        "company_type": "其他企业",
+        "ultimate_parent": "上海濑江建设工程有限公司",
+        "linked_org_id": None,
+        "source": "上海市房管局住宅修缮招投标平台 2025-11-10",
+    },
+    {
+        "company_id": "comp_yp_zhongxu",
+        "full_name": "上海中旭建设工程有限公司",
+        "short_name": "上海中旭建设",
+        "stock_code": None,
+        "company_type": "其他企业",
+        "ultimate_parent": "上海中旭建设工程有限公司",
+        "linked_org_id": None,
+        "source": "上海市房管局住宅修缮招投标平台 2026-03-31",
+    },
+    {
+        "company_id": "comp_yp_zhujian",
+        "full_name": "上海住建工程集团有限公司",
+        "short_name": "上海住建工程",
+        "stock_code": None,
+        "company_type": "其他企业",
+        "ultimate_parent": "上海住建工程集团有限公司",
+        "linked_org_id": None,
+        "source": "上海市房管局住宅修缮招投标平台 2026-07-24",
     },
     # 招标代理机构
     {
@@ -141,6 +258,46 @@ COMPANIES = [
         "ultimate_parent": None,
         "linked_org_id": None,
         "source": "山科智能中标公告 2026-09-18",
+    },
+    {
+        "company_id": "comp_ag_yiyue",
+        "full_name": "上海亿越工程咨询有限公司",
+        "short_name": "上海亿越咨询",
+        "stock_code": None,
+        "company_type": "招标代理",
+        "ultimate_parent": None,
+        "linked_org_id": None,
+        "source": "上海市房管局住宅修缮招投标平台（2025-09/11、2026-11 多次代理杨浦项目）",
+    },
+    {
+        "company_id": "comp_ag_huangpu",
+        "full_name": "上海煌浦建设咨询有限公司",
+        "short_name": "上海煌浦咨询",
+        "stock_code": None,
+        "company_type": "招标代理",
+        "ultimate_parent": None,
+        "linked_org_id": None,
+        "source": "上海市房管局住宅修缮招投标平台（2025-02、2026-07 代理杨浦项目）",
+    },
+    {
+        "company_id": "comp_ag_tongji_pm",
+        "full_name": "上海同济工程项目管理咨询有限公司",
+        "short_name": "上海同济监理咨询",
+        "stock_code": None,
+        "company_type": "招标代理",
+        "ultimate_parent": "上海市杨浦区国资委（同济科技系）",
+        "linked_org_id": None,
+        "source": "上海市房管局住宅修缮招投标平台 2026-03-31",
+    },
+    {
+        "company_id": "comp_ag_xiangpu",
+        "full_name": "上海祥浦建设工程监理咨询有限责任公司",
+        "short_name": "上海祥浦监理咨询",
+        "stock_code": None,
+        "company_type": "招标代理",
+        "ultimate_parent": None,
+        "linked_org_id": None,
+        "source": "上海市房管局住宅修缮招投标平台/寻标宝 2026-12-14",
     },
 ]
 
@@ -201,9 +358,42 @@ COMPANY_LINKS = [
         "ownership_pct": None,
         "source": "同属隧道股份（600820.SH）核心子公司",
     },
+    {
+        "link_id": "cl_08",
+        "source_company_id": "comp_scg_parent",
+        "target_company_id": "comp_scg_4j",
+        "link_type": "parent_subsidiary",
+        "ownership_pct": 100.0,
+        "source": "上海建工公开年报（100% 全资子公司）",
+    },
+    {
+        "link_id": "cl_09",
+        "source_company_id": "comp_scg_parent",
+        "target_company_id": "comp_scg_smedi",
+        "link_type": "parent_subsidiary",
+        "ownership_pct": 100.0,
+        "source": "上海建工公开年报（100% 全资核心设计工程子公司）",
+    },
+    {
+        "link_id": "cl_10",
+        "source_company_id": "comp_yp_tjkj",
+        "target_company_id": "comp_yp_tjjs",
+        "link_type": "parent_subsidiary",
+        "ownership_pct": 100.0,
+        "source": "同济科技 2024-020 公告（100% 全资子公司）",
+    },
+    {
+        "link_id": "cl_11",
+        "source_company_id": "comp_yp_tjkj",
+        "target_company_id": "comp_yp_wbx",
+        "link_type": "same_ultimate_parent",
+        "ownership_pct": None,
+        "source": "同济科技 2024-020 公告（同受上海市杨浦区国资委控制）",
+    },
 ]
 
 PROCUREMENTS = [
+    # ==================== A. 普陀区与上海城投（原有 6 笔 + 新增 2 笔历史/现期对照） ====================
     {
         "proc_id": "proc_real_01",
         "project_name": "普陀区石泉路75弄整体结构性修缮（改造）工程",
@@ -381,16 +571,368 @@ PROCUREMENTS = [
             }
         ],
     },
+    {
+        "proc_id": "proc_ct_2023_01",
+        "project_name": "2023-2024年小口径物联网远传水表采购项目",
+        "project_code": None,
+        "lot_group": None,
+        "owner_org_id": "soe_cit_ct",
+        "owner_entity_raw": "上海城投水务（集团）有限公司供水分公司",
+        "district_org_id": None,
+        "agency_company_id": None,
+        "procurement_method": "公开招标",
+        "amount_wan_rmb": 5212.47,
+        "award_date": "2023-07-14",
+        "status": "已中标",
+        "is_simulated": 0,
+        "source": "山科智能（300897）上市公司中标公告（财联社 2023-07-14）",
+        "source_url": "https://www.cls.cn/detail/1404879",
+        "bidders": [
+            {
+                "company_id": "comp_shanke",
+                "bid_rank": 1,
+                "bid_amount_wan_rmb": 5212.47,
+                "is_winner": 1,
+                "source": "山科智能中标公告 2023-07-14",
+            }
+        ],
+    },
+    {
+        "proc_id": "proc_ct_2026_05",
+        "project_name": "吴淞江工程（上海段）（练祁河-蕰藻浜）桥梁工程施工2标",
+        "project_code": None,
+        "lot_group": None,
+        "owner_org_id": "soe_cit_ct",
+        "owner_entity_raw": "上海城投（集团）有限公司",
+        "district_org_id": None,
+        "agency_company_id": None,
+        "procurement_method": "公开招标",
+        "amount_wan_rmb": 22200.0,
+        "award_date": "2026-08-26",
+        "status": "已中标",
+        "is_simulated": 0,
+        "source": "上海建工（600170）中标公告（新浪财经/同壁财经 2026-08-26）",
+        "source_url": "https://finance.sina.com.cn/stock/relnews/cn/2026-08-26/doc-iniprqcq0958203.shtml",
+        "bidders": [
+            {
+                "company_id": "comp_scg_parent",
+                "bid_rank": 1,
+                "bid_amount_wan_rmb": 22200.0,
+                "is_winner": 1,
+                "source": "上海建工中标公告 2026-08-26",
+            }
+        ],
+    },
+    # ==================== B. 杨浦区 2023-2026 历史与现期完整对照样本（11 笔） ====================
+    # --- 调任前基线期（2023-05-25 ~ 2026-08-30，薛侃书记 / 周海鹰区长期间，8 笔） ---
+    {
+        "proc_id": "proc_yp_2023_01",
+        "project_name": "上海市杨浦区长海路街道334、336街坊办公项目工程",
+        "project_code": None,
+        "lot_group": None,
+        "owner_org_id": "dist_yp",
+        "owner_entity_raw": "上海数宇云图科技发展有限公司",
+        "district_org_id": "dist_yp",
+        "agency_company_id": None,
+        "procurement_method": "公开招标",
+        "amount_wan_rmb": 126600.0,
+        "award_date": "2023-06-01",
+        "status": "已中标",
+        "is_simulated": 0,
+        "source": "同济科技（600846）上市公司中标公告（界面新闻 2023-06-01）",
+        "source_url": "https://www.jiemian.com/article/9508232.html",
+        "bidders": [
+            {
+                "company_id": "comp_yp_tjjs",
+                "bid_rank": 1,
+                "bid_amount_wan_rmb": 126600.0,
+                "is_winner": 1,
+                "source": "同济科技中标公告 2023-06-01",
+            }
+        ],
+    },
+    {
+        "proc_id": "proc_yp_2024_01",
+        "project_name": "杨浦区黄兴路/凤城路/周家嘴路/控江路地块建设工程（同济科技公告2024-020）",
+        "project_code": "2024-020",
+        "lot_group": None,
+        "owner_org_id": "d_yp_gzw",
+        "owner_entity_raw": "上海卫百辛（集团）有限公司",
+        "district_org_id": "dist_yp",
+        "agency_company_id": None,
+        "procurement_method": "公开招标",
+        "amount_wan_rmb": 138315.3271,
+        "award_date": "2024-05-18",
+        "status": "已中标",
+        "is_simulated": 0,
+        "source": "同济科技（600846）公告编号2024-020（上交所/巨潮资讯 2024-05-18）",
+        "source_url": "http://static.cninfo.com.cn/finalpage/2024-05-18/1220088677.PDF",
+        "bidders": [
+            {
+                "company_id": "comp_yp_tjjs",
+                "bid_rank": 1,
+                "bid_amount_wan_rmb": 138315.3271,
+                "is_winner": 1,
+                "source": "同济科技 2024-020 公告 2024-05-18",
+            }
+        ],
+    },
+    {
+        "proc_id": "proc_yp_2024_02",
+        "project_name": "新江湾城G1-02A地块学校建设工程（同济科技公告2024-027）",
+        "project_code": "2024-027",
+        "lot_group": None,
+        "owner_org_id": "dist_yp",
+        "owner_entity_raw": "上海市杨浦区教育局",
+        "district_org_id": "dist_yp",
+        "agency_company_id": None,
+        "procurement_method": "公开招标",
+        "amount_wan_rmb": 71436.2001,
+        "award_date": "2024-06-15",
+        "status": "已中标",
+        "is_simulated": 0,
+        "source": "同济科技（600846）公告编号2024-027（巨潮资讯/财联社 2024-06-15）",
+        "source_url": "http://static.cninfo.com.cn/finalpage/2024-06-15/1220359397.PDF",
+        "bidders": [
+            {
+                "company_id": "comp_yp_tjjs",
+                "bid_rank": 1,
+                "bid_amount_wan_rmb": 71436.2001,
+                "is_winner": 1,
+                "source": "同济科技 2024-027 公告 2024-06-15",
+            }
+        ],
+    },
+    {
+        "proc_id": "proc_yp_2025_01",
+        "project_name": "杨浦区2023年翔殷路930、934弄屋面及相关设施改造工程",
+        "project_code": "2403YP0011-C01",
+        "lot_group": None,
+        "owner_org_id": "d_yp_gzw",
+        "owner_entity_raw": "上海卫百辛建设发展有限公司",
+        "district_org_id": "dist_yp",
+        "agency_company_id": "comp_ag_huangpu",
+        "procurement_method": "公开招标",
+        "amount_wan_rmb": 479.2211,
+        "award_date": "2025-02-13",
+        "status": "中标候选人公示",
+        "is_simulated": 0,
+        "source": "上海市房管局住宅修缮招投标平台 2025-02-13",
+        "source_url": "https://xsjypt.fgj.sh.gov.cn/sh-candidates-publicity!view.do?_showHead=true&projectId=2d92a39593e77f450193fb666bfc0cde&packageId=dd7a5e5e-57bc-4dd3-a18a-5c90cbb7732d",
+        "bidders": [
+            {
+                "company_id": "comp_yp_haoke",
+                "bid_rank": 1,
+                "bid_amount_wan_rmb": 479.2211,
+                "is_winner": 1,
+                "source": "上海市房管局住宅修缮招投标平台 2025-02-13",
+            },
+            {
+                "company_id": "comp_yp_tiande",
+                "bid_rank": 2,
+                "bid_amount_wan_rmb": 479.9199,
+                "is_winner": 0,
+                "source": "上海市房管局住宅修缮招投标平台 2025-02-13",
+            },
+        ],
+    },
+    {
+        "proc_id": "proc_yp_2025_02",
+        "project_name": "杨浦区2024年宏翔公寓（东）等屋面及相关设施改造工程",
+        "project_code": "2503YP0068-C01",
+        "lot_group": None,
+        "owner_org_id": "dist_yp",
+        "owner_entity_raw": "上海桥升商贸置业有限公司",
+        "district_org_id": "dist_yp",
+        "agency_company_id": "comp_ag_yiyue",
+        "procurement_method": "公开招标",
+        "amount_wan_rmb": 2292.2518,
+        "award_date": "2025-09-15",
+        "status": "已中标",
+        "is_simulated": 0,
+        "source": "上海市房管局住宅修缮招投标平台 2025-09-15",
+        "source_url": "https://xsjypt.fgj.sh.gov.cn/cebea-bid-result!view.do?packageId=ebe3b7be-be30-4a27-a4ea-68bce1f1b808",
+        "bidders": [
+            {
+                "company_id": "comp_yp_shunshen",
+                "bid_rank": 1,
+                "bid_amount_wan_rmb": 2292.2518,
+                "is_winner": 1,
+                "source": "上海市房管局住宅修缮招投标平台 2025-09-15",
+            }
+        ],
+    },
+    {
+        "proc_id": "proc_yp_2025_03",
+        "project_name": "杨浦区2025年政立路1588弄1-2号等屋面及相关设施改造工程",
+        "project_code": "2503YP0103-C01",
+        "lot_group": None,
+        "owner_org_id": "dist_yp",
+        "owner_entity_raw": "上海桥升商贸置业有限公司",
+        "district_org_id": "dist_yp",
+        "agency_company_id": "comp_ag_yiyue",
+        "procurement_method": "公开招标",
+        "amount_wan_rmb": 2068.3298,
+        "award_date": "2025-11-10",
+        "status": "已中标",
+        "is_simulated": 0,
+        "source": "上海市房管局住宅修缮招投标平台 2025-11-10",
+        "source_url": "http://xsjypt.fgj.sh.gov.cn/cebea-bid-result!view.do?_showHead=true&packageId=7475cc1e-1718-4bb4-967c-5b27b27d5eb4",
+        "bidders": [
+            {
+                "company_id": "comp_yp_laijiang",
+                "bid_rank": 1,
+                "bid_amount_wan_rmb": 2068.3298,
+                "is_winner": 1,
+                "source": "上海市房管局住宅修缮招投标平台 2025-11-10",
+            }
+        ],
+    },
+    {
+        "proc_id": "proc_yp_2026_01",
+        "project_name": "杨浦区2024年怀德路201弄小区屋面及相关设施改造工程",
+        "project_code": "2503YP0085-C01",
+        "lot_group": None,
+        "owner_org_id": "dist_yp",
+        "owner_entity_raw": "上海建科工程项目管理有限公司",
+        "district_org_id": "dist_yp",
+        "agency_company_id": "comp_ag_tongji_pm",
+        "procurement_method": "公开招标",
+        "amount_wan_rmb": 1406.958,
+        "award_date": "2026-03-31",
+        "status": "已中标",
+        "is_simulated": 0,
+        "source": "上海市房管局住宅修缮招投标平台 2026-03-31",
+        "source_url": "http://xsjypt.fgj.sh.gov.cn/cebea-bid-result!view.do?packageId=a162a36a-3347-419a-bb80-cd92fb381d2a",
+        "bidders": [
+            {
+                "company_id": "comp_yp_zhongxu",
+                "bid_rank": 1,
+                "bid_amount_wan_rmb": 1406.958,
+                "is_winner": 1,
+                "source": "上海市房管局住宅修缮招投标平台 2026-03-31",
+            }
+        ],
+    },
+    {
+        "proc_id": "proc_yp_2026_02",
+        "project_name": "杨浦区2025年虬江码头路8弄屋面及相关设施改造工程",
+        "project_code": "2603YP0002-C01",
+        "lot_group": None,
+        "owner_org_id": "dist_yp",
+        "owner_entity_raw": "上海实誉城市建设管理有限公司",
+        "district_org_id": "dist_yp",
+        "agency_company_id": "comp_ag_huangpu",
+        "procurement_method": "公开招标",
+        "amount_wan_rmb": 442.5,
+        "award_date": "2026-07-24",
+        "status": "已中标",
+        "is_simulated": 0,
+        "source": "上海市房管局住宅修缮招投标平台 2026-07-24",
+        "source_url": "https://xsjypt.fgj.sh.gov.cn/cebea-bid-result!view.do?packageId=77057687-0058-43d6-b048-73ee98c0f5d6",
+        "bidders": [
+            {
+                "company_id": "comp_yp_zhujian",
+                "bid_rank": 1,
+                "bid_amount_wan_rmb": 442.5,
+                "is_winner": 1,
+                "source": "上海市房管局住宅修缮招投标平台 2026-07-24",
+            }
+        ],
+    },
+    # --- 调任后新周期（2026-08-31 周海鹰升任杨浦区委书记 / 2026-09-04 周嵘任代区长后，3 笔） ---
+    {
+        "proc_id": "proc_yp_2026_03",
+        "project_name": "杨浦区2024年同济新村等屋面及相关设施改造工程",
+        "project_code": "2503YP0073-C01",
+        "lot_group": None,
+        "owner_org_id": "d_yp_gzw",
+        "owner_entity_raw": "上海卫百辛建设发展有限公司",
+        "district_org_id": "dist_yp",
+        "agency_company_id": "comp_ag_yiyue",
+        "procurement_method": "公开招标",
+        "amount_wan_rmb": 8940.334,
+        "award_date": "2026-11-20",
+        "status": "已中标",
+        "is_simulated": 0,
+        "source": "上海市房管局住宅修缮招投标平台 2026-11-20",
+        "source_url": "http://xsjypt.fgj.sh.gov.cn/cebea-bid-result!view.do?_showHead=true&packageId=54a37cc1-e9f2-41aa-932e-a044a8c74cb7",
+        "bidders": [
+            {
+                "company_id": "comp_scg_smedi",
+                "bid_rank": 1,
+                "bid_amount_wan_rmb": 8940.334,
+                "is_winner": 1,
+                "source": "上海市房管局住宅修缮招投标平台 2026-11-20",
+            }
+        ],
+    },
+    {
+        "proc_id": "proc_yp_2026_04",
+        "project_name": "杨浦滨江改扩建工程（项目编号2602YP0114）",
+        "project_code": "2602YP0114",
+        "lot_group": None,
+        "owner_org_id": "d_yp_soe",
+        "owner_entity_raw": "上海杨浦滨江置业管理有限公司",
+        "district_org_id": "dist_yp",
+        "agency_company_id": None,
+        "procurement_method": "公开招标",
+        "amount_wan_rmb": 6960.01,
+        "award_date": "2026-11-23",
+        "status": "合同公告",
+        "is_simulated": 0,
+        "source": "杨浦滨江改扩建工程合同公告（寻标宝 2026-11-23 / 2026-12-04）",
+        "source_url": "https://xunbiaobao.baidu.com/productDetail?name=%E6%94%B9%E6%89%A9%E5%BB%BA%E5%B7%A5%E7%A8%8B&id=6f43badc964bf74856724c74ba6385e3bfefb33e",
+        "bidders": [
+            {
+                "company_id": "comp_scg_2j",
+                "bid_rank": 1,
+                "bid_amount_wan_rmb": 6960.01,
+                "is_winner": 1,
+                "source": "杨浦滨江改扩建工程合同公告 2026-11-23",
+            }
+        ],
+    },
+    {
+        "proc_id": "proc_yp_2026_05",
+        "project_name": "杨浦区2025年住宅修缮工程（上海建工四建中标标段）",
+        "project_code": None,
+        "lot_group": None,
+        "owner_org_id": "dist_yp",
+        "owner_entity_raw": "杨浦区住宅修缮招标主体（上海祥浦监理咨询代理）",
+        "district_org_id": "dist_yp",
+        "agency_company_id": "comp_ag_xiangpu",
+        "procurement_method": "公开招标",
+        "amount_wan_rmb": 5121.1438,
+        "award_date": "2026-12-14",
+        "status": "已中标",
+        "is_simulated": 0,
+        "source": "上海市房管局住宅修缮招投标平台/寻标宝 2026-12-14",
+        "source_url": "https://xunbiaobao.baidu.com/company?id=NDMzMzE1NzMxNzIzMjk0",
+        "bidders": [
+            {
+                "company_id": "comp_scg_4j",
+                "bid_rank": 1,
+                "bid_amount_wan_rmb": 5121.1438,
+                "is_winner": 1,
+                "source": "上海市房管局住宅修缮招投标平台/寻标宝 2026-12-14",
+            }
+        ],
+    },
 ]
 
 
 def main() -> None:
     out_obj = {
         "metadata": {
-            "title": "上海市高敏切口（市城投集团 + 普陀区基建）真实公开中标与工商穿透数据集（Phase 3）",
-            "schema_version": "3.0",
+            "title": "上海市高敏切口（杨浦区 + 市城投集团 + 普陀区）2023-2026 真实公开中标与工商穿透数据集（Phase 3.1）",
+            "schema_version": "3.1",
             "as_of_date": AS_OF_DATE,
-            "verticals": ["上海城投集团（soe_cit_ct）", "普陀区基建与城市更新（dist_pt / d_pt_soe）"],
+            "verticals": [
+                "杨浦区基建、城市更新与住宅修缮（dist_yp / d_yp_soe / d_yp_gzw，2023-2026）",
+                "上海城投集团（soe_cit_ct，2023-2026）",
+                "普陀区基建与城市更新（dist_pt / d_pt_soe，2026）",
+            ],
             "compliance_boundary": "全部交易与股权数据均来自公开政府招投标平台、上市公司公告及权威报道；规则输出仅作合规复核提示，不构成违法定性。",
             "counts": {
                 "companies": len(COMPANIES),
@@ -428,11 +970,13 @@ def main() -> None:
                 ])
 
     total_wan = sum(p["amount_wan_rmb"] for p in PROCUREMENTS)
+    yp_cnt = sum(1 for p in PROCUREMENTS if p["district_org_id"] == "dist_yp")
+    ct_cnt = sum(1 for p in PROCUREMENTS if p["owner_org_id"] == "soe_cit_ct")
     print(f"Generated {OUT_JSON.relative_to(ROOT_DIR)} and {OUT_CSV.relative_to(ROOT_DIR)}")
     print(
-        f"Phase 3 counts: {len(PROCUREMENTS)} real procurements (total {total_wan:,.2f} 万元), "
-        f"{len(COMPANIES)} companies, {len(COMPANY_LINKS)} equity/group links, "
-        f"{sum(len(p['bidders']) for p in PROCUREMENTS)} bidder rows"
+        f"Phase 3.1 counts: {len(PROCUREMENTS)} real procurements (total {total_wan:,.2f} 万元; "
+        f"Yangpu={yp_cnt}, Chengtou={ct_cnt}), {len(COMPANIES)} companies, "
+        f"{len(COMPANY_LINKS)} equity/group links, {sum(len(p['bidders']) for p in PROCUREMENTS)} bidder rows"
     )
 
 

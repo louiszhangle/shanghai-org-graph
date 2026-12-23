@@ -67,14 +67,14 @@
 
 - [x] **扩展任期时间轴至 Phase 2 全量履历看板**：
   - 新增幂等生成脚本 `scripts/sync_phase2_to_timeline.py`，将 `data/shanghai_org_graph.db` 中的 **237 位规范化人员、247 条履历（含 118 条明确起止/变动）、10 条跨岗/政企流转轨迹与 21 对共事重叠网络**同步进 `docs/shanghai_tenure_timeline.html`（4 视图 Tab + 板块/状态筛选 + 独立 `:root` 主题变量 + CSV 导出），并同步更新 `docs/index.html`。
-- [x] **Phase 3 真实公开招投标、工商穿透与合规风控规则引擎**：
-  - 新增 `schemas/phase3_migration.sql`（4 张新表 `companies` / `company_links` / `procurements` / `procurement_bidders` + 2 个穿透视图 `v_procurement_winner_penetration` / `v_same_parent_bid_clusters`），全库升级至 **15 表 + 10 视图**；
-  - 新增 `scripts/build_phase3_procurements.py`，围绕 **上海城投集团（`soe_cit_ct`）+ 普陀区基建与城市更新（`dist_pt` / `d_pt_soe`）** 接入 **6 笔 2026 年真实公开中标/候选公示（总金额 19.16 亿元、12 家企业、7 条母子公司股权穿透链路、9 条投标候选记录）**，同步补齐杭迎伟（上海建工→上海城投）已核验履历；
-  - 新增 `scripts/run_risk_rules.py`，实测运行 5 条确定性合规风控规则并生成 `data/compliance_risk_signals.json` 与 `docs/COMPLIANCE_RISK_REPORT.md`，实测命中 **R1 调任跟随 5 条**（含杭迎伟/上海建工、胡广杰/普陀区基建）、**R2 陪标/同母公司关联集群 2 条**（S5 施工 6 标中铁一局 vs 中铁上海局同属中国中铁且报价差 0.69%、S5 施工 4/5 标上海建工与隧道股份互为 #1/#2）、R3 变动连带 11 条、R4 政企流转 4 条、R5 共事重叠 Top 10。
+- [x] **Phase 3 / 3.1 真实公开招投标、工商穿透与合规风控规则引擎（含杨浦区 2023–2026 份额突变实测）**：
+  - 新增 `schemas/phase3_migration.sql`（4 张新表 `companies` / `company_links` / `procurements` / `procurement_bidders` + 2 个穿透视图 `v_procurement_winner_penetration` / `v_same_parent_bid_clusters`），全库升级至 **15 表 + 10 视图**（684.0 KB）；
+  - 新增 `scripts/build_phase3_procurements.py`，围绕 **杨浦区基建与修缮（`dist_yp` / `d_yp_soe` / `d_yp_gzw`，2023–2026，11 笔）+ 上海城投集团（`soe_cit_ct`，2023–2026，7 笔）+ 普陀区基建（`dist_pt` / `d_pt_soe`，2026）** 接入 **19 笔真实公开中标/候选公示（总金额 58.31 亿元、27 家企业、11 条母子公司股权穿透链路、23 条投标候选记录）**，同步补齐杭迎伟（上海建工→上海城投）、周海鹰（静安→杨浦区长→杨浦区委书记）与薛侃已核验履历（全库履历增至 250 条、跨岗轨迹 12 条）；
+  - 新增 `scripts/run_risk_rules.py`（R1–R7 确定性规则），生成 `data/compliance_risk_signals.json` 与 `docs/COMPLIANCE_RISK_REPORT.md`，实测命中 **R1 调任跟随 6 条**、**R2 陪标/同母公司关联集群 2 条**、**R6 调任前后中标份额突变率（杨浦区全口径 + 同质修缮子口径 + 城投集团 3 组切口）** 及 **R7 同国资委内部关联中标 1 笔（卫百辛集团→同济建设 13.83 亿元）与 6 家招标代理集中度**。
 
 ### 待完成（按优先级建议）
-- [ ] **扩展 Phase 3 真实招投标样本与多年度基线**：在现有 6 笔 2026 年样本基础上，接入 2023–2025 年同切口历史中标公告以计算“调任前后中标份额突变率”与高频中标代理聚集度。
-- [ ] **将 Phase 3 风控线索接入交互式看板**：在 `docs/` 中新增合规风控实测面板或将 `compliance_risk_signals.json` 集成进主图谱/时间轴。
+- [ ] **将 Phase 3.1 风控线索与份额突变看板接入交互式 HTML**：在 `docs/` 中新增合规风控实测面板或将 `compliance_risk_signals.json` 集成进 `docs/index.html` 与主图谱。
+- [ ] **补齐上海城投 2023–2025 历史大型基建标段**：进一步增强上海城投调任前基线稳健度（当前调任前仅收录 1 笔水表集采）。
 - [ ] **剩余 30 个长尾节点补采（可选）**：
   - **市委系统（6 个）**：`sw_yjs`（市委研究室）、`sw_gab`（市委国安办）、`sw_xsb`（市委巡视办）、`sw_jggw`（市级机关工委）、`sw_jqgw`（市郊区工委）、`sw_jyj`（市委机要局）
   - **市属国企（1 个）**：`soe_ind_shls`（上海新集体经济合作联社）
