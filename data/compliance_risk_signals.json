@@ -1,13 +1,13 @@
 {
   "metadata": {
     "title": "上海市组织架构与公开招投标合规异常分析实测报告（Phase 3.1：含杨浦区 2023–2026 份额突变分析）",
-    "generated_at": "2026-12-23 19:29",
+    "generated_at": "2026-12-23 21:17",
     "compliance_disclaimer": "本报告全部数据来自公开政务、招投标平台及上市公司公告；输出内容仅为客观关联线索与合规复核优先级提示，不构成对任何单位或个人的违法违纪定性。",
     "signal_counts": {
-      "rule1_follow_official": 6,
+      "rule1_follow_official": 9,
       "rule2_bid_clusters": 2,
       "rule3_vacant_ripple": 11,
-      "rule4_revolving_door": 6,
+      "rule4_revolving_door": 10,
       "rule5_top_cotenure": 10,
       "rule6_share_shift_verticals": 3,
       "rule7_internal_sasac_awards": 1,
@@ -23,6 +23,24 @@
       "person": "杭迎伟",
       "trajectory": "上海建工(党委书记、董事长) -> 上海城投集团(董事长)",
       "transfer_date": "2025-12",
+      "proc_id": "proc_real_02",
+      "project_name": "S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工4标",
+      "award_date": "2026-11-13",
+      "amount_wan_rmb": 79285.6666,
+      "bidder": "上海建工",
+      "ultimate_parent": "上海建工集团",
+      "bid_rank": 1,
+      "review_note": "高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。",
+      "source": "S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"
+    },
+    {
+      "rule_id": "R1_FOLLOW_OFFICIAL_DIRECT",
+      "severity": "HIGH",
+      "pattern": "前任职主体（或其全资子公司）在新任职机构发包项目中标/候选",
+      "person_id": "per_0119",
+      "person": "杭迎伟",
+      "trajectory": "上海建工(副总裁、总裁、党委副书记（前任）) -> 上海城投集团(董事长)",
+      "transfer_date": "2016-10",
       "proc_id": "proc_real_02",
       "project_name": "S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工4标",
       "award_date": "2026-11-13",
@@ -57,8 +75,44 @@
       "pattern": "前任职主体（或其全资子公司）在新任职机构发包项目中标/候选",
       "person_id": "per_0119",
       "person": "杭迎伟",
+      "trajectory": "上海建工(副总裁、总裁、党委副书记（前任）) -> 上海城投集团(董事长)",
+      "transfer_date": "2016-10",
+      "proc_id": "proc_real_03",
+      "project_name": "S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工5标",
+      "award_date": "2026-11-13",
+      "amount_wan_rmb": 39798.4719,
+      "bidder": "上海建工",
+      "ultimate_parent": "上海建工集团",
+      "bid_rank": 2,
+      "review_note": "高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。",
+      "source": "S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"
+    },
+    {
+      "rule_id": "R1_FOLLOW_OFFICIAL_DIRECT",
+      "severity": "HIGH",
+      "pattern": "前任职主体（或其全资子公司）在新任职机构发包项目中标/候选",
+      "person_id": "per_0119",
+      "person": "杭迎伟",
       "trajectory": "上海建工(党委书记、董事长) -> 上海城投集团(董事长)",
       "transfer_date": "2025-12",
+      "proc_id": "proc_ct_2026_05",
+      "project_name": "吴淞江工程（上海段）（练祁河-蕰藻浜）桥梁工程施工2标",
+      "award_date": "2026-08-26",
+      "amount_wan_rmb": 22200.0,
+      "bidder": "上海建工",
+      "ultimate_parent": "上海建工集团",
+      "bid_rank": 1,
+      "review_note": "高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。",
+      "source": "上海建工（600170）中标公告（新浪财经/同壁财经 2026-08-26）"
+    },
+    {
+      "rule_id": "R1_FOLLOW_OFFICIAL_DIRECT",
+      "severity": "HIGH",
+      "pattern": "前任职主体（或其全资子公司）在新任职机构发包项目中标/候选",
+      "person_id": "per_0119",
+      "person": "杭迎伟",
+      "trajectory": "上海建工(副总裁、总裁、党委副书记（前任）) -> 上海城投集团(董事长)",
+      "transfer_date": "2016-10",
       "proc_id": "proc_ct_2026_05",
       "project_name": "吴淞江工程（上海段）（练祁河-蕰藻浜）桥梁工程施工2标",
       "award_date": "2026-08-26",
@@ -274,9 +328,9 @@
     {
       "person_id": "per_0039",
       "full_name": "周海鹰",
-      "sector_count": 1,
-      "org_count": 2,
-      "sector_trajectory": "静安区[党政机关:区委常委、副区长] -> 杨浦区[党政机关:区委副书记、区长] -> 杨浦区[党政机关:区委书记]"
+      "sector_count": 2,
+      "org_count": 4,
+      "sector_trajectory": "静安区[党政机关:区委常委、副区长] -> 杨浦区[党政机关:区委副书记、区长] -> 黄浦区[党政机关:党工委副书记、街道办事处主任] -> 黄浦城建平台[区属国企:党委书记、纪委书记] -> 黄浦城建平台[区属国企:党委书记、董事长] -> 杨浦区[党政机关:区委常委、副区长 / 区委副书记] -> 杨浦区[党政机关:区委书记]"
     },
     {
       "person_id": "per_0081",
@@ -286,18 +340,39 @@
       "sector_trajectory": "市数据局[党政机关:局长（首任）] -> 黄浦区[党政机关:区委书记]"
     },
     {
+      "person_id": "per_0119",
+      "full_name": "杭迎伟",
+      "sector_count": 2,
+      "org_count": 3,
+      "sector_trajectory": "上海建工[市属国企:副总裁、总裁、党委副书记（前任）] -> 上海建工[市属国企:党委书记、董事长] -> 浦东新区[党政机关:区委常委、副区长 -> 区委副书记、区长] -> 上海城投集团[市属国企:董事长]"
+    },
+    {
+      "person_id": "per_0127",
+      "full_name": "洪继梁",
+      "sector_count": 1,
+      "org_count": 3,
+      "sector_trajectory": "黄浦区建交委[党政机关:党工委书记、主任（兼区交通委主任）] -> 黄浦区[党政机关:副区长 -> 区委常委、常务副区长] -> 市住建委[党政机关:副主任]"
+    },
+    {
+      "person_id": "per_0142",
+      "full_name": "王桢",
+      "sector_count": 1,
+      "org_count": 3,
+      "sector_trajectory": "市民政局[党政机关:副局长] -> 杨浦区[党政机关:区委常委、副区长] -> 市住建委[党政机关:副主任] -> 市住建委[党政机关:主任]"
+    },
+    {
       "person_id": "per_0168",
       "full_name": "胡广杰",
       "sector_count": 1,
-      "org_count": 2,
-      "sector_trajectory": "市住建委[党政机关:主任] -> 普陀区[党政机关:区委书记]"
+      "org_count": 4,
+      "sector_trajectory": "市住建委[党政机关:主任] -> 黄浦区[党政机关:副区长 -> 区委常委、副区长] -> 市房屋管理局[党政机关:党组书记、局长（兼市住建委副主任）] -> 普陀区[党政机关:区委书记]"
     },
     {
       "person_id": "per_0180",
       "full_name": "薛侃",
       "sector_count": 1,
-      "org_count": 2,
-      "sector_trajectory": "杨浦区[党政机关:区委书记（前任区长）] -> 市委社会工作部[党政机关:市委社会工作部部长]"
+      "org_count": 3,
+      "sector_trajectory": "中共福州市委 / 福建省委改革办[党政机关:福州市委常委、鼓楼区委书记 / 福建省委改革办常务副主任] -> 杨浦区[党政机关:区委书记（前任区长）] -> 杨浦区[党政机关:区委副书记、代区长、区长] -> 市委社会工作部[党政机关:市委社会工作部部长]"
     },
     {
       "person_id": "per_0226",
@@ -305,9 +380,42 @@
       "sector_count": 1,
       "org_count": 2,
       "sector_trajectory": "市科委[党政机关:主任] -> 浦东新区[党政机关:代区长]"
+    },
+    {
+      "person_id": "per_0240",
+      "full_name": "余翔",
+      "sector_count": 2,
+      "org_count": 2,
+      "sector_trajectory": "杨浦区国资委[党政机关:党委书记、主任] -> 杨浦开发平台[区属国企:董事长]"
     }
   ],
   "rule5_top_cotenure": [
+    {
+      "org_id": "soe_cit_st",
+      "org_name": "申通地铁集团",
+      "person_a_id": "per_0006",
+      "person_a_name": "俞光耀",
+      "person_a_role": "党委书记、董事长（新任公示期）",
+      "person_b_id": "per_0048",
+      "person_b_name": "宋博",
+      "person_b_role": "副总裁",
+      "overlap_start": "2017-08-01",
+      "overlap_end": "2023-01-28",
+      "overlap_days": 2006
+    },
+    {
+      "org_id": "soe_cit_st",
+      "org_name": "申通地铁集团",
+      "person_a_id": "per_0006",
+      "person_a_name": "俞光耀",
+      "person_a_role": "党委书记、董事长（新任公示期）",
+      "person_b_id": "per_0048",
+      "person_b_name": "宋博",
+      "person_b_role": "党委副书记、总裁",
+      "overlap_start": "2023-01-01",
+      "overlap_end": "2025-11-28",
+      "overlap_days": 1062
+    },
     {
       "org_id": "zcbm_czj",
       "org_name": "市财政局",
@@ -350,12 +458,38 @@
     {
       "org_id": "zcbm_zjw",
       "org_name": "市住建委",
+      "person_a_id": "per_0142",
+      "person_a_name": "王桢",
+      "person_a_role": "主任",
+      "person_b_id": "per_0227",
+      "person_b_name": "高世昀",
+      "person_b_role": "副主任（兼市房屋管理局局长）",
+      "overlap_start": "2024-12-31",
+      "overlap_end": "2026-12-23",
+      "overlap_days": 722
+    },
+    {
+      "org_id": "zcbm_zjw",
+      "org_name": "市住建委",
       "person_a_id": "per_0127",
       "person_a_name": "洪继梁",
       "person_a_role": "副主任",
       "person_b_id": "per_0142",
       "person_b_name": "王桢",
       "person_b_role": "主任",
+      "overlap_start": "2025-01-10",
+      "overlap_end": "2026-12-23",
+      "overlap_days": 712
+    },
+    {
+      "org_id": "zcbm_zjw",
+      "org_name": "市住建委",
+      "person_a_id": "per_0127",
+      "person_a_name": "洪继梁",
+      "person_a_role": "副主任",
+      "person_b_id": "per_0227",
+      "person_b_name": "高世昀",
+      "person_b_role": "副主任（兼市房屋管理局局长）",
       "overlap_start": "2025-01-10",
       "overlap_end": "2026-12-23",
       "overlap_days": 712
@@ -374,69 +508,17 @@
       "overlap_days": 621
     },
     {
-      "org_id": "zcbm_sjj",
-      "org_name": "市审计局",
-      "person_a_id": "per_0018",
-      "person_a_name": "刘向民",
-      "person_a_role": "局长",
-      "person_b_id": "per_0113",
-      "person_b_name": "杜娟",
-      "person_b_role": "副局长",
-      "overlap_start": "2025-04-25",
-      "overlap_end": "2026-10-19",
-      "overlap_days": 542
-    },
-    {
-      "org_id": "zcbm_gzj",
-      "org_name": "市规资局",
-      "person_a_id": "per_0049",
-      "person_a_name": "宋唯",
-      "person_a_role": "副局长",
-      "person_b_id": "per_0110",
-      "person_b_name": "李玉梅",
-      "person_b_role": "副局长（挂职）",
-      "overlap_start": "2025-10-14",
-      "overlap_end": "2026-12-23",
-      "overlap_days": 435
-    },
-    {
-      "org_id": "soe_cit_ct",
-      "org_name": "上海城投集团",
-      "person_a_id": "per_0048",
-      "person_a_name": "宋博",
-      "person_a_role": "总裁",
-      "person_b_id": "per_0119",
-      "person_b_name": "杭迎伟",
-      "person_b_role": "董事长",
-      "overlap_start": "2025-12-12",
-      "overlap_end": "2026-12-23",
-      "overlap_days": 376
-    },
-    {
-      "org_id": "zcbm_fgw",
-      "org_name": "市发改委",
-      "person_a_id": "per_0017",
-      "person_a_name": "刘健",
-      "person_a_role": "主任",
-      "person_b_id": "per_0212",
-      "person_b_name": "陈彦峰",
-      "person_b_role": "副主任",
-      "overlap_start": "2026-03-31",
-      "overlap_end": "2026-12-23",
-      "overlap_days": 267
-    },
-    {
-      "org_id": "zcbm_jxw",
-      "org_name": "市经信委",
-      "person_a_id": "per_0008",
-      "person_a_name": "俞文杰",
-      "person_a_role": "副主任（挂职）",
-      "person_b_id": "per_0128",
-      "person_b_name": "潘焱",
-      "person_b_role": "副主任",
-      "overlap_start": "2026-05-22",
-      "overlap_end": "2026-12-23",
-      "overlap_days": 215
+      "org_id": "dist_yp",
+      "org_name": "杨浦区",
+      "person_a_id": "per_0039",
+      "person_a_name": "周海鹰",
+      "person_a_role": "区委常委、副区长 / 区委副书记",
+      "person_b_id": "per_0180",
+      "person_b_name": "薛侃",
+      "person_b_role": "区委副书记、代区长、区长",
+      "overlap_start": "2021-12-01",
+      "overlap_end": "2023-06-28",
+      "overlap_days": 574
     }
   ],
   "rule6_share_shift": [
