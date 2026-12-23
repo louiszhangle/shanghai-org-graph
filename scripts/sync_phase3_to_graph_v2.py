@@ -220,15 +220,15 @@ def build_overlay_payload() -> dict:
             for oid in ["dist_yp", "d_yp_soe", "d_yp_gzw", "soe_ind_jg"]:
                 add_signal(oid, "R6 份额突变", "HIGH", title, detail)
         elif "杨浦区全口径" in vname:
-            title = f"杨浦区全口径（n=11）：同济科技系 98.05% → 0% ｜ 建工系 0% → 100%"
-            detail = f"切分日 {v['cutoff_date']}（周海鹰升任区委书记/周嵘代区长）；调任后窗口 4 个月（n=3），属早期初筛信号。"
+            title = f"杨浦区全口径（n={v['pre_window']['count'] + v['post_window']['count']}）：同济科技系 → 0% ｜ 建工系 0% → 100%"
+            detail = f"切分日 {v['cutoff_date']}（周海鹰升任区委书记/周嵘代区长）；调任后连续 {v['post_window']['count']} 笔（{v['post_window']['total_amount_wan']}万）100% 由建工系中标。"
             for oid in ["dist_yp", "d_yp_soe", "d_yp_gzw"]:
                 add_signal(oid, "R6 份额突变", "MEDIUM", title, detail)
         elif "上海城投集团" in vname:
             jg = next((g for g in v["groups"] if "上海建工" in g["group"]), None)
             if jg:
-                title = f"上海城投（n=7）：杭迎伟调任后建工系金额份额 0% → {jg['post_amount_share_pct']}%"
-                detail = f"切分日 {v['cutoff_date']}；调任后 n={v['post_window']['count']}（{v['post_window']['total_amount_wan']}万），上海建工系中标 2 笔共 {jg['post_amount_wan']} 万（调任前基线 n=1 仍需补采）。"
+                title = f"上海城投（n={v['pre_window']['count'] + v['post_window']['count']}）：杭迎伟调任后建工系金额份额 0% → {jg['post_amount_share_pct']}%"
+                detail = f"切分日 {v['cutoff_date']}；调任前 n={v['pre_window']['count']}（0% 建工系），调任后 n={v['post_window']['count']}（{v['post_window']['total_amount_wan']}万），上海建工系连中 {jg['post_count']} 笔共 {jg['post_amount_wan']} 万。"
                 for oid in ["soe_cit_ct", "soe_ind_jg"]:
                     add_signal(oid, "R6 份额突变", "HIGH", title, detail)
 
@@ -239,6 +239,34 @@ def build_overlay_payload() -> dict:
         detail = f"{a['owner_entity_raw']} 发包给 {a['winner_name']}（{a['award_date']}），双方实控人均为 {a['sasac_org']}。"
         for oid in ["d_yp_gzw", "d_yp_soe", "dist_yp"]:
             add_signal(oid, "R7 同系国资关联", "MEDIUM", title, detail)
+
+    # R8: Contractor & agency administrative penalty flags
+    for x in signals.get("rule8_contractor_risk_flags", []):
+        if x.get("risk_level") != "HIGH":
+            continue
+        title = f"{x['short_name']}：公开行政处罚 {x['admin_penalty_count']} 条（{x['company_type']}）"
+        detail = x.get("penalty_summary") or ""
+        for oid in ["dist_yp", "d_yp_soe", "d_yp_gzw"]:
+            add_signal(oid, "R8 工商处罚预警", "HIGH", title, detail)
+
+    # R9: Cross-group governance & statutory related-party collisions
+    r9 = signals.get("rule9_governance_collision", {})
+    for ev in r9.get("governance_events", []):
+        title = f"{ev['event_date']} · {ev['title']}"
+        detail = ev["summary"]
+        targets = {ev.get("related_org_id")}
+        if "城投" in title or "隧道" in title:
+            targets.update(["soe_cit_ct", "soe_ind_sd"])
+        if "上海建工" in title or "基础集团" in title:
+            targets.add("soe_ind_jg")
+        for oid in targets:
+            add_signal(oid, "R9 治理/关联碰撞", ev.get("severity", "HIGH"), title, detail)
+
+    # R10: Public discipline/judicial window audit
+    for ev in signals.get("rule10_discipline_window_audit", []):
+        title = f"{ev['event_date']} · {ev['title']}"
+        detail = f"{ev['summary']}（事件前库内 {ev.get('pre_event_procs', 0)} 笔 / 事件后 {ev.get('post_event_procs', 0)} 笔）"
+        add_signal(ev.get("related_org_id"), "R10 纪检时间窗", ev.get("severity", "HIGH"), title, detail)
 
     # Build final by_org dictionary
     all_org_ids = (

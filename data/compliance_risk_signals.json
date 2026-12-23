@@ -1,17 +1,22 @@
 {
   "metadata": {
-    "title": "上海市组织架构与公开招投标合规异常分析实测报告（Phase 3.1：含杨浦区 2023–2026 份额突变分析）",
-    "generated_at": "2026-12-23 21:17",
-    "compliance_disclaimer": "本报告全部数据来自公开政务、招投标平台及上市公司公告；输出内容仅为客观关联线索与合规复核优先级提示，不构成对任何单位或个人的违法违纪定性。",
+    "title": "上海市组织架构与公开招投标合规异常分析实测报告（Phase 4A/4B：含工商处罚、交叉董监高与纪检窗口回溯）",
+    "generated_at": "2026-12-23 21:33",
+    "compliance_disclaimer": "本报告全部数据来自公开政务、招投标平台、企查查/财政处罚公告及上市公司定期报告；输出内容仅为客观关联线索与合规复核优先级提示，不构成对任何单位或个人的违法违纪定性。",
     "signal_counts": {
-      "rule1_follow_official": 9,
+      "rule1_follow_official": 11,
       "rule2_bid_clusters": 2,
       "rule3_vacant_ripple": 11,
       "rule4_revolving_door": 10,
       "rule5_top_cotenure": 10,
       "rule6_share_shift_verticals": 3,
       "rule7_internal_sasac_awards": 1,
-      "rule7_agencies_tracked": 6
+      "rule7_agencies_tracked": 7,
+      "rule8_risk_profiles_total": 6,
+      "rule8_high_penalty_flags": 2,
+      "rule9_cross_officers": 5,
+      "rule9_governance_events": 3,
+      "rule10_discipline_events": 3
     }
   },
   "rule1_follow_the_official": [
@@ -122,6 +127,42 @@
       "bid_rank": 1,
       "review_note": "高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。",
       "source": "上海建工（600170）中标公告（新浪财经/同壁财经 2026-08-26）"
+    },
+    {
+      "rule_id": "R1_FOLLOW_OFFICIAL_DIRECT",
+      "severity": "HIGH",
+      "pattern": "前任职主体（或其全资子公司）在新任职机构发包项目中标/候选",
+      "person_id": "per_0119",
+      "person": "杭迎伟",
+      "trajectory": "上海建工(党委书记、董事长) -> 上海城投集团(董事长)",
+      "transfer_date": "2025-12",
+      "proc_id": "proc_ct_2026_06",
+      "project_name": "上海城投水务（集团）有限公司设备更新工程设计采购项目（上海市政总院预中标）",
+      "award_date": "2026-06-05",
+      "amount_wan_rmb": 4685.0,
+      "bidder": "上海市政总院",
+      "ultimate_parent": "上海建工集团",
+      "bid_rank": 1,
+      "review_note": "高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。",
+      "source": "公开招标中标候选人公示/搜狐行业报道 (2026-06-06)"
+    },
+    {
+      "rule_id": "R1_FOLLOW_OFFICIAL_DIRECT",
+      "severity": "HIGH",
+      "pattern": "前任职主体（或其全资子公司）在新任职机构发包项目中标/候选",
+      "person_id": "per_0119",
+      "person": "杭迎伟",
+      "trajectory": "上海建工(副总裁、总裁、党委副书记（前任）) -> 上海城投集团(董事长)",
+      "transfer_date": "2016-10",
+      "proc_id": "proc_ct_2026_06",
+      "project_name": "上海城投水务（集团）有限公司设备更新工程设计采购项目（上海市政总院预中标）",
+      "award_date": "2026-06-05",
+      "amount_wan_rmb": 4685.0,
+      "bidder": "上海市政总院",
+      "ultimate_parent": "上海建工集团",
+      "bid_rank": 1,
+      "review_note": "高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。",
+      "source": "公开招标中标候选人公示/搜狐行业报道 (2026-06-06)"
     },
     {
       "rule_id": "R1_FOLLOW_OFFICIAL_REGULATOR",
@@ -523,16 +564,16 @@
   ],
   "rule6_share_shift": [
     {
-      "vertical": "杨浦区全口径（2023–2026 全部 11 笔真实公开标段）",
+      "vertical": "杨浦区全口径（2023–2026 全部 12 笔真实公开标段）",
       "cutoff_date": "2026-08-31",
-      "scope_note": "切分节点：2026-08-31（周海鹰由杨浦区区长升任区委书记，周嵘 2026-09-04 接任代区长）。统计提示：调任后窗口仅 4 个月（n=3），属早期突变初筛信号。",
+      "scope_note": "切分节点：2026-08-31（周海鹰由杨浦区区长升任区委书记，周嵘 2026-09-04 接任代区长）。调任后窗口（n=4）连续 4 笔全部由上海建工系子公司中标。",
       "pre_window": {
         "count": 8,
         "total_amount_wan": 343040.79
       },
       "post_window": {
-        "count": 3,
-        "total_amount_wan": 21021.49
+        "count": 4,
+        "total_amount_wan": 23431.34
       },
       "groups": [
         {
@@ -541,8 +582,8 @@
           "pre_amount_wan": 0,
           "pre_amount_share_pct": 0.0,
           "pre_count_share_pct": 0.0,
-          "post_count": 3,
-          "post_amount_wan": 21021.49,
+          "post_count": 4,
+          "post_amount_wan": 23431.34,
           "post_amount_share_pct": 100.0,
           "post_count_share_pct": 100.0,
           "delta_amount_pp": 100.0,
@@ -636,16 +677,16 @@
       ]
     },
     {
-      "vertical": "杨浦区同质子口径（单笔 < 1 亿元修缮与改扩建标段，n=8）",
+      "vertical": "杨浦区同质子口径（单笔 < 1 亿元修缮与改扩建标段，n=9）",
       "cutoff_date": "2026-08-31",
-      "scope_note": "剔除 2023–2024 年三笔超 7 亿元超大房建项目以消除大单偏态；对比调任前（5 笔修缮）与调任后（3 笔修缮/滨江改扩建）的中标主体结构突变。",
+      "scope_note": "剔除 2023–2024 年三笔超 7 亿元超大房建项目以消除大单偏态；对比调任前（5 笔修缮，0% 建工系）与调任后（4 笔修缮/滨江改扩建，100% 建工系）的结构突变。",
       "pre_window": {
         "count": 5,
         "total_amount_wan": 6689.26
       },
       "post_window": {
-        "count": 3,
-        "total_amount_wan": 21021.49
+        "count": 4,
+        "total_amount_wan": 23431.34
       },
       "groups": [
         {
@@ -654,8 +695,8 @@
           "pre_amount_wan": 0,
           "pre_amount_share_pct": 0.0,
           "pre_count_share_pct": 0.0,
-          "post_count": 3,
-          "post_amount_wan": 21021.49,
+          "post_count": 4,
+          "post_amount_wan": 23431.34,
           "post_amount_share_pct": 100.0,
           "post_count_share_pct": 100.0,
           "delta_amount_pp": 100.0,
@@ -735,31 +776,31 @@
       ]
     },
     {
-      "vertical": "上海城投集团（2023–2026 共 7 笔真实公开标段）",
+      "vertical": "上海城投集团（2023–2026 共 11 笔真实公开标段）",
       "cutoff_date": "2025-12-01",
-      "scope_note": "切分节点：2025-12-01（杭迎伟由上海建工董事长调任上海城投董事长）。统计提示：调任前样本仅收录 1 笔水表集采（n=1），需继续补采 2023–2025 年城投大型基建标段以提高基线稳健度。",
+      "scope_note": "切分节点：2025-12-01（杭迎伟由上海建工董事长调任上海城投董事长）。调任前基线已扩充至 n=3，调任后 n=8（其中上海建工系连中 3 笔核心大标，合计 83,283.82 万元）。",
       "pre_window": {
-        "count": 1,
-        "total_amount_wan": 5212.47
+        "count": 3,
+        "total_amount_wan": 5956.7
       },
       "post_window": {
-        "count": 6,
-        "total_amount_wan": 208018.96
+        "count": 8,
+        "total_amount_wan": 227603.96
       },
       "groups": [
         {
           "group": "杭州山科智能科技股份有限公司",
           "pre_count": 1,
           "pre_amount_wan": 5212.47,
-          "pre_amount_share_pct": 100.0,
-          "pre_count_share_pct": 100.0,
+          "pre_amount_share_pct": 87.51,
+          "pre_count_share_pct": 33.33,
           "post_count": 1,
           "post_amount_wan": 9936.0,
-          "post_amount_share_pct": 4.78,
-          "post_count_share_pct": 16.67,
-          "delta_amount_pp": -95.22,
-          "delta_count_pp": -83.33,
-          "shift_tag": "DECLINE（-95.22pp）"
+          "post_amount_share_pct": 4.37,
+          "post_count_share_pct": 12.5,
+          "delta_amount_pp": -83.14,
+          "delta_count_pp": -20.83,
+          "shift_tag": "DECLINE（-83.14pp）"
         },
         {
           "group": "上海建工集团",
@@ -767,12 +808,12 @@
           "pre_amount_wan": 0,
           "pre_amount_share_pct": 0.0,
           "pre_count_share_pct": 0.0,
-          "post_count": 2,
-          "post_amount_wan": 101485.67,
-          "post_amount_share_pct": 48.79,
-          "post_count_share_pct": 33.33,
-          "delta_amount_pp": 48.79,
-          "delta_count_pp": 33.33,
+          "post_count": 3,
+          "post_amount_wan": 106170.67,
+          "post_amount_share_pct": 46.65,
+          "post_count_share_pct": 37.5,
+          "delta_amount_pp": 46.65,
+          "delta_count_pp": 37.5,
           "shift_tag": "NEW_ENTRY（0%→新进跃升）"
         },
         {
@@ -783,10 +824,10 @@
           "pre_count_share_pct": 0.0,
           "post_count": 1,
           "post_amount_wan": 56398.82,
-          "post_amount_share_pct": 27.11,
-          "post_count_share_pct": 16.67,
-          "delta_amount_pp": 27.11,
-          "delta_count_pp": 16.67,
+          "post_amount_share_pct": 24.78,
+          "post_count_share_pct": 12.5,
+          "delta_amount_pp": 24.78,
+          "delta_count_pp": 12.5,
           "shift_tag": "NEW_ENTRY（0%→新进跃升）"
         },
         {
@@ -797,11 +838,53 @@
           "pre_count_share_pct": 0.0,
           "post_count": 1,
           "post_amount_wan": 39798.47,
-          "post_amount_share_pct": 19.13,
-          "post_count_share_pct": 16.67,
-          "delta_amount_pp": 19.13,
-          "delta_count_pp": 16.67,
+          "post_amount_share_pct": 17.49,
+          "post_count_share_pct": 12.5,
+          "delta_amount_pp": 17.49,
+          "delta_count_pp": 12.5,
           "shift_tag": "NEW_ENTRY（0%→新进跃升）"
+        },
+        {
+          "group": "上海金鎿环保科技有限公司",
+          "pre_count": 1,
+          "pre_amount_wan": 667.43,
+          "pre_amount_share_pct": 11.2,
+          "pre_count_share_pct": 33.33,
+          "post_count": 0,
+          "post_amount_wan": 0,
+          "post_amount_share_pct": 0.0,
+          "post_count_share_pct": 0.0,
+          "delta_amount_pp": -11.2,
+          "delta_count_pp": -33.33,
+          "shift_tag": "DROP_TO_ZERO（份额归零）"
+        },
+        {
+          "group": "宁波水表（集团）股份有限公司",
+          "pre_count": 0,
+          "pre_amount_wan": 0,
+          "pre_amount_share_pct": 0.0,
+          "pre_count_share_pct": 0.0,
+          "post_count": 1,
+          "post_amount_wan": 14900.0,
+          "post_amount_share_pct": 6.55,
+          "post_count_share_pct": 12.5,
+          "delta_amount_pp": 6.55,
+          "delta_count_pp": 12.5,
+          "shift_tag": "NEW_ENTRY（0%→新进跃升）"
+        },
+        {
+          "group": "上海邦视电子科技有限公司",
+          "pre_count": 1,
+          "pre_amount_wan": 76.8,
+          "pre_amount_share_pct": 1.29,
+          "pre_count_share_pct": 33.33,
+          "post_count": 0,
+          "post_amount_wan": 0,
+          "post_amount_share_pct": 0.0,
+          "post_count_share_pct": 0.0,
+          "delta_amount_pp": -1.29,
+          "delta_count_pp": -33.33,
+          "shift_tag": "DROP_TO_ZERO（份额归零）"
         },
         {
           "group": "中公高科养护科技股份有限公司",
@@ -811,10 +894,10 @@
           "pre_count_share_pct": 0.0,
           "post_count": 1,
           "post_amount_wan": 400.0,
-          "post_amount_share_pct": 0.19,
-          "post_count_share_pct": 16.67,
-          "delta_amount_pp": 0.19,
-          "delta_count_pp": 16.67,
+          "post_amount_share_pct": 0.18,
+          "post_count_share_pct": 12.5,
+          "delta_amount_pp": 0.18,
+          "delta_count_pp": 12.5,
           "shift_tag": "NEW_ENTRY（0%→新进跃升）"
         }
       ]
@@ -876,6 +959,14 @@
         "proc_list": "proc_yp_2026_05(2026-12-14)"
       },
       {
+        "company_id": "comp_ag_jianke",
+        "agency_name": "上海建科咨询",
+        "scope_area": "杨浦区",
+        "tender_count": 1,
+        "total_amount_wan": 2409.85,
+        "proc_list": "proc_yp_2026_06(2026-11-09)"
+      },
+      {
         "company_id": "comp_ag_tongji_pm",
         "agency_name": "上海同济监理咨询",
         "scope_area": "杨浦区",
@@ -884,5 +975,254 @@
         "proc_list": "proc_yp_2026_01(2026-03-31)"
       }
     ]
-  }
+  },
+  "rule8_contractor_risk_flags": [
+    {
+      "company_id": "comp_yp_laijiang",
+      "short_name": "上海濑江建设",
+      "full_name": "上海濑江建设工程有限公司",
+      "company_type": "其他企业",
+      "credit_code": "913102307492686822",
+      "legal_rep": null,
+      "reg_capital_wan": null,
+      "insured_staff": 140,
+      "admin_penalty_count": 16,
+      "penalty_summary": "企查查公开统计累计行政处罚 16 条（行政许可 15 条）；2025-11-10 中标杨浦区政立路1588弄屋面修缮工程（2,068.33万元）",
+      "risk_level": "HIGH",
+      "risk_flags": "高行政处罚(16条),杨浦修缮中标人",
+      "source": "https://m.qcc.com/firm/542310164d23262dcb74e1e4fa76d0c2.html",
+      "win_count": 1,
+      "win_amount_wan": 2068.33,
+      "agency_count": 0,
+      "agency_amount_wan": 0.0
+    },
+    {
+      "company_id": "comp_ag_yiyue",
+      "short_name": "上海亿越咨询",
+      "full_name": "上海亿越工程咨询有限公司",
+      "company_type": "招标代理",
+      "credit_code": "91310110703373364R",
+      "legal_rep": "张宏伟",
+      "reg_capital_wan": null,
+      "insured_staff": null,
+      "admin_penalty_count": 1,
+      "penalty_summary": "2024-11-14 被上海市闵行区财政局作出政府采购行政处罚（警告）：违反《政府采购货物和服务招标投标管理办法》第45条第5、7项；同时为杨浦区修缮项目高频招标代理",
+      "risk_level": "HIGH",
+      "risk_flags": "财政局政采行政处罚(2024-11),杨浦高频招标代理",
+      "source": "https://m.caigou2003.com/article/yllzc?articleId=911156468353335296",
+      "win_count": 0,
+      "win_amount_wan": 0.0,
+      "agency_count": 3,
+      "agency_amount_wan": 13300.92
+    },
+    {
+      "company_id": "comp_ag_huangpu",
+      "short_name": "上海煌浦咨询",
+      "full_name": "上海煌浦建设咨询有限公司",
+      "company_type": "招标代理",
+      "credit_code": "91310101132340533W",
+      "legal_rep": "卫昌",
+      "reg_capital_wan": 500.0,
+      "insured_staff": null,
+      "admin_penalty_count": 0,
+      "penalty_summary": "无公开政采重大处罚记录；上海市交通建设市场监理单位信用评价 AA 级；在杨浦区代理 2 笔修缮标段",
+      "risk_level": "LOW",
+      "risk_flags": "交通委信用AA,杨浦高频招标代理",
+      "source": "https://jtw.sh.gov.cn/cmsres/35/35f9ce3aa3c24d33a17c35a70e351c79/a6bac219ce6a97a1c0b99f0987e2037f.pdf",
+      "win_count": 0,
+      "win_amount_wan": 0.0,
+      "agency_count": 2,
+      "agency_amount_wan": 921.72
+    },
+    {
+      "company_id": "comp_yp_zhongxu",
+      "short_name": "上海中旭建设",
+      "full_name": "上海中旭建设工程有限公司",
+      "company_type": "其他企业",
+      "credit_code": "913101107495534404",
+      "legal_rep": "李耀兵",
+      "reg_capital_wan": 4060.0,
+      "insured_staff": null,
+      "admin_penalty_count": 0,
+      "penalty_summary": "杨浦本地老牌建筑企业（成立23年，注册资本4060万元）；2026-03-31中标杨浦怀德路201弄修缮（1,406.96万元）",
+      "risk_level": "INFO",
+      "risk_flags": "杨浦本地施工企",
+      "source": "https://m.qcc.com/firm/3378167022b9e8050aa4916168ad1c3c.html",
+      "win_count": 1,
+      "win_amount_wan": 1406.96,
+      "agency_count": 0,
+      "agency_amount_wan": 0.0
+    },
+    {
+      "company_id": "comp_yp_qiaosheng",
+      "short_name": "上海桥升置业",
+      "full_name": "上海桥升商贸置业有限公司",
+      "company_type": "其他企业",
+      "credit_code": "91310110133293249G",
+      "legal_rep": "陆芸",
+      "reg_capital_wan": 2000.0,
+      "insured_staff": null,
+      "admin_penalty_count": 0,
+      "penalty_summary": "杨浦本地置业企业（1994年成立）；2026-11-09控江路18弄修缮项目招标人（中标人：上海基础集团）",
+      "risk_level": "INFO",
+      "risk_flags": "杨浦本地招标业主",
+      "source": "https://m.qcc.com/firm/c09eef9a4cf21fd9d931eec2ef9b42eb.html",
+      "win_count": 0,
+      "win_amount_wan": 0.0,
+      "agency_count": 0,
+      "agency_amount_wan": 0.0
+    },
+    {
+      "company_id": "comp_yp_haoke",
+      "short_name": "上海皓科加固",
+      "full_name": "上海皓科加固工程有限公司",
+      "company_type": "其他企业",
+      "credit_code": null,
+      "legal_rep": "王锁庚（母公司）",
+      "reg_capital_wan": 5800.0,
+      "insured_staff": null,
+      "admin_penalty_count": 0,
+      "penalty_summary": "母公司为上海皓科建设集团有限公司（注册资本5800万元）；2025-02-13中标杨浦翔殷路930/934弄修缮（479.22万元）",
+      "risk_level": "INFO",
+      "risk_flags": "集团控股子公司",
+      "source": "https://m.qcc.com/firm/0a2849ee54a5b30b15e4d51392cf1d6c.html",
+      "win_count": 1,
+      "win_amount_wan": 479.22,
+      "agency_count": 0,
+      "agency_amount_wan": 0.0
+    }
+  ],
+  "rule9_governance_collision": {
+    "cross_group_officers": [
+      {
+        "person_id": "per_0026",
+        "officer_name": "叶卫东",
+        "company_count": 2,
+        "roles_chain": "上海建工(董事长、总裁/CURRENT) ↔ 上海建工二建(党委书记、董事长/FORMER)",
+        "sources": "上海建工(600170)公告 2026-04,上海建工(600170)高管简历"
+      },
+      {
+        "person_id": "per_0048",
+        "officer_name": "宋博",
+        "company_count": 2,
+        "roles_chain": "上海城投集团(党委副书记、总裁/CURRENT) ↔ 申通地铁集团(党委副书记、总裁/FORMER)",
+        "sources": "上海城投集团领导班子宣布会 2025-11,申通地铁公开履历 2025-11"
+      },
+      {
+        "person_id": "per_0053",
+        "officer_name": "官远发",
+        "company_count": 2,
+        "roles_chain": "杨浦滨江集团(党委书记、董事长/CURRENT) ↔ 同济科技(董事/党委职务（跨平台兼任）/CURRENT)",
+        "sources": "同济科技(600846)官网/公告,同济科技(600846)官网董事会栏"
+      },
+      {
+        "person_id": "per_0119",
+        "officer_name": "杭迎伟",
+        "company_count": 2,
+        "roles_chain": "上海城投集团(党委书记、董事长/CURRENT) ↔ 上海建工(党委书记、董事长/FORMER)",
+        "sources": "上交所债券公告 2025-12,上海建工(600170)公告"
+      },
+      {
+        "person_id": "p_tian_sainan",
+        "officer_name": "田赛男",
+        "company_count": 2,
+        "roles_chain": "上海城投集团(监事会主席/FORMER) ↔ 隧道股份(监事会主席/CURRENT)",
+        "sources": "https://www.shanghai.gov.cn/gwk/search/content/9a61f8209e634671afd9fb30b6fb0f5f,http://vip.stock.finance.sina.com.cn/corp/view/vCI_CorpManagerInfo.php?stockid=sh600820&Pcode=30702794&Name=%CC%EF%C8%FC%C4%D0"
+      }
+    ],
+    "governance_events": [
+      {
+        "event_id": "ev_yp_xuming_jichu_visit",
+        "entity_type": "ORG",
+        "entity_id": "dist_yp",
+        "event_date": "2026-11-26",
+        "event_type": "POST_AWARD_VISIT",
+        "severity": "MEDIUM",
+        "title": "上海基础集团中标杨浦控江路修缮17天后，杨浦副区长徐明带队赴该公司调研",
+        "summary": "2026-11-09 上海建工全资子公司上海基础集团中标杨浦区控江路18弄修缮工程（2,409.85万元，为杨浦调任后连续第4笔建工系中标）；17天后（2026-11-26）刚由杨浦区建管委主任升任副区长的徐明带队赴上海基础集团调研交流。",
+        "related_org_id": "dist_yp",
+        "source": "https://sfeg.scg.com.cn/scg_jichu_xwzx/2026-12-01/Detail_242015.htm",
+        "related_org_name": "杨浦区"
+      },
+      {
+        "event_id": "ev_scg_ct_related_party",
+        "entity_type": "COMPANY",
+        "entity_id": "comp_scg_parent",
+        "event_date": "2026-08-27",
+        "event_type": "RELATED_PARTY_DISCLOSURE",
+        "severity": "HIGH",
+        "title": "上海建工（600170）2026半年报正式将上海城投列为法定“其他关联方”",
+        "summary": "因原董事长杭迎伟调任上海城投董事长，上海建工在2026年半年度报告中正式将上海城投（集团）有限公司披露为“其他关联方”，并披露分包工程关联收入（2,137.10万元等）；同期建工系在城投中标吴淞江桥梁2.22亿元、城投水务4,685万元及S5沪嘉高速5.64亿元等标段。",
+        "related_org_id": "soe_ind_jg",
+        "source": "http://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=600170&id=12546250",
+        "related_org_name": "上海建工"
+      },
+      {
+        "event_id": "ev_tian_sainan_cross",
+        "entity_type": "PERSON",
+        "entity_id": "p_tian_sainan",
+        "event_date": "2025-12-12",
+        "event_type": "CROSS_APPOINTMENT_END",
+        "severity": "HIGH",
+        "title": "田赛男此前双任上海城投 & 隧道股份监事会主席（2025-12免去城投职务）",
+        "summary": "公开高管档案与市政府公文显示，田赛男在2025年12月前同时担任发包方（上海城投）与核心中标方（隧道股份）监事会主席；两家企业在S5沪嘉高速等项目中存在多标段交替中标与高额业务往来。",
+        "related_org_id": "soe_cit_ct",
+        "source": "https://www.shanghai.gov.cn/gwk/search/content/9a61f8209e634671afd9fb30b6fb0f5f",
+        "related_org_name": "上海城投集团"
+      }
+    ]
+  },
+  "rule10_discipline_window_audit": [
+    {
+      "event_id": "ev_ct_jiang_indict",
+      "entity_type": "ORG",
+      "entity_id": "soe_cit_ct",
+      "event_date": "2026-03-17",
+      "event_type": "EXPULSION_INDICTMENT",
+      "severity": "HIGH",
+      "title": "蒋曙杰被“双开”（2026-02-27）并因涉嫌受贿罪被提起公诉（2026-03-17）",
+      "summary": "上海市纪委监委通报蒋曙杰严重违纪违法被开除党籍和公职；检察机关依法以涉嫌受贿罪提起公诉，建议对其任内（2025-09前）城投重大发包项目做历史合规回溯。",
+      "related_org_id": "soe_cit_ct",
+      "source": "https://news.qq.com/rain/a/20260317A07MOR00",
+      "related_org_name": "上海城投集团",
+      "pre_event_procs": 3,
+      "pre_event_amount_wan": 5956.7,
+      "post_event_procs": 8,
+      "post_event_amount_wan": 227603.96
+    },
+    {
+      "event_id": "ev_ct_jiang_probe",
+      "entity_type": "ORG",
+      "entity_id": "soe_cit_ct",
+      "event_date": "2025-09-15",
+      "event_type": "DISCIPLINE_PROBE",
+      "severity": "HIGH",
+      "title": "上海城投原党委书记、董事长蒋曙杰接受纪律审查和监察调查",
+      "summary": "2025年9月原董事长蒋曙杰被查；同期原上海建工党委书记、董事长杭迎伟调任上海城投党委书记、董事长（形成2025-09/12关键人事切换窗口）。",
+      "related_org_id": "soe_cit_ct",
+      "source": "https://www.sohu.com/a/991378773_121123724",
+      "related_org_name": "上海城投集团",
+      "pre_event_procs": 3,
+      "pre_event_amount_wan": 5956.7,
+      "post_event_procs": 8,
+      "post_event_amount_wan": 227603.96
+    },
+    {
+      "event_id": "ev_ct_huxin_bribery",
+      "entity_type": "ORG",
+      "entity_id": "soe_cit_ct",
+      "event_date": "2025-06-01",
+      "event_type": "DISCIPLINE_JUDICIAL",
+      "severity": "HIGH",
+      "title": "上海城投原副总裁胡欣受贿案（6,743万元）",
+      "summary": "原上海城投（集团）有限公司副总裁胡欣涉嫌受贿 6,743 万元案公开披露，构成上海城投高层反腐前序案件。",
+      "related_org_id": "soe_cit_ct",
+      "source": "https://www.toutiao.com/article/7607056599026369062/",
+      "related_org_name": "上海城投集团",
+      "pre_event_procs": 3,
+      "pre_event_amount_wan": 5956.7,
+      "post_event_procs": 8,
+      "post_event_amount_wan": 227603.96
+    }
+  ]
 }

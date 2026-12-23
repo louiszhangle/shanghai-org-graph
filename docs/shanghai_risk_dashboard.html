@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>上海市公开招投标与合规风控实测看板（Phase 3.1）</title>
+  <title>上海市公开招投标与合规风控实测看板（Phase 4A/4B）</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -41,7 +41,7 @@
       z-index: 20;
     }
     .topbar-inner {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
@@ -50,263 +50,107 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: var(--amber);
-      color: #fff;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--amber); color: #fff; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;
     }
-    .brand h1 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-    }
-    .brand p {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 700; }
+    .brand p { margin: 0; font-size: 12px; color: var(--muted); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
     .nav-btn {
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 500;
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 12px; font-weight: 500;
     }
-    .nav-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      text-decoration: none;
-    }
-    .wrap {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 20px 20px 56px;
-    }
+    .nav-btn:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 20px 56px; }
     .disclaimer {
-      background: var(--amber-soft);
-      border: 1px solid #fde68a;
-      color: #92400e;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 12px;
-      margin-bottom: 18px;
+      background: var(--amber-soft); border: 1px solid #fde68a; color: #92400e;
+      border-radius: 10px; padding: 10px 14px; font-size: 12px; margin-bottom: 18px;
     }
     .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px; margin-bottom: 20px;
     }
     .kpi {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
     }
-    .kpi .num {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .kpi .lbl {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .kpi .sub {
-      font-size: 11px;
-      color: var(--subtle);
-      margin-top: 4px;
-    }
+    .kpi .num { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+    .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .kpi .sub { font-size: 11px; color: var(--subtle); margin-top: 4px; }
     .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
-      padding-bottom: 10px;
+      display: flex; flex-wrap: wrap; gap: 8px;
+      border-bottom: 1px solid var(--border); margin-bottom: 18px; padding-bottom: 10px;
     }
     .tab-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
     }
-    .tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     .panel { display: none; }
     .panel.active { display: block; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px 18px; margin-bottom: 16px;
     }
     .card-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px;
     }
-    .card-head h2 {
-      margin: 0;
-      font-size: 16px;
-    }
+    .card-head h2 { margin: 0; font-size: 16px; }
     .note {
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--slate-soft);
-      border-radius: 8px;
-      padding: 8px 12px;
-      margin-bottom: 14px;
+      font-size: 12px; color: var(--muted); background: var(--slate-soft);
+      border-radius: 8px; padding: 8px 12px; margin-bottom: 14px;
     }
-    .bar-row {
-      margin-bottom: 12px;
-    }
-    .bar-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      margin-bottom: 4px;
-      gap: 8px;
-    }
-    .bar-track {
-      height: 10px;
-      background: var(--slate-soft);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 4px;
-    }
+    .bar-row { margin-bottom: 12px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; gap: 8px; }
+    .bar-track { height: 10px; background: var(--slate-soft); border-radius: 999px; overflow: hidden; margin-bottom: 4px; }
     .bar-fill-pre { height: 100%; background: #94a3b8; border-radius: 999px; }
     .bar-fill-post { height: 100%; background: var(--amber); border-radius: 999px; }
     .pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 600; white-space: nowrap;
     }
     .pill-high { background: var(--red-soft); color: var(--red); }
     .pill-med { background: var(--amber-soft); color: var(--amber); }
     .pill-up { background: var(--red-soft); color: var(--red); }
     .pill-down { background: var(--slate-soft); color: var(--muted); }
     .pill-ok { background: var(--green-soft); color: var(--green); }
-    .lead-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 12px;
-    }
+    .lead-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
     .lead-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
     }
     .lead-card.high { border-left: 4px solid var(--red); }
     .lead-card.med { border-left: 4px solid var(--amber); }
     .lead-title { font-weight: 700; font-size: 14px; }
     .lead-meta { font-size: 12px; color: var(--muted); }
     .lead-note {
-      font-size: 12px;
-      background: var(--slate-soft);
-      padding: 8px 10px;
-      border-radius: 8px;
-      color: var(--text);
+      font-size: 12px; background: var(--slate-soft); padding: 8px 10px; border-radius: 8px; color: var(--text);
     }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
     .input, .select {
-      padding: 7px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 12px;
+      padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 12px;
     }
     .input { min-width: 240px; flex: 1; }
     .btn {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
     }
     .btn:hover { border-color: var(--primary); color: var(--primary); }
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--card);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
-    th, td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: top;
-    }
-    th {
-      background: var(--slate-soft);
-      font-weight: 600;
-      color: var(--muted);
-      white-space: nowrap;
-    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--slate-soft); font-weight: 600; color: var(--muted); white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
     .num-cell { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
     .fchip {
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      font-size: 12px;
-      cursor: pointer;
+      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); font-size: 12px; cursor: pointer;
     }
     .fchip.active { background: var(--text); color: #fff; border-color: var(--text); }
   </style>
@@ -317,54 +161,56 @@
       <div class="brand">
         <div class="brand-icon">风</div>
         <div>
-          <h1>上海市公开招投标与合规风控实测看板（Phase 3.1）</h1>
-          <p>生成时间：2026-12-23 21:17 · 真实公开标段 + 股权穿透 + R1–R7 规则引擎</p>
+          <h1>上海市公开招投标与合规风控实测看板（Phase 4A/4B）</h1>
+          <p>生成时间：2026-12-23 21:33 · 真实公开标段 + 股权/工商处罚穿透 + R1–R10 规则引擎</p>
         </div>
       </div>
       <nav class="nav-links">
         <a class="nav-btn" href="./index.html">项目主页</a>
         <a class="nav-btn" href="./shanghai_org_graph_v2.html">v2 组织架构图谱</a>
-        <a class="nav-btn" href="./shanghai_tenure_timeline.html">Phase 2 履历时间轴</a>
+        <a class="nav-btn" href="./shanghai_tenure_timeline.html">Phase 2/4B 履历时间轴</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
     <div class="disclaimer">
-      <strong>合规边界声明：</strong>本报告全部数据来自公开政务、招投标平台及上市公司公告；输出内容仅为客观关联线索与合规复核优先级提示，不构成对任何单位或个人的违法违纪定性。
+      <strong>合规边界声明：</strong>本报告全部数据来自公开政务、招投标平台、企查查/财政处罚公告及上市公司定期报告；输出内容仅为客观关联线索与合规复核优先级提示，不构成对任何单位或个人的违法违纪定性。
     </div>
 
     <section class="kpi-grid">
       <div class="kpi">
-        <div class="num">19 笔 / 58.31 亿元</div>
+        <div class="num">24 笔 / 60.58 亿元</div>
         <div class="lbl">2023–2026 真实公开招投标样本</div>
-        <div class="sub">杨浦区 11 笔 · 上海城投 7 笔 · 普陀区 1 笔（总计 583,107.00 万元）</div>
+        <div class="sub">杨浦区 12 笔 · 上海城投 11 笔 · 普陀区 1 笔（共 605,846.08 万）</div>
       </div>
       <div class="kpi">
-        <div class="num">30 家 / 11 条</div>
-        <div class="lbl">穿透企业实体与股权关系边</div>
-        <div class="sub">覆盖上海建工系、同济科技系、隧道股份、中国中铁等</div>
+        <div class="num">R8: 2 HIGH · R9: 5 跨企</div>
+        <div class="lbl">工商处罚预警 &amp; 跨集团董监高/关联方</div>
+        <div class="sub">含上海濑江 16 条处罚、亿越咨询财政局处罚、田赛男双任监事会主席</div>
       </div>
       <div class="kpi">
-        <div class="num">R1: 9 · R2: 2 · R6: 3</div>
+        <div class="num">R1: 11 · R2: 2 · R6: 3</div>
         <div class="lbl">调任跟随 / 陪标集群 / 份额突变切口</div>
-        <div class="sub">含 3 条 HIGH 级跨国企调任跟随 + 1 条 0.69% 价差同母公司候选</div>
+        <div class="sub">杨浦调任后连续 4 笔 100% 建工系；城投调任后建工系连中 3 笔大标</div>
       </div>
       <div class="kpi">
-        <div class="num">R7: 1 笔 + 6 代理</div>
-        <div class="lbl">同国资委关联发包与代理集中度</div>
-        <div class="sub">另监测 R3 高敏人事变动传导 11 个节点</div>
+        <div class="num">R10: 3 纪检 · R7: 7 代理</div>
+        <div class="lbl">公开纪检时间窗 &amp; 招标代理集中度</div>
+        <div class="sub">追踪城投蒋曙杰/胡欣案时间轴及 36 家穿透企业实体</div>
       </div>
     </section>
 
     <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="r6">1. 调任前后份额突变率 (R6)</button>
-      <button class="tab-btn" data-tab="r12">2. 调任跟随与陪标集群 (R1 + R2)</button>
-      <button class="tab-btn" data-tab="r73">3. 同国资委关联、代理集中度与变动传导 (R7 + R3)</button>
-      <button class="tab-btn" data-tab="table">4. 19 笔真实招投标与穿透底表</button>
+      <button class="tab-btn active" data-tab="r8910">1. 深度穿透预警 (R8 工商 · R9 治理 · R10 纪检)</button>
+      <button class="tab-btn" data-tab="r6">2. 调任前后份额突变率 (R6)</button>
+      <button class="tab-btn" data-tab="r12">3. 调任跟随与陪标集群 (R1 + R2)</button>
+      <button class="tab-btn" data-tab="r73">4. 同国资委关联、代理与变动传导 (R7 + R3)</button>
+      <button class="tab-btn" data-tab="table">5. 24 笔真实招投标与穿透底表</button>
     </div>
 
-    <section id="tab-r6" class="panel active"></section>
+    <section id="tab-r8910" class="panel active"></section>
+    <section id="tab-r6" class="panel"></section>
     <section id="tab-r12" class="panel"></section>
     <section id="tab-r73" class="panel"></section>
     <section id="tab-table" class="panel">
@@ -399,6 +245,7 @@
               <th>穿透最终母公司</th>
               <th>第二候选人</th>
               <th>招标代理</th>
+              <th>工商/处罚标签</th>
               <th>公开来源</th>
             </tr>
           </thead>
@@ -409,11 +256,10 @@
   </main>
 
   <script>
-    const DASH_DATA = {"metadata":{"title":"上海市组织架构与公开招投标合规异常分析实测报告（Phase 3.1：含杨浦区 2023–2026 份额突变分析）","generated_at":"2026-12-23 21:17","compliance_disclaimer":"本报告全部数据来自公开政务、招投标平台及上市公司公告；输出内容仅为客观关联线索与合规复核优先级提示，不构成对任何单位或个人的违法违纪定性。","signal_counts":{"rule1_follow_official":9,"rule2_bid_clusters":2,"rule3_vacant_ripple":11,"rule4_revolving_door":10,"rule5_top_cotenure":10,"rule6_share_shift_verticals":3,"rule7_internal_sasac_awards":1,"rule7_agencies_tracked":6}},"summary":{"proc_count":19,"total_amount_wan":583107.0,"total_amount_yi":58.31,"company_count":30,"equity_link_count":11},"signals":{"metadata":{"title":"上海市组织架构与公开招投标合规异常分析实测报告（Phase 3.1：含杨浦区 2023–2026 份额突变分析）","generated_at":"2026-12-23 21:17","compliance_disclaimer":"本报告全部数据来自公开政务、招投标平台及上市公司公告；输出内容仅为客观关联线索与合规复核优先级提示，不构成对任何单位或个人的违法违纪定性。","signal_counts":{"rule1_follow_official":9,"rule2_bid_clusters":2,"rule3_vacant_ripple":11,"rule4_revolving_door":10,"rule5_top_cotenure":10,"rule6_share_shift_verticals":3,"rule7_internal_sasac_awards":1,"rule7_agencies_tracked":6}},"rule1_follow_the_official":[{"rule_id":"R1_FOLLOW_OFFICIAL_DIRECT","severity":"HIGH","pattern":"前任职主体（或其全资子公司）在新任职机构发包项目中标/候选","person_id":"per_0119","person":"杭迎伟","trajectory":"上海建工(党委书记、董事长) -> 上海城投集团(董事长)","transfer_date":"2025-12","proc_id":"proc_real_02","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工4标","award_date":"2026-11-13","amount_wan_rmb":79285.6666,"bidder":"上海建工","ultimate_parent":"上海建工集团","bid_rank":1,"review_note":"高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"rule_id":"R1_FOLLOW_OFFICIAL_DIRECT","severity":"HIGH","pattern":"前任职主体（或其全资子公司）在新任职机构发包项目中标/候选","person_id":"per_0119","person":"杭迎伟","trajectory":"上海建工(副总裁、总裁、党委副书记（前任）) -> 上海城投集团(董事长)","transfer_date":"2016-10","proc_id":"proc_real_02","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工4标","award_date":"2026-11-13","amount_wan_rmb":79285.6666,"bidder":"上海建工","ultimate_parent":"上海建工集团","bid_rank":1,"review_note":"高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"rule_id":"R1_FOLLOW_OFFICIAL_DIRECT","severity":"HIGH","pattern":"前任职主体（或其全资子公司）在新任职机构发包项目中标/候选","person_id":"per_0119","person":"杭迎伟","trajectory":"上海建工(党委书记、董事长) -> 上海城投集团(董事长)","transfer_date":"2025-12","proc_id":"proc_real_03","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工5标","award_date":"2026-11-13","amount_wan_rmb":39798.4719,"bidder":"上海建工","ultimate_parent":"上海建工集团","bid_rank":2,"review_note":"高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"rule_id":"R1_FOLLOW_OFFICIAL_DIRECT","severity":"HIGH","pattern":"前任职主体（或其全资子公司）在新任职机构发包项目中标/候选","person_id":"per_0119","person":"杭迎伟","trajectory":"上海建工(副总裁、总裁、党委副书记（前任）) -> 上海城投集团(董事长)","transfer_date":"2016-10","proc_id":"proc_real_03","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工5标","award_date":"2026-11-13","amount_wan_rmb":39798.4719,"bidder":"上海建工","ultimate_parent":"上海建工集团","bid_rank":2,"review_note":"高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"rule_id":"R1_FOLLOW_OFFICIAL_DIRECT","severity":"HIGH","pattern":"前任职主体（或其全资子公司）在新任职机构发包项目中标/候选","person_id":"per_0119","person":"杭迎伟","trajectory":"上海建工(党委书记、董事长) -> 上海城投集团(董事长)","transfer_date":"2025-12","proc_id":"proc_ct_2026_05","project_name":"吴淞江工程（上海段）（练祁河-蕰藻浜）桥梁工程施工2标","award_date":"2026-08-26","amount_wan_rmb":22200.0,"bidder":"上海建工","ultimate_parent":"上海建工集团","bid_rank":1,"review_note":"高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。","source":"上海建工（600170）中标公告（新浪财经/同壁财经 2026-08-26）"},{"rule_id":"R1_FOLLOW_OFFICIAL_DIRECT","severity":"HIGH","pattern":"前任职主体（或其全资子公司）在新任职机构发包项目中标/候选","person_id":"per_0119","person":"杭迎伟","trajectory":"上海建工(副总裁、总裁、党委副书记（前任）) -> 上海城投集团(董事长)","transfer_date":"2016-10","proc_id":"proc_ct_2026_05","project_name":"吴淞江工程（上海段）（练祁河-蕰藻浜）桥梁工程施工2标","award_date":"2026-08-26","amount_wan_rmb":22200.0,"bidder":"上海建工","ultimate_parent":"上海建工集团","bid_rank":1,"review_note":"高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。","source":"上海建工（600170）中标公告（新浪财经/同壁财经 2026-08-26）"},{"rule_id":"R1_FOLLOW_OFFICIAL_REGULATOR","severity":"MEDIUM","pattern":"市级住建监管条线调任区级主官后，市属龙头建工/城建系中标辖区重点工程","person_id":"per_0168","person":"胡广杰","trajectory":"市住建委(主任) -> 普陀区(区委书记)","transfer_date":"2024-12-31","proc_id":"proc_real_02","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工4标","award_date":"2026-11-13","amount_wan_rmb":79285.6666,"bidder":"上海建工","ultimate_parent":"上海建工集团","bid_rank":1,"review_note":"属正常大型市属国企参与区域基建背景下的条线交叉信号，适合在接入多年度中标基线后做份额突变对比。","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"rule_id":"R1_FOLLOW_OFFICIAL_REGULATOR","severity":"MEDIUM","pattern":"市级住建监管条线调任区级主官后，市属龙头建工/城建系中标辖区重点工程","person_id":"per_0168","person":"胡广杰","trajectory":"市住建委(主任) -> 普陀区(区委书记)","transfer_date":"2024-12-31","proc_id":"proc_real_03","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工5标","award_date":"2026-11-13","amount_wan_rmb":39798.4719,"bidder":"上海城建市政","ultimate_parent":"隧道股份（上海城建集团）","bid_rank":1,"review_note":"属正常大型市属国企参与区域基建背景下的条线交叉信号，适合在接入多年度中标基线后做份额突变对比。","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"rule_id":"R1_FOLLOW_OFFICIAL_REGULATOR","severity":"MEDIUM","pattern":"市级住建监管条线调任区级主官后，市属龙头建工/城建系中标辖区重点工程","person_id":"per_0168","person":"胡广杰","trajectory":"市住建委(主任) -> 普陀区(区委书记)","transfer_date":"2024-12-31","proc_id":"proc_real_01","project_name":"普陀区石泉路75弄整体结构性修缮（改造）工程","award_date":"2026-05-18","amount_wan_rmb":5813.3038,"bidder":"上海建工二建","ultimate_parent":"上海建工集团","bid_rank":1,"review_note":"属正常大型市属国企参与区域基建背景下的条线交叉信号，适合在接入多年度中标基线后做份额突变对比。","source":"上海市房管局住宅修缮工程招投标电子化交易平台 2026-05-18"}],"rule2_bid_clusters":[{"rule_id":"R2_SAME_PARENT_LOT","severity":"HIGH","pattern":"同一标段第一/第二中标候选人归属同一最终母公司集团","proc_id":"proc_real_04","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工6标","award_date":"2026-11-13","shared_ultimate_parent":"中国中铁股份有限公司","bidder_a":"中铁一局 (#1, 56398.8202万元)","bidder_b":"中铁上海局 (#2, 56789.1888万元)","bid_spread_pct":0.69,"review_note":"两家候选人同属【中国中铁股份有限公司】，报价差仅 0.69%；建议核查招标文件对同一母公司下属独立法人同时投标的合规条款。","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"rule_id":"R2_CROSS_LOT_ALTERNATING","severity":"MEDIUM","pattern":"同一工程多标段中两大集团互为第一/第二中标候选人","lot_group":"S5_HUJIA_2026","group_pair":"上海建工集团 <-> 隧道股份（上海城建集团）","lot_a":"proc_real_02 (上海建工 #1 / 上海隧道工程 #2)","lot_b":"proc_real_03 (上海城建市政 #1 / 上海建工 #2)","review_note":"两家头部集团在相邻标段交叉互列第一/第二候选人，属典型“寡头/分标”监测特征，建议结合历史多项目中标分布评估竞争充分性。","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"}],"rule3_vacant_ripple":[{"org_id":"zcbm_sjj","org_name":"市审计局","category":"组成部门","leader_title":"原局长刘向民 2026-11-20 免去","tenure_start_or_as_of":"2026-11-20","leader_source":"凤凰网/人大常委会第35次会议 2026-11-20","direct_out_links":4,"affected_targets":"市财政局(财政预算审计),市国资委(国资与经济责任审计),越江隧道工程[模拟](竣工决算审计),城投财务部长(资金池审计抽查)"},{"org_id":"zcbm_sjj2","org_name":"市数据局","category":"组成部门","leader_title":"原局长邵军 2026-11-20 转任科委","tenure_start_or_as_of":"2026-11-20","leader_source":"解放日报 2026-11-20","direct_out_links":2,"affected_targets":"数据集团(公共数据授权协同),智慧交通采购[模拟](信息化项目审查)"},{"org_id":"zs_xfb","org_name":"市信访办","category":"直属机构","leader_title":"主任","tenure_start_or_as_of":"2026-08变动","leader_source":"shanghai.gov.cn 2024-01-05 / 2026-08","direct_out_links":1,"affected_targets":"市纪委监委(信访举报移交)"},{"org_id":"d_hp_gzw","org_name":"黄浦区国资委","category":"区属核心部门","leader_title":"党委书记、主任","tenure_start_or_as_of":"2025-02变动","leader_source":"新华日报 / 黄浦区人大 2025-02-02","direct_out_links":0,"affected_targets":null},{"org_id":"soe_cit_nt","org_name":"农投集团","category":"市属国企","leader_title":"原董事长张国坤 2026-01 被查、10月公诉","tenure_start_or_as_of":"2026-01-16","leader_source":"财联社/凤凰网 2026-10-12","direct_out_links":0,"affected_targets":null},{"org_id":"soe_ind_dfgj","org_name":"东方国际","category":"市属国企","leader_title":"原董事长童继生2025免职（沪府任〔2025〕75号），总裁朱毅","tenure_start_or_as_of":"2025-04/2025-06","leader_source":"chinamoney.com.cn 公告 / 腾讯新闻 2025-10-05","direct_out_links":0,"affected_targets":null},{"org_id":"soe_ind_dhls","org_name":"东浩兰生集团","category":"市属国企","leader_title":"原董事长曹炜被“双开”（继任待核验）","tenure_start_or_as_of":"公开通报","leader_source":"中国经济网上海人物库","direct_out_links":0,"affected_targets":null},{"org_id":"soe_ind_hj","org_name":"华建集团","category":"市属国企","leader_title":"原董事长顾伟华 2026-11-21 因年龄原因辞任","tenure_start_or_as_of":"2026-11-21","leader_source":"财联社 2026-11-21","direct_out_links":0,"affected_targets":null},{"org_id":"sw_jmrh","org_name":"市委军民融合办","category":"市委系统","leader_title":"常务副主任","tenure_start_or_as_of":"2026-07-21处分","leader_source":"新华社 2026-07-21","direct_out_links":0,"affected_targets":null},{"org_id":"sw_zfw","org_name":"市委政法委","category":"市委系统","leader_title":"市委政法委书记","tenure_start_or_as_of":"2026-08/09变动","leader_source":"新华网 / 联合早报 2026-08-29 / 维基百科","direct_out_links":0,"affected_targets":null},{"org_id":"zcbm_jxw","org_name":"市经信委","category":"组成部门","leader_title":"原主任张英 2025-09-25 免去（继任待核验）","tenure_start_or_as_of":"2025-09-25","leader_source":"中国经济网/川观新闻 2025-09-25","direct_out_links":0,"affected_targets":null}],"rule4_revolving_door":[{"person_id":"per_0002","full_name":"于福林","sector_count":2,"org_count":2,"sector_trajectory":"市交通委[党政机关:主任] -> 上港集团[市属国企:董事长]"},{"person_id":"per_0039","full_name":"周海鹰","sector_count":2,"org_count":4,"sector_trajectory":"静安区[党政机关:区委常委、副区长] -> 杨浦区[党政机关:区委副书记、区长] -> 黄浦区[党政机关:党工委副书记、街道办事处主任] -> 黄浦城建平台[区属国企:党委书记、纪委书记] -> 黄浦城建平台[区属国企:党委书记、董事长] -> 杨浦区[党政机关:区委常委、副区长 / 区委副书记] -> 杨浦区[党政机关:区委书记]"},{"person_id":"per_0081","full_name":"徐惠丽","sector_count":1,"org_count":2,"sector_trajectory":"市数据局[党政机关:局长（首任）] -> 黄浦区[党政机关:区委书记]"},{"person_id":"per_0119","full_name":"杭迎伟","sector_count":2,"org_count":3,"sector_trajectory":"上海建工[市属国企:副总裁、总裁、党委副书记（前任）] -> 上海建工[市属国企:党委书记、董事长] -> 浦东新区[党政机关:区委常委、副区长 -> 区委副书记、区长] -> 上海城投集团[市属国企:董事长]"},{"person_id":"per_0127","full_name":"洪继梁","sector_count":1,"org_count":3,"sector_trajectory":"黄浦区建交委[党政机关:党工委书记、主任（兼区交通委主任）] -> 黄浦区[党政机关:副区长 -> 区委常委、常务副区长] -> 市住建委[党政机关:副主任]"},{"person_id":"per_0142","full_name":"王桢","sector_count":1,"org_count":3,"sector_trajectory":"市民政局[党政机关:副局长] -> 杨浦区[党政机关:区委常委、副区长] -> 市住建委[党政机关:副主任] -> 市住建委[党政机关:主任]"},{"person_id":"per_0168","full_name":"胡广杰","sector_count":1,"org_count":4,"sector_trajectory":"市住建委[党政机关:主任] -> 黄浦区[党政机关:副区长 -> 区委常委、副区长] -> 市房屋管理局[党政机关:党组书记、局长（兼市住建委副主任）] -> 普陀区[党政机关:区委书记]"},{"person_id":"per_0180","full_name":"薛侃","sector_count":1,"org_count":3,"sector_trajectory":"中共福州市委 / 福建省委改革办[党政机关:福州市委常委、鼓楼区委书记 / 福建省委改革办常务副主任] -> 杨浦区[党政机关:区委书记（前任区长）] -> 杨浦区[党政机关:区委副书记、代区长、区长] -> 市委社会工作部[党政机关:市委社会工作部部长]"},{"person_id":"per_0226","full_name":"骆大进","sector_count":1,"org_count":2,"sector_trajectory":"市科委[党政机关:主任] -> 浦东新区[党政机关:代区长]"},{"person_id":"per_0240","full_name":"余翔","sector_count":2,"org_count":2,"sector_trajectory":"杨浦区国资委[党政机关:党委书记、主任] -> 杨浦开发平台[区属国企:董事长]"}],"rule5_top_cotenure":[{"org_id":"soe_cit_st","org_name":"申通地铁集团","person_a_id":"per_0006","person_a_name":"俞光耀","person_a_role":"党委书记、董事长（新任公示期）","person_b_id":"per_0048","person_b_name":"宋博","person_b_role":"副总裁","overlap_start":"2017-08-01","overlap_end":"2023-01-28","overlap_days":2006},{"org_id":"soe_cit_st","org_name":"申通地铁集团","person_a_id":"per_0006","person_a_name":"俞光耀","person_a_role":"党委书记、董事长（新任公示期）","person_b_id":"per_0048","person_b_name":"宋博","person_b_role":"党委副书记、总裁","overlap_start":"2023-01-01","overlap_end":"2025-11-28","overlap_days":1062},{"org_id":"zcbm_czj","org_name":"市财政局","person_a_id":"per_0148","person_a_name":"王蔚静","person_a_role":"局长","person_b_id":"per_0153","person_b_name":"申红","person_b_role":"副局长","overlap_start":"2024-08-21","overlap_end":"2026-12-23","overlap_days":854},{"org_id":"zcbm_czj","org_name":"市财政局","person_a_id":"per_0125","person_a_name":"沈洁","person_a_role":"副局长","person_b_id":"per_0148","person_b_name":"王蔚静","person_b_role":"局长","overlap_start":"2024-12-05","overlap_end":"2026-12-23","overlap_days":748},{"org_id":"zcbm_czj","org_name":"市财政局","person_a_id":"per_0125","person_a_name":"沈洁","person_a_role":"副局长","person_b_id":"per_0153","person_b_name":"申红","person_b_role":"副局长","overlap_start":"2024-12-05","overlap_end":"2026-12-23","overlap_days":748},{"org_id":"zcbm_zjw","org_name":"市住建委","person_a_id":"per_0142","person_a_name":"王桢","person_a_role":"主任","person_b_id":"per_0227","person_b_name":"高世昀","person_b_role":"副主任（兼市房屋管理局局长）","overlap_start":"2024-12-31","overlap_end":"2026-12-23","overlap_days":722},{"org_id":"zcbm_zjw","org_name":"市住建委","person_a_id":"per_0127","person_a_name":"洪继梁","person_a_role":"副主任","person_b_id":"per_0142","person_b_name":"王桢","person_b_role":"主任","overlap_start":"2025-01-10","overlap_end":"2026-12-23","overlap_days":712},{"org_id":"zcbm_zjw","org_name":"市住建委","person_a_id":"per_0127","person_a_name":"洪继梁","person_a_role":"副主任","person_b_id":"per_0227","person_b_name":"高世昀","person_b_role":"副主任（兼市房屋管理局局长）","overlap_start":"2025-01-10","overlap_end":"2026-12-23","overlap_days":712},{"org_id":"zcbm_sjj2","org_name":"市数据局","person_a_id":"per_0164","person_a_name":"翁轶丛","person_a_role":"副局长","person_b_id":"per_0206","person_b_name":"钱晓","person_b_role":"副局长","overlap_start":"2025-04-11","overlap_end":"2026-12-23","overlap_days":621},{"org_id":"dist_yp","org_name":"杨浦区","person_a_id":"per_0039","person_a_name":"周海鹰","person_a_role":"区委常委、副区长 / 区委副书记","person_b_id":"per_0180","person_b_name":"薛侃","person_b_role":"区委副书记、代区长、区长","overlap_start":"2021-12-01","overlap_end":"2023-06-28","overlap_days":574}],"rule6_share_shift":[{"vertical":"杨浦区全口径（2023–2026 全部 11 笔真实公开标段）","cutoff_date":"2026-08-31","scope_note":"切分节点：2026-08-31（周海鹰由杨浦区区长升任区委书记，周嵘 2026-09-04 接任代区长）。统计提示：调任后窗口仅 4 个月（n=3），属早期突变初筛信号。","pre_window":{"count":8,"total_amount_wan":343040.79},"post_window":{"count":3,"total_amount_wan":21021.49},"groups":[{"group":"上海建工集团","pre_count":0,"pre_amount_wan":0,"pre_amount_share_pct":0.0,"pre_count_share_pct":0.0,"post_count":3,"post_amount_wan":21021.49,"post_amount_share_pct":100.0,"post_count_share_pct":100.0,"delta_amount_pp":100.0,"delta_count_pp":100.0,"shift_tag":"NEW_ENTRY（0%→新进跃升）"},{"group":"上海市杨浦区国资委（同济科技系）","pre_count":3,"pre_amount_wan":336351.53,"pre_amount_share_pct":98.05,"pre_count_share_pct":37.5,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-98.05,"delta_count_pp":-37.5,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海舜申建筑工程有限公司","pre_count":1,"pre_amount_wan":2292.25,"pre_amount_share_pct":0.67,"pre_count_share_pct":12.5,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-0.67,"delta_count_pp":-12.5,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海濑江建设工程有限公司","pre_count":1,"pre_amount_wan":2068.33,"pre_amount_share_pct":0.6,"pre_count_share_pct":12.5,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-0.6,"delta_count_pp":-12.5,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海中旭建设工程有限公司","pre_count":1,"pre_amount_wan":1406.96,"pre_amount_share_pct":0.41,"pre_count_share_pct":12.5,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-0.41,"delta_count_pp":-12.5,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海皓科加固工程有限公司","pre_count":1,"pre_amount_wan":479.22,"pre_amount_share_pct":0.14,"pre_count_share_pct":12.5,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-0.14,"delta_count_pp":-12.5,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海住建工程集团有限公司","pre_count":1,"pre_amount_wan":442.5,"pre_amount_share_pct":0.13,"pre_count_share_pct":12.5,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-0.13,"delta_count_pp":-12.5,"shift_tag":"DROP_TO_ZERO（份额归零）"}]},{"vertical":"杨浦区同质子口径（单笔 < 1 亿元修缮与改扩建标段，n=8）","cutoff_date":"2026-08-31","scope_note":"剔除 2023–2024 年三笔超 7 亿元超大房建项目以消除大单偏态；对比调任前（5 笔修缮）与调任后（3 笔修缮/滨江改扩建）的中标主体结构突变。","pre_window":{"count":5,"total_amount_wan":6689.26},"post_window":{"count":3,"total_amount_wan":21021.49},"groups":[{"group":"上海建工集团","pre_count":0,"pre_amount_wan":0,"pre_amount_share_pct":0.0,"pre_count_share_pct":0.0,"post_count":3,"post_amount_wan":21021.49,"post_amount_share_pct":100.0,"post_count_share_pct":100.0,"delta_amount_pp":100.0,"delta_count_pp":100.0,"shift_tag":"NEW_ENTRY（0%→新进跃升）"},{"group":"上海舜申建筑工程有限公司","pre_count":1,"pre_amount_wan":2292.25,"pre_amount_share_pct":34.27,"pre_count_share_pct":20.0,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-34.27,"delta_count_pp":-20.0,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海濑江建设工程有限公司","pre_count":1,"pre_amount_wan":2068.33,"pre_amount_share_pct":30.92,"pre_count_share_pct":20.0,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-30.92,"delta_count_pp":-20.0,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海中旭建设工程有限公司","pre_count":1,"pre_amount_wan":1406.96,"pre_amount_share_pct":21.03,"pre_count_share_pct":20.0,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-21.03,"delta_count_pp":-20.0,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海皓科加固工程有限公司","pre_count":1,"pre_amount_wan":479.22,"pre_amount_share_pct":7.16,"pre_count_share_pct":20.0,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-7.16,"delta_count_pp":-20.0,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海住建工程集团有限公司","pre_count":1,"pre_amount_wan":442.5,"pre_amount_share_pct":6.62,"pre_count_share_pct":20.0,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-6.62,"delta_count_pp":-20.0,"shift_tag":"DROP_TO_ZERO（份额归零）"}]},{"vertical":"上海城投集团（2023–2026 共 7 笔真实公开标段）","cutoff_date":"2025-12-01","scope_note":"切分节点：2025-12-01（杭迎伟由上海建工董事长调任上海城投董事长）。统计提示：调任前样本仅收录 1 笔水表集采（n=1），需继续补采 2023–2025 年城投大型基建标段以提高基线稳健度。","pre_window":{"count":1,"total_amount_wan":5212.47},"post_window":{"count":6,"total_amount_wan":208018.96},"groups":[{"group":"杭州山科智能科技股份有限公司","pre_count":1,"pre_amount_wan":5212.47,"pre_amount_share_pct":100.0,"pre_count_share_pct":100.0,"post_count":1,"post_amount_wan":9936.0,"post_amount_share_pct":4.78,"post_count_share_pct":16.67,"delta_amount_pp":-95.22,"delta_count_pp":-83.33,"shift_tag":"DECLINE（-95.22pp）"},{"group":"上海建工集团","pre_count":0,"pre_amount_wan":0,"pre_amount_share_pct":0.0,"pre_count_share_pct":0.0,"post_count":2,"post_amount_wan":101485.67,"post_amount_share_pct":48.79,"post_count_share_pct":33.33,"delta_amount_pp":48.79,"delta_count_pp":33.33,"shift_tag":"NEW_ENTRY（0%→新进跃升）"},{"group":"中国中铁股份有限公司","pre_count":0,"pre_amount_wan":0,"pre_amount_share_pct":0.0,"pre_count_share_pct":0.0,"post_count":1,"post_amount_wan":56398.82,"post_amount_share_pct":27.11,"post_count_share_pct":16.67,"delta_amount_pp":27.11,"delta_count_pp":16.67,"shift_tag":"NEW_ENTRY（0%→新进跃升）"},{"group":"隧道股份（上海城建集团）","pre_count":0,"pre_amount_wan":0,"pre_amount_share_pct":0.0,"pre_count_share_pct":0.0,"post_count":1,"post_amount_wan":39798.47,"post_amount_share_pct":19.13,"post_count_share_pct":16.67,"delta_amount_pp":19.13,"delta_count_pp":16.67,"shift_tag":"NEW_ENTRY（0%→新进跃升）"},{"group":"中公高科养护科技股份有限公司","pre_count":0,"pre_amount_wan":0,"pre_amount_share_pct":0.0,"pre_count_share_pct":0.0,"post_count":1,"post_amount_wan":400.0,"post_amount_share_pct":0.19,"post_count_share_pct":16.67,"delta_amount_pp":0.19,"delta_count_pp":16.67,"shift_tag":"NEW_ENTRY（0%→新进跃升）"}]}],"rule7_related_soe_and_agency":{"internal_sasac_awards":[{"proc_id":"proc_yp_2024_01","project_name":"杨浦区黄兴路/凤城路/周家嘴路/控江路地块建设工程（同济科技公告2024-020）","award_date":"2024-05-18","amount_wan_rmb":138315.3271,"owner_entity_raw":"上海卫百辛（集团）有限公司","sasac_org":"杨浦区国资委","winner_name":"上海同济建设","ultimate_parent":"上海市杨浦区国资委（同济科技系）","source":"同济科技（600846）公告编号2024-020（上交所/巨潮资讯 2024-05-18）"}],"agency_concentration":[{"company_id":"comp_ag_yiyue","agency_name":"上海亿越咨询","scope_area":"杨浦区","tender_count":3,"total_amount_wan":13300.92,"proc_list":"proc_yp_2025_02(2025-09-15), proc_yp_2025_03(2025-11-10), proc_yp_2026_03(2026-11-20)"},{"company_id":"comp_ag_huangpu","agency_name":"上海煌浦咨询","scope_area":"杨浦区","tender_count":2,"total_amount_wan":921.72,"proc_list":"proc_yp_2025_01(2025-02-13), proc_yp_2026_02(2026-07-24)"},{"company_id":"comp_ag_shenxuan","agency_name":"上海申轩咨询","scope_area":"上海城投集团","tender_count":1,"total_amount_wan":9936.0,"proc_list":"proc_real_05(2026-09-18)"},{"company_id":"comp_ag_yuejiu","agency_name":"上海月久咨询","scope_area":"普陀区","tender_count":1,"total_amount_wan":5813.3,"proc_list":"proc_real_01(2026-05-18)"},{"company_id":"comp_ag_xiangpu","agency_name":"上海祥浦监理咨询","scope_area":"杨浦区","tender_count":1,"total_amount_wan":5121.14,"proc_list":"proc_yp_2026_05(2026-12-14)"},{"company_id":"comp_ag_tongji_pm","agency_name":"上海同济监理咨询","scope_area":"杨浦区","tender_count":1,"total_amount_wan":1406.96,"proc_list":"proc_yp_2026_01(2026-03-31)"}]}},"procurements":[{"proc_id":"proc_yp_2026_05","project_name":"杨浦区2025年住宅修缮工程（上海建工四建中标标段）","lot_group":"","vertical":"杨浦区","award_date":"2026-12-14","year":"2026","amount_wan_rmb":5121.14,"owner_entity_raw":"杨浦区住宅修缮招标主体（上海祥浦监理咨询代理）","owner_org_name":"杨浦区","district_name":"杨浦区","agency_name":"上海祥浦监理咨询","winner_name":"上海建工四建","winner_parent":"上海建工集团","runner_up":"—","procurement_method":"公开招标","source":"上海市房管局住宅修缮招投标平台/寻标宝 2026-12-14"},{"proc_id":"proc_yp_2026_04","project_name":"杨浦滨江改扩建工程（项目编号2602YP0114）","lot_group":"","vertical":"杨浦区","award_date":"2026-11-23","year":"2026","amount_wan_rmb":6960.01,"owner_entity_raw":"上海杨浦滨江置业管理有限公司","owner_org_name":"杨浦开发平台","district_name":"杨浦区","agency_name":"—","winner_name":"上海建工二建","winner_parent":"上海建工集团","runner_up":"—","procurement_method":"公开招标","source":"杨浦滨江改扩建工程合同公告（寻标宝 2026-11-23 / 2026-12-04）"},{"proc_id":"proc_yp_2026_03","project_name":"杨浦区2024年同济新村等屋面及相关设施改造工程","lot_group":"","vertical":"杨浦区","award_date":"2026-11-20","year":"2026","amount_wan_rmb":8940.33,"owner_entity_raw":"上海卫百辛建设发展有限公司","owner_org_name":"杨浦区国资委","district_name":"杨浦区","agency_name":"上海亿越咨询","winner_name":"上海市政总院","winner_parent":"上海建工集团","runner_up":"—","procurement_method":"公开招标","source":"上海市房管局住宅修缮招投标平台 2026-11-20"},{"proc_id":"proc_real_02","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工4标","lot_group":"S5_HUJIA_2026","vertical":"上海城投集团","award_date":"2026-11-13","year":"2026","amount_wan_rmb":79285.67,"owner_entity_raw":"上海城投公路/市级快速路改造项目（途经普陀桃浦、宝山南大）","owner_org_name":"上海城投集团","district_name":"普陀区","agency_name":"—","winner_name":"上海建工","winner_parent":"上海建工集团","runner_up":"上海隧道工程 (79498.0万)","procurement_method":"公开招标","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"proc_id":"proc_real_04","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工6标","lot_group":"S5_HUJIA_2026","vertical":"上海城投集团","award_date":"2026-11-13","year":"2026","amount_wan_rmb":56398.82,"owner_entity_raw":"上海城投公路/市级快速路改造项目（途经普陀桃浦、宝山南大）","owner_org_name":"上海城投集团","district_name":"普陀区","agency_name":"—","winner_name":"中铁一局","winner_parent":"中国中铁股份有限公司","runner_up":"中铁上海局 (56789.2万)","procurement_method":"公开招标","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"proc_id":"proc_real_03","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工5标","lot_group":"S5_HUJIA_2026","vertical":"上海城投集团","award_date":"2026-11-13","year":"2026","amount_wan_rmb":39798.47,"owner_entity_raw":"上海城投公路/市级快速路改造项目（途经普陀桃浦、宝山南大）","owner_org_name":"上海城投集团","district_name":"普陀区","agency_name":"—","winner_name":"上海城建市政","winner_parent":"隧道股份（上海城建集团）","runner_up":"上海建工 (40129.1万)","procurement_method":"公开招标","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"proc_id":"proc_real_05","project_name":"2026-2027年城投集团非全电子水表集中采购项目","lot_group":"","vertical":"上海城投集团","award_date":"2026-09-18","year":"2026","amount_wan_rmb":9936.0,"owner_entity_raw":"上海城投水务（集团）有限公司供水分公司","owner_org_name":"上海城投集团","district_name":"市级跨区","agency_name":"上海申轩咨询","winner_name":"山科智能","winner_parent":"杭州山科智能科技股份有限公司","runner_up":"—","procurement_method":"公开招标","source":"山科智能（300897）上市公司中标公告（新浪财经/搜狐 2026-09-18）"},{"proc_id":"proc_ct_2026_05","project_name":"吴淞江工程（上海段）（练祁河-蕰藻浜）桥梁工程施工2标","lot_group":"","vertical":"上海城投集团","award_date":"2026-08-26","year":"2026","amount_wan_rmb":22200.0,"owner_entity_raw":"上海城投（集团）有限公司","owner_org_name":"上海城投集团","district_name":"市级跨区","agency_name":"—","winner_name":"上海建工","winner_parent":"上海建工集团","runner_up":"—","procurement_method":"公开招标","source":"上海建工（600170）中标公告（新浪财经/同壁财经 2026-08-26）"},{"proc_id":"proc_real_06","project_name":"城投公路集团道路设施全寿命健康远程诊疗系统的技术及平台研发","lot_group":"","vertical":"上海城投集团","award_date":"2026-08-13","year":"2026","amount_wan_rmb":400.0,"owner_entity_raw":"上海城投公路投资（集团）有限公司","owner_org_name":"上海城投集团","district_name":"市级跨区","agency_name":"—","winner_name":"中公高科","winner_parent":"中公高科养护科技股份有限公司","runner_up":"—","procurement_method":"公开招标","source":"中公高科（603860）公开中标公告（新浪财经/同壁财经 2026-08-13）"},{"proc_id":"proc_yp_2026_02","project_name":"杨浦区2025年虬江码头路8弄屋面及相关设施改造工程","lot_group":"","vertical":"杨浦区","award_date":"2026-07-24","year":"2026","amount_wan_rmb":442.5,"owner_entity_raw":"上海实誉城市建设管理有限公司","owner_org_name":"杨浦区","district_name":"杨浦区","agency_name":"上海煌浦咨询","winner_name":"上海住建工程","winner_parent":"上海住建工程集团有限公司","runner_up":"—","procurement_method":"公开招标","source":"上海市房管局住宅修缮招投标平台 2026-07-24"},{"proc_id":"proc_real_01","project_name":"普陀区石泉路75弄整体结构性修缮（改造）工程","lot_group":"","vertical":"普陀区","award_date":"2026-05-18","year":"2026","amount_wan_rmb":5813.3,"owner_entity_raw":"上海西部企业（集团）有限公司","owner_org_name":"普陀城建平台","district_name":"普陀区","agency_name":"上海月久咨询","winner_name":"上海建工二建","winner_parent":"上海建工集团","runner_up":"—","procurement_method":"公开招标","source":"上海市房管局住宅修缮工程招投标电子化交易平台 2026-05-18"},{"proc_id":"proc_yp_2026_01","project_name":"杨浦区2024年怀德路201弄小区屋面及相关设施改造工程","lot_group":"","vertical":"杨浦区","award_date":"2026-03-31","year":"2026","amount_wan_rmb":1406.96,"owner_entity_raw":"上海建科工程项目管理有限公司","owner_org_name":"杨浦区","district_name":"杨浦区","agency_name":"上海同济监理咨询","winner_name":"上海中旭建设","winner_parent":"上海中旭建设工程有限公司","runner_up":"—","procurement_method":"公开招标","source":"上海市房管局住宅修缮招投标平台 2026-03-31"},{"proc_id":"proc_yp_2025_03","project_name":"杨浦区2025年政立路1588弄1-2号等屋面及相关设施改造工程","lot_group":"","vertical":"杨浦区","award_date":"2025-11-10","year":"2025","amount_wan_rmb":2068.33,"owner_entity_raw":"上海桥升商贸置业有限公司","owner_org_name":"杨浦区","district_name":"杨浦区","agency_name":"上海亿越咨询","winner_name":"上海濑江建设","winner_parent":"上海濑江建设工程有限公司","runner_up":"—","procurement_method":"公开招标","source":"上海市房管局住宅修缮招投标平台 2025-11-10"},{"proc_id":"proc_yp_2025_02","project_name":"杨浦区2024年宏翔公寓（东）等屋面及相关设施改造工程","lot_group":"","vertical":"杨浦区","award_date":"2025-09-15","year":"2025","amount_wan_rmb":2292.25,"owner_entity_raw":"上海桥升商贸置业有限公司","owner_org_name":"杨浦区","district_name":"杨浦区","agency_name":"上海亿越咨询","winner_name":"上海舜申建筑","winner_parent":"上海舜申建筑工程有限公司","runner_up":"—","procurement_method":"公开招标","source":"上海市房管局住宅修缮招投标平台 2025-09-15"},{"proc_id":"proc_yp_2025_01","project_name":"杨浦区2023年翔殷路930、934弄屋面及相关设施改造工程","lot_group":"","vertical":"杨浦区","award_date":"2025-02-13","year":"2025","amount_wan_rmb":479.22,"owner_entity_raw":"上海卫百辛建设发展有限公司","owner_org_name":"杨浦区国资委","district_name":"杨浦区","agency_name":"上海煌浦咨询","winner_name":"上海皓科加固","winner_parent":"上海皓科加固工程有限公司","runner_up":"上海天德建设 (479.9万)","procurement_method":"公开招标","source":"上海市房管局住宅修缮招投标平台 2025-02-13"},{"proc_id":"proc_yp_2024_02","project_name":"新江湾城G1-02A地块学校建设工程（同济科技公告2024-027）","lot_group":"","vertical":"杨浦区","award_date":"2024-06-15","year":"2024","amount_wan_rmb":71436.2,"owner_entity_raw":"上海市杨浦区教育局","owner_org_name":"杨浦区","district_name":"杨浦区","agency_name":"—","winner_name":"上海同济建设","winner_parent":"上海市杨浦区国资委（同济科技系）","runner_up":"—","procurement_method":"公开招标","source":"同济科技（600846）公告编号2024-027（巨潮资讯/财联社 2024-06-15）"},{"proc_id":"proc_yp_2024_01","project_name":"杨浦区黄兴路/凤城路/周家嘴路/控江路地块建设工程（同济科技公告2024-020）","lot_group":"","vertical":"杨浦区","award_date":"2024-05-18","year":"2024","amount_wan_rmb":138315.33,"owner_entity_raw":"上海卫百辛（集团）有限公司","owner_org_name":"杨浦区国资委","district_name":"杨浦区","agency_name":"—","winner_name":"上海同济建设","winner_parent":"上海市杨浦区国资委（同济科技系）","runner_up":"—","procurement_method":"公开招标","source":"同济科技（600846）公告编号2024-020（上交所/巨潮资讯 2024-05-18）"},{"proc_id":"proc_ct_2023_01","project_name":"2023-2024年小口径物联网远传水表采购项目","lot_group":"","vertical":"上海城投集团","award_date":"2023-07-14","year":"2023","amount_wan_rmb":5212.47,"owner_entity_raw":"上海城投水务（集团）有限公司供水分公司","owner_org_name":"上海城投集团","district_name":"市级跨区","agency_name":"—","winner_name":"山科智能","winner_parent":"杭州山科智能科技股份有限公司","runner_up":"—","procurement_method":"公开招标","source":"山科智能（300897）上市公司中标公告（财联社 2023-07-14）"},{"proc_id":"proc_yp_2023_01","project_name":"上海市杨浦区长海路街道334、336街坊办公项目工程","lot_group":"","vertical":"杨浦区","award_date":"2023-06-01","year":"2023","amount_wan_rmb":126600.0,"owner_entity_raw":"上海数宇云图科技发展有限公司","owner_org_name":"杨浦区","district_name":"杨浦区","agency_name":"—","winner_name":"上海同济建设","winner_parent":"上海市杨浦区国资委（同济科技系）","runner_up":"—","procurement_method":"公开招标","source":"同济科技（600846）上市公司中标公告（界面新闻 2023-06-01）"}]};
+    const DASH_DATA = {"metadata":{"title":"上海市组织架构与公开招投标合规异常分析实测报告（Phase 4A/4B：含工商处罚、交叉董监高与纪检窗口回溯）","generated_at":"2026-12-23 21:33","compliance_disclaimer":"本报告全部数据来自公开政务、招投标平台、企查查/财政处罚公告及上市公司定期报告；输出内容仅为客观关联线索与合规复核优先级提示，不构成对任何单位或个人的违法违纪定性。","signal_counts":{"rule1_follow_official":11,"rule2_bid_clusters":2,"rule3_vacant_ripple":11,"rule4_revolving_door":10,"rule5_top_cotenure":10,"rule6_share_shift_verticals":3,"rule7_internal_sasac_awards":1,"rule7_agencies_tracked":7,"rule8_risk_profiles_total":6,"rule8_high_penalty_flags":2,"rule9_cross_officers":5,"rule9_governance_events":3,"rule10_discipline_events":3}},"summary":{"proc_count":24,"total_amount_wan":605846.08,"total_amount_yi":60.58,"company_count":36,"equity_link_count":12,"vertical_counts":{"杨浦区":12,"上海城投集团":11,"普陀区":1}},"signals":{"metadata":{"title":"上海市组织架构与公开招投标合规异常分析实测报告（Phase 4A/4B：含工商处罚、交叉董监高与纪检窗口回溯）","generated_at":"2026-12-23 21:33","compliance_disclaimer":"本报告全部数据来自公开政务、招投标平台、企查查/财政处罚公告及上市公司定期报告；输出内容仅为客观关联线索与合规复核优先级提示，不构成对任何单位或个人的违法违纪定性。","signal_counts":{"rule1_follow_official":11,"rule2_bid_clusters":2,"rule3_vacant_ripple":11,"rule4_revolving_door":10,"rule5_top_cotenure":10,"rule6_share_shift_verticals":3,"rule7_internal_sasac_awards":1,"rule7_agencies_tracked":7,"rule8_risk_profiles_total":6,"rule8_high_penalty_flags":2,"rule9_cross_officers":5,"rule9_governance_events":3,"rule10_discipline_events":3}},"rule1_follow_the_official":[{"rule_id":"R1_FOLLOW_OFFICIAL_DIRECT","severity":"HIGH","pattern":"前任职主体（或其全资子公司）在新任职机构发包项目中标/候选","person_id":"per_0119","person":"杭迎伟","trajectory":"上海建工(党委书记、董事长) -> 上海城投集团(董事长)","transfer_date":"2025-12","proc_id":"proc_real_02","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工4标","award_date":"2026-11-13","amount_wan_rmb":79285.6666,"bidder":"上海建工","ultimate_parent":"上海建工集团","bid_rank":1,"review_note":"高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"rule_id":"R1_FOLLOW_OFFICIAL_DIRECT","severity":"HIGH","pattern":"前任职主体（或其全资子公司）在新任职机构发包项目中标/候选","person_id":"per_0119","person":"杭迎伟","trajectory":"上海建工(副总裁、总裁、党委副书记（前任）) -> 上海城投集团(董事长)","transfer_date":"2016-10","proc_id":"proc_real_02","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工4标","award_date":"2026-11-13","amount_wan_rmb":79285.6666,"bidder":"上海建工","ultimate_parent":"上海建工集团","bid_rank":1,"review_note":"高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"rule_id":"R1_FOLLOW_OFFICIAL_DIRECT","severity":"HIGH","pattern":"前任职主体（或其全资子公司）在新任职机构发包项目中标/候选","person_id":"per_0119","person":"杭迎伟","trajectory":"上海建工(党委书记、董事长) -> 上海城投集团(董事长)","transfer_date":"2025-12","proc_id":"proc_real_03","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工5标","award_date":"2026-11-13","amount_wan_rmb":39798.4719,"bidder":"上海建工","ultimate_parent":"上海建工集团","bid_rank":2,"review_note":"高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"rule_id":"R1_FOLLOW_OFFICIAL_DIRECT","severity":"HIGH","pattern":"前任职主体（或其全资子公司）在新任职机构发包项目中标/候选","person_id":"per_0119","person":"杭迎伟","trajectory":"上海建工(副总裁、总裁、党委副书记（前任）) -> 上海城投集团(董事长)","transfer_date":"2016-10","proc_id":"proc_real_03","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工5标","award_date":"2026-11-13","amount_wan_rmb":39798.4719,"bidder":"上海建工","ultimate_parent":"上海建工集团","bid_rank":2,"review_note":"高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"rule_id":"R1_FOLLOW_OFFICIAL_DIRECT","severity":"HIGH","pattern":"前任职主体（或其全资子公司）在新任职机构发包项目中标/候选","person_id":"per_0119","person":"杭迎伟","trajectory":"上海建工(党委书记、董事长) -> 上海城投集团(董事长)","transfer_date":"2025-12","proc_id":"proc_ct_2026_05","project_name":"吴淞江工程（上海段）（练祁河-蕰藻浜）桥梁工程施工2标","award_date":"2026-08-26","amount_wan_rmb":22200.0,"bidder":"上海建工","ultimate_parent":"上海建工集团","bid_rank":1,"review_note":"高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。","source":"上海建工（600170）中标公告（新浪财经/同壁财经 2026-08-26）"},{"rule_id":"R1_FOLLOW_OFFICIAL_DIRECT","severity":"HIGH","pattern":"前任职主体（或其全资子公司）在新任职机构发包项目中标/候选","person_id":"per_0119","person":"杭迎伟","trajectory":"上海建工(副总裁、总裁、党委副书记（前任）) -> 上海城投集团(董事长)","transfer_date":"2016-10","proc_id":"proc_ct_2026_05","project_name":"吴淞江工程（上海段）（练祁河-蕰藻浜）桥梁工程施工2标","award_date":"2026-08-26","amount_wan_rmb":22200.0,"bidder":"上海建工","ultimate_parent":"上海建工集团","bid_rank":1,"review_note":"高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。","source":"上海建工（600170）中标公告（新浪财经/同壁财经 2026-08-26）"},{"rule_id":"R1_FOLLOW_OFFICIAL_DIRECT","severity":"HIGH","pattern":"前任职主体（或其全资子公司）在新任职机构发包项目中标/候选","person_id":"per_0119","person":"杭迎伟","trajectory":"上海建工(党委书记、董事长) -> 上海城投集团(董事长)","transfer_date":"2025-12","proc_id":"proc_ct_2026_06","project_name":"上海城投水务（集团）有限公司设备更新工程设计采购项目（上海市政总院预中标）","award_date":"2026-06-05","amount_wan_rmb":4685.0,"bidder":"上海市政总院","ultimate_parent":"上海建工集团","bid_rank":1,"review_note":"高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。","source":"公开招标中标候选人公示/搜狐行业报道 (2026-06-06)"},{"rule_id":"R1_FOLLOW_OFFICIAL_DIRECT","severity":"HIGH","pattern":"前任职主体（或其全资子公司）在新任职机构发包项目中标/候选","person_id":"per_0119","person":"杭迎伟","trajectory":"上海建工(副总裁、总裁、党委副书记（前任）) -> 上海城投集团(董事长)","transfer_date":"2016-10","proc_id":"proc_ct_2026_06","project_name":"上海城投水务（集团）有限公司设备更新工程设计采购项目（上海市政总院预中标）","award_date":"2026-06-05","amount_wan_rmb":4685.0,"bidder":"上海市政总院","ultimate_parent":"上海建工集团","bid_rank":1,"review_note":"高管跨国企/跨机构调任后，原任职集团进入新机构关联标段候选/中标名单，建议按国企关联交易与回避制度例行复核。","source":"公开招标中标候选人公示/搜狐行业报道 (2026-06-06)"},{"rule_id":"R1_FOLLOW_OFFICIAL_REGULATOR","severity":"MEDIUM","pattern":"市级住建监管条线调任区级主官后，市属龙头建工/城建系中标辖区重点工程","person_id":"per_0168","person":"胡广杰","trajectory":"市住建委(主任) -> 普陀区(区委书记)","transfer_date":"2024-12-31","proc_id":"proc_real_02","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工4标","award_date":"2026-11-13","amount_wan_rmb":79285.6666,"bidder":"上海建工","ultimate_parent":"上海建工集团","bid_rank":1,"review_note":"属正常大型市属国企参与区域基建背景下的条线交叉信号，适合在接入多年度中标基线后做份额突变对比。","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"rule_id":"R1_FOLLOW_OFFICIAL_REGULATOR","severity":"MEDIUM","pattern":"市级住建监管条线调任区级主官后，市属龙头建工/城建系中标辖区重点工程","person_id":"per_0168","person":"胡广杰","trajectory":"市住建委(主任) -> 普陀区(区委书记)","transfer_date":"2024-12-31","proc_id":"proc_real_03","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工5标","award_date":"2026-11-13","amount_wan_rmb":39798.4719,"bidder":"上海城建市政","ultimate_parent":"隧道股份（上海城建集团）","bid_rank":1,"review_note":"属正常大型市属国企参与区域基建背景下的条线交叉信号，适合在接入多年度中标基线后做份额突变对比。","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"rule_id":"R1_FOLLOW_OFFICIAL_REGULATOR","severity":"MEDIUM","pattern":"市级住建监管条线调任区级主官后，市属龙头建工/城建系中标辖区重点工程","person_id":"per_0168","person":"胡广杰","trajectory":"市住建委(主任) -> 普陀区(区委书记)","transfer_date":"2024-12-31","proc_id":"proc_real_01","project_name":"普陀区石泉路75弄整体结构性修缮（改造）工程","award_date":"2026-05-18","amount_wan_rmb":5813.3038,"bidder":"上海建工二建","ultimate_parent":"上海建工集团","bid_rank":1,"review_note":"属正常大型市属国企参与区域基建背景下的条线交叉信号，适合在接入多年度中标基线后做份额突变对比。","source":"上海市房管局住宅修缮工程招投标电子化交易平台 2026-05-18"}],"rule2_bid_clusters":[{"rule_id":"R2_SAME_PARENT_LOT","severity":"HIGH","pattern":"同一标段第一/第二中标候选人归属同一最终母公司集团","proc_id":"proc_real_04","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工6标","award_date":"2026-11-13","shared_ultimate_parent":"中国中铁股份有限公司","bidder_a":"中铁一局 (#1, 56398.8202万元)","bidder_b":"中铁上海局 (#2, 56789.1888万元)","bid_spread_pct":0.69,"review_note":"两家候选人同属【中国中铁股份有限公司】，报价差仅 0.69%；建议核查招标文件对同一母公司下属独立法人同时投标的合规条款。","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"rule_id":"R2_CROSS_LOT_ALTERNATING","severity":"MEDIUM","pattern":"同一工程多标段中两大集团互为第一/第二中标候选人","lot_group":"S5_HUJIA_2026","group_pair":"上海建工集团 <-> 隧道股份（上海城建集团）","lot_a":"proc_real_02 (上海建工 #1 / 上海隧道工程 #2)","lot_b":"proc_real_03 (上海城建市政 #1 / 上海建工 #2)","review_note":"两家头部集团在相邻标段交叉互列第一/第二候选人，属典型“寡头/分标”监测特征，建议结合历史多项目中标分布评估竞争充分性。","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"}],"rule3_vacant_ripple":[{"org_id":"zcbm_sjj","org_name":"市审计局","category":"组成部门","leader_title":"原局长刘向民 2026-11-20 免去","tenure_start_or_as_of":"2026-11-20","leader_source":"凤凰网/人大常委会第35次会议 2026-11-20","direct_out_links":4,"affected_targets":"市财政局(财政预算审计),市国资委(国资与经济责任审计),越江隧道工程[模拟](竣工决算审计),城投财务部长(资金池审计抽查)"},{"org_id":"zcbm_sjj2","org_name":"市数据局","category":"组成部门","leader_title":"原局长邵军 2026-11-20 转任科委","tenure_start_or_as_of":"2026-11-20","leader_source":"解放日报 2026-11-20","direct_out_links":2,"affected_targets":"数据集团(公共数据授权协同),智慧交通采购[模拟](信息化项目审查)"},{"org_id":"zs_xfb","org_name":"市信访办","category":"直属机构","leader_title":"主任","tenure_start_or_as_of":"2026-08变动","leader_source":"shanghai.gov.cn 2024-01-05 / 2026-08","direct_out_links":1,"affected_targets":"市纪委监委(信访举报移交)"},{"org_id":"d_hp_gzw","org_name":"黄浦区国资委","category":"区属核心部门","leader_title":"党委书记、主任","tenure_start_or_as_of":"2025-02变动","leader_source":"新华日报 / 黄浦区人大 2025-02-02","direct_out_links":0,"affected_targets":null},{"org_id":"soe_cit_nt","org_name":"农投集团","category":"市属国企","leader_title":"原董事长张国坤 2026-01 被查、10月公诉","tenure_start_or_as_of":"2026-01-16","leader_source":"财联社/凤凰网 2026-10-12","direct_out_links":0,"affected_targets":null},{"org_id":"soe_ind_dfgj","org_name":"东方国际","category":"市属国企","leader_title":"原董事长童继生2025免职（沪府任〔2025〕75号），总裁朱毅","tenure_start_or_as_of":"2025-04/2025-06","leader_source":"chinamoney.com.cn 公告 / 腾讯新闻 2025-10-05","direct_out_links":0,"affected_targets":null},{"org_id":"soe_ind_dhls","org_name":"东浩兰生集团","category":"市属国企","leader_title":"原董事长曹炜被“双开”（继任待核验）","tenure_start_or_as_of":"公开通报","leader_source":"中国经济网上海人物库","direct_out_links":0,"affected_targets":null},{"org_id":"soe_ind_hj","org_name":"华建集团","category":"市属国企","leader_title":"原董事长顾伟华 2026-11-21 因年龄原因辞任","tenure_start_or_as_of":"2026-11-21","leader_source":"财联社 2026-11-21","direct_out_links":0,"affected_targets":null},{"org_id":"sw_jmrh","org_name":"市委军民融合办","category":"市委系统","leader_title":"常务副主任","tenure_start_or_as_of":"2026-07-21处分","leader_source":"新华社 2026-07-21","direct_out_links":0,"affected_targets":null},{"org_id":"sw_zfw","org_name":"市委政法委","category":"市委系统","leader_title":"市委政法委书记","tenure_start_or_as_of":"2026-08/09变动","leader_source":"新华网 / 联合早报 2026-08-29 / 维基百科","direct_out_links":0,"affected_targets":null},{"org_id":"zcbm_jxw","org_name":"市经信委","category":"组成部门","leader_title":"原主任张英 2025-09-25 免去（继任待核验）","tenure_start_or_as_of":"2025-09-25","leader_source":"中国经济网/川观新闻 2025-09-25","direct_out_links":0,"affected_targets":null}],"rule4_revolving_door":[{"person_id":"per_0002","full_name":"于福林","sector_count":2,"org_count":2,"sector_trajectory":"市交通委[党政机关:主任] -> 上港集团[市属国企:董事长]"},{"person_id":"per_0039","full_name":"周海鹰","sector_count":2,"org_count":4,"sector_trajectory":"静安区[党政机关:区委常委、副区长] -> 杨浦区[党政机关:区委副书记、区长] -> 黄浦区[党政机关:党工委副书记、街道办事处主任] -> 黄浦城建平台[区属国企:党委书记、纪委书记] -> 黄浦城建平台[区属国企:党委书记、董事长] -> 杨浦区[党政机关:区委常委、副区长 / 区委副书记] -> 杨浦区[党政机关:区委书记]"},{"person_id":"per_0081","full_name":"徐惠丽","sector_count":1,"org_count":2,"sector_trajectory":"市数据局[党政机关:局长（首任）] -> 黄浦区[党政机关:区委书记]"},{"person_id":"per_0119","full_name":"杭迎伟","sector_count":2,"org_count":3,"sector_trajectory":"上海建工[市属国企:副总裁、总裁、党委副书记（前任）] -> 上海建工[市属国企:党委书记、董事长] -> 浦东新区[党政机关:区委常委、副区长 -> 区委副书记、区长] -> 上海城投集团[市属国企:董事长]"},{"person_id":"per_0127","full_name":"洪继梁","sector_count":1,"org_count":3,"sector_trajectory":"黄浦区建交委[党政机关:党工委书记、主任（兼区交通委主任）] -> 黄浦区[党政机关:副区长 -> 区委常委、常务副区长] -> 市住建委[党政机关:副主任]"},{"person_id":"per_0142","full_name":"王桢","sector_count":1,"org_count":3,"sector_trajectory":"市民政局[党政机关:副局长] -> 杨浦区[党政机关:区委常委、副区长] -> 市住建委[党政机关:副主任] -> 市住建委[党政机关:主任]"},{"person_id":"per_0168","full_name":"胡广杰","sector_count":1,"org_count":4,"sector_trajectory":"市住建委[党政机关:主任] -> 黄浦区[党政机关:副区长 -> 区委常委、副区长] -> 市房屋管理局[党政机关:党组书记、局长（兼市住建委副主任）] -> 普陀区[党政机关:区委书记]"},{"person_id":"per_0180","full_name":"薛侃","sector_count":1,"org_count":3,"sector_trajectory":"中共福州市委 / 福建省委改革办[党政机关:福州市委常委、鼓楼区委书记 / 福建省委改革办常务副主任] -> 杨浦区[党政机关:区委书记（前任区长）] -> 杨浦区[党政机关:区委副书记、代区长、区长] -> 市委社会工作部[党政机关:市委社会工作部部长]"},{"person_id":"per_0226","full_name":"骆大进","sector_count":1,"org_count":2,"sector_trajectory":"市科委[党政机关:主任] -> 浦东新区[党政机关:代区长]"},{"person_id":"per_0240","full_name":"余翔","sector_count":2,"org_count":2,"sector_trajectory":"杨浦区国资委[党政机关:党委书记、主任] -> 杨浦开发平台[区属国企:董事长]"}],"rule5_top_cotenure":[{"org_id":"soe_cit_st","org_name":"申通地铁集团","person_a_id":"per_0006","person_a_name":"俞光耀","person_a_role":"党委书记、董事长（新任公示期）","person_b_id":"per_0048","person_b_name":"宋博","person_b_role":"副总裁","overlap_start":"2017-08-01","overlap_end":"2023-01-28","overlap_days":2006},{"org_id":"soe_cit_st","org_name":"申通地铁集团","person_a_id":"per_0006","person_a_name":"俞光耀","person_a_role":"党委书记、董事长（新任公示期）","person_b_id":"per_0048","person_b_name":"宋博","person_b_role":"党委副书记、总裁","overlap_start":"2023-01-01","overlap_end":"2025-11-28","overlap_days":1062},{"org_id":"zcbm_czj","org_name":"市财政局","person_a_id":"per_0148","person_a_name":"王蔚静","person_a_role":"局长","person_b_id":"per_0153","person_b_name":"申红","person_b_role":"副局长","overlap_start":"2024-08-21","overlap_end":"2026-12-23","overlap_days":854},{"org_id":"zcbm_czj","org_name":"市财政局","person_a_id":"per_0125","person_a_name":"沈洁","person_a_role":"副局长","person_b_id":"per_0148","person_b_name":"王蔚静","person_b_role":"局长","overlap_start":"2024-12-05","overlap_end":"2026-12-23","overlap_days":748},{"org_id":"zcbm_czj","org_name":"市财政局","person_a_id":"per_0125","person_a_name":"沈洁","person_a_role":"副局长","person_b_id":"per_0153","person_b_name":"申红","person_b_role":"副局长","overlap_start":"2024-12-05","overlap_end":"2026-12-23","overlap_days":748},{"org_id":"zcbm_zjw","org_name":"市住建委","person_a_id":"per_0142","person_a_name":"王桢","person_a_role":"主任","person_b_id":"per_0227","person_b_name":"高世昀","person_b_role":"副主任（兼市房屋管理局局长）","overlap_start":"2024-12-31","overlap_end":"2026-12-23","overlap_days":722},{"org_id":"zcbm_zjw","org_name":"市住建委","person_a_id":"per_0127","person_a_name":"洪继梁","person_a_role":"副主任","person_b_id":"per_0142","person_b_name":"王桢","person_b_role":"主任","overlap_start":"2025-01-10","overlap_end":"2026-12-23","overlap_days":712},{"org_id":"zcbm_zjw","org_name":"市住建委","person_a_id":"per_0127","person_a_name":"洪继梁","person_a_role":"副主任","person_b_id":"per_0227","person_b_name":"高世昀","person_b_role":"副主任（兼市房屋管理局局长）","overlap_start":"2025-01-10","overlap_end":"2026-12-23","overlap_days":712},{"org_id":"zcbm_sjj2","org_name":"市数据局","person_a_id":"per_0164","person_a_name":"翁轶丛","person_a_role":"副局长","person_b_id":"per_0206","person_b_name":"钱晓","person_b_role":"副局长","overlap_start":"2025-04-11","overlap_end":"2026-12-23","overlap_days":621},{"org_id":"dist_yp","org_name":"杨浦区","person_a_id":"per_0039","person_a_name":"周海鹰","person_a_role":"区委常委、副区长 / 区委副书记","person_b_id":"per_0180","person_b_name":"薛侃","person_b_role":"区委副书记、代区长、区长","overlap_start":"2021-12-01","overlap_end":"2023-06-28","overlap_days":574}],"rule6_share_shift":[{"vertical":"杨浦区全口径（2023–2026 全部 12 笔真实公开标段）","cutoff_date":"2026-08-31","scope_note":"切分节点：2026-08-31（周海鹰由杨浦区区长升任区委书记，周嵘 2026-09-04 接任代区长）。调任后窗口（n=4）连续 4 笔全部由上海建工系子公司中标。","pre_window":{"count":8,"total_amount_wan":343040.79},"post_window":{"count":4,"total_amount_wan":23431.34},"groups":[{"group":"上海建工集团","pre_count":0,"pre_amount_wan":0,"pre_amount_share_pct":0.0,"pre_count_share_pct":0.0,"post_count":4,"post_amount_wan":23431.34,"post_amount_share_pct":100.0,"post_count_share_pct":100.0,"delta_amount_pp":100.0,"delta_count_pp":100.0,"shift_tag":"NEW_ENTRY（0%→新进跃升）"},{"group":"上海市杨浦区国资委（同济科技系）","pre_count":3,"pre_amount_wan":336351.53,"pre_amount_share_pct":98.05,"pre_count_share_pct":37.5,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-98.05,"delta_count_pp":-37.5,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海舜申建筑工程有限公司","pre_count":1,"pre_amount_wan":2292.25,"pre_amount_share_pct":0.67,"pre_count_share_pct":12.5,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-0.67,"delta_count_pp":-12.5,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海濑江建设工程有限公司","pre_count":1,"pre_amount_wan":2068.33,"pre_amount_share_pct":0.6,"pre_count_share_pct":12.5,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-0.6,"delta_count_pp":-12.5,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海中旭建设工程有限公司","pre_count":1,"pre_amount_wan":1406.96,"pre_amount_share_pct":0.41,"pre_count_share_pct":12.5,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-0.41,"delta_count_pp":-12.5,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海皓科加固工程有限公司","pre_count":1,"pre_amount_wan":479.22,"pre_amount_share_pct":0.14,"pre_count_share_pct":12.5,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-0.14,"delta_count_pp":-12.5,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海住建工程集团有限公司","pre_count":1,"pre_amount_wan":442.5,"pre_amount_share_pct":0.13,"pre_count_share_pct":12.5,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-0.13,"delta_count_pp":-12.5,"shift_tag":"DROP_TO_ZERO（份额归零）"}]},{"vertical":"杨浦区同质子口径（单笔 < 1 亿元修缮与改扩建标段，n=9）","cutoff_date":"2026-08-31","scope_note":"剔除 2023–2024 年三笔超 7 亿元超大房建项目以消除大单偏态；对比调任前（5 笔修缮，0% 建工系）与调任后（4 笔修缮/滨江改扩建，100% 建工系）的结构突变。","pre_window":{"count":5,"total_amount_wan":6689.26},"post_window":{"count":4,"total_amount_wan":23431.34},"groups":[{"group":"上海建工集团","pre_count":0,"pre_amount_wan":0,"pre_amount_share_pct":0.0,"pre_count_share_pct":0.0,"post_count":4,"post_amount_wan":23431.34,"post_amount_share_pct":100.0,"post_count_share_pct":100.0,"delta_amount_pp":100.0,"delta_count_pp":100.0,"shift_tag":"NEW_ENTRY（0%→新进跃升）"},{"group":"上海舜申建筑工程有限公司","pre_count":1,"pre_amount_wan":2292.25,"pre_amount_share_pct":34.27,"pre_count_share_pct":20.0,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-34.27,"delta_count_pp":-20.0,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海濑江建设工程有限公司","pre_count":1,"pre_amount_wan":2068.33,"pre_amount_share_pct":30.92,"pre_count_share_pct":20.0,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-30.92,"delta_count_pp":-20.0,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海中旭建设工程有限公司","pre_count":1,"pre_amount_wan":1406.96,"pre_amount_share_pct":21.03,"pre_count_share_pct":20.0,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-21.03,"delta_count_pp":-20.0,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海皓科加固工程有限公司","pre_count":1,"pre_amount_wan":479.22,"pre_amount_share_pct":7.16,"pre_count_share_pct":20.0,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-7.16,"delta_count_pp":-20.0,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"上海住建工程集团有限公司","pre_count":1,"pre_amount_wan":442.5,"pre_amount_share_pct":6.62,"pre_count_share_pct":20.0,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-6.62,"delta_count_pp":-20.0,"shift_tag":"DROP_TO_ZERO（份额归零）"}]},{"vertical":"上海城投集团（2023–2026 共 11 笔真实公开标段）","cutoff_date":"2025-12-01","scope_note":"切分节点：2025-12-01（杭迎伟由上海建工董事长调任上海城投董事长）。调任前基线已扩充至 n=3，调任后 n=8（其中上海建工系连中 3 笔核心大标，合计 83,283.82 万元）。","pre_window":{"count":3,"total_amount_wan":5956.7},"post_window":{"count":8,"total_amount_wan":227603.96},"groups":[{"group":"杭州山科智能科技股份有限公司","pre_count":1,"pre_amount_wan":5212.47,"pre_amount_share_pct":87.51,"pre_count_share_pct":33.33,"post_count":1,"post_amount_wan":9936.0,"post_amount_share_pct":4.37,"post_count_share_pct":12.5,"delta_amount_pp":-83.14,"delta_count_pp":-20.83,"shift_tag":"DECLINE（-83.14pp）"},{"group":"上海建工集团","pre_count":0,"pre_amount_wan":0,"pre_amount_share_pct":0.0,"pre_count_share_pct":0.0,"post_count":3,"post_amount_wan":106170.67,"post_amount_share_pct":46.65,"post_count_share_pct":37.5,"delta_amount_pp":46.65,"delta_count_pp":37.5,"shift_tag":"NEW_ENTRY（0%→新进跃升）"},{"group":"中国中铁股份有限公司","pre_count":0,"pre_amount_wan":0,"pre_amount_share_pct":0.0,"pre_count_share_pct":0.0,"post_count":1,"post_amount_wan":56398.82,"post_amount_share_pct":24.78,"post_count_share_pct":12.5,"delta_amount_pp":24.78,"delta_count_pp":12.5,"shift_tag":"NEW_ENTRY（0%→新进跃升）"},{"group":"隧道股份（上海城建集团）","pre_count":0,"pre_amount_wan":0,"pre_amount_share_pct":0.0,"pre_count_share_pct":0.0,"post_count":1,"post_amount_wan":39798.47,"post_amount_share_pct":17.49,"post_count_share_pct":12.5,"delta_amount_pp":17.49,"delta_count_pp":12.5,"shift_tag":"NEW_ENTRY（0%→新进跃升）"},{"group":"上海金鎿环保科技有限公司","pre_count":1,"pre_amount_wan":667.43,"pre_amount_share_pct":11.2,"pre_count_share_pct":33.33,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-11.2,"delta_count_pp":-33.33,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"宁波水表（集团）股份有限公司","pre_count":0,"pre_amount_wan":0,"pre_amount_share_pct":0.0,"pre_count_share_pct":0.0,"post_count":1,"post_amount_wan":14900.0,"post_amount_share_pct":6.55,"post_count_share_pct":12.5,"delta_amount_pp":6.55,"delta_count_pp":12.5,"shift_tag":"NEW_ENTRY（0%→新进跃升）"},{"group":"上海邦视电子科技有限公司","pre_count":1,"pre_amount_wan":76.8,"pre_amount_share_pct":1.29,"pre_count_share_pct":33.33,"post_count":0,"post_amount_wan":0,"post_amount_share_pct":0.0,"post_count_share_pct":0.0,"delta_amount_pp":-1.29,"delta_count_pp":-33.33,"shift_tag":"DROP_TO_ZERO（份额归零）"},{"group":"中公高科养护科技股份有限公司","pre_count":0,"pre_amount_wan":0,"pre_amount_share_pct":0.0,"pre_count_share_pct":0.0,"post_count":1,"post_amount_wan":400.0,"post_amount_share_pct":0.18,"post_count_share_pct":12.5,"delta_amount_pp":0.18,"delta_count_pp":12.5,"shift_tag":"NEW_ENTRY（0%→新进跃升）"}]}],"rule7_related_soe_and_agency":{"internal_sasac_awards":[{"proc_id":"proc_yp_2024_01","project_name":"杨浦区黄兴路/凤城路/周家嘴路/控江路地块建设工程（同济科技公告2024-020）","award_date":"2024-05-18","amount_wan_rmb":138315.3271,"owner_entity_raw":"上海卫百辛（集团）有限公司","sasac_org":"杨浦区国资委","winner_name":"上海同济建设","ultimate_parent":"上海市杨浦区国资委（同济科技系）","source":"同济科技（600846）公告编号2024-020（上交所/巨潮资讯 2024-05-18）"}],"agency_concentration":[{"company_id":"comp_ag_yiyue","agency_name":"上海亿越咨询","scope_area":"杨浦区","tender_count":3,"total_amount_wan":13300.92,"proc_list":"proc_yp_2025_02(2025-09-15), proc_yp_2025_03(2025-11-10), proc_yp_2026_03(2026-11-20)"},{"company_id":"comp_ag_huangpu","agency_name":"上海煌浦咨询","scope_area":"杨浦区","tender_count":2,"total_amount_wan":921.72,"proc_list":"proc_yp_2025_01(2025-02-13), proc_yp_2026_02(2026-07-24)"},{"company_id":"comp_ag_shenxuan","agency_name":"上海申轩咨询","scope_area":"上海城投集团","tender_count":1,"total_amount_wan":9936.0,"proc_list":"proc_real_05(2026-09-18)"},{"company_id":"comp_ag_yuejiu","agency_name":"上海月久咨询","scope_area":"普陀区","tender_count":1,"total_amount_wan":5813.3,"proc_list":"proc_real_01(2026-05-18)"},{"company_id":"comp_ag_xiangpu","agency_name":"上海祥浦监理咨询","scope_area":"杨浦区","tender_count":1,"total_amount_wan":5121.14,"proc_list":"proc_yp_2026_05(2026-12-14)"},{"company_id":"comp_ag_jianke","agency_name":"上海建科咨询","scope_area":"杨浦区","tender_count":1,"total_amount_wan":2409.85,"proc_list":"proc_yp_2026_06(2026-11-09)"},{"company_id":"comp_ag_tongji_pm","agency_name":"上海同济监理咨询","scope_area":"杨浦区","tender_count":1,"total_amount_wan":1406.96,"proc_list":"proc_yp_2026_01(2026-03-31)"}]},"rule8_contractor_risk_flags":[{"company_id":"comp_yp_laijiang","short_name":"上海濑江建设","full_name":"上海濑江建设工程有限公司","company_type":"其他企业","credit_code":"913102307492686822","legal_rep":null,"reg_capital_wan":null,"insured_staff":140,"admin_penalty_count":16,"penalty_summary":"企查查公开统计累计行政处罚 16 条（行政许可 15 条）；2025-11-10 中标杨浦区政立路1588弄屋面修缮工程（2,068.33万元）","risk_level":"HIGH","risk_flags":"高行政处罚(16条),杨浦修缮中标人","source":"https://m.qcc.com/firm/542310164d23262dcb74e1e4fa76d0c2.html","win_count":1,"win_amount_wan":2068.33,"agency_count":0,"agency_amount_wan":0.0},{"company_id":"comp_ag_yiyue","short_name":"上海亿越咨询","full_name":"上海亿越工程咨询有限公司","company_type":"招标代理","credit_code":"91310110703373364R","legal_rep":"张宏伟","reg_capital_wan":null,"insured_staff":null,"admin_penalty_count":1,"penalty_summary":"2024-11-14 被上海市闵行区财政局作出政府采购行政处罚（警告）：违反《政府采购货物和服务招标投标管理办法》第45条第5、7项；同时为杨浦区修缮项目高频招标代理","risk_level":"HIGH","risk_flags":"财政局政采行政处罚(2024-11),杨浦高频招标代理","source":"https://m.caigou2003.com/article/yllzc?articleId=911156468353335296","win_count":0,"win_amount_wan":0.0,"agency_count":3,"agency_amount_wan":13300.92},{"company_id":"comp_ag_huangpu","short_name":"上海煌浦咨询","full_name":"上海煌浦建设咨询有限公司","company_type":"招标代理","credit_code":"91310101132340533W","legal_rep":"卫昌","reg_capital_wan":500.0,"insured_staff":null,"admin_penalty_count":0,"penalty_summary":"无公开政采重大处罚记录；上海市交通建设市场监理单位信用评价 AA 级；在杨浦区代理 2 笔修缮标段","risk_level":"LOW","risk_flags":"交通委信用AA,杨浦高频招标代理","source":"https://jtw.sh.gov.cn/cmsres/35/35f9ce3aa3c24d33a17c35a70e351c79/a6bac219ce6a97a1c0b99f0987e2037f.pdf","win_count":0,"win_amount_wan":0.0,"agency_count":2,"agency_amount_wan":921.72},{"company_id":"comp_yp_zhongxu","short_name":"上海中旭建设","full_name":"上海中旭建设工程有限公司","company_type":"其他企业","credit_code":"913101107495534404","legal_rep":"李耀兵","reg_capital_wan":4060.0,"insured_staff":null,"admin_penalty_count":0,"penalty_summary":"杨浦本地老牌建筑企业（成立23年，注册资本4060万元）；2026-03-31中标杨浦怀德路201弄修缮（1,406.96万元）","risk_level":"INFO","risk_flags":"杨浦本地施工企","source":"https://m.qcc.com/firm/3378167022b9e8050aa4916168ad1c3c.html","win_count":1,"win_amount_wan":1406.96,"agency_count":0,"agency_amount_wan":0.0},{"company_id":"comp_yp_qiaosheng","short_name":"上海桥升置业","full_name":"上海桥升商贸置业有限公司","company_type":"其他企业","credit_code":"91310110133293249G","legal_rep":"陆芸","reg_capital_wan":2000.0,"insured_staff":null,"admin_penalty_count":0,"penalty_summary":"杨浦本地置业企业（1994年成立）；2026-11-09控江路18弄修缮项目招标人（中标人：上海基础集团）","risk_level":"INFO","risk_flags":"杨浦本地招标业主","source":"https://m.qcc.com/firm/c09eef9a4cf21fd9d931eec2ef9b42eb.html","win_count":0,"win_amount_wan":0.0,"agency_count":0,"agency_amount_wan":0.0},{"company_id":"comp_yp_haoke","short_name":"上海皓科加固","full_name":"上海皓科加固工程有限公司","company_type":"其他企业","credit_code":null,"legal_rep":"王锁庚（母公司）","reg_capital_wan":5800.0,"insured_staff":null,"admin_penalty_count":0,"penalty_summary":"母公司为上海皓科建设集团有限公司（注册资本5800万元）；2025-02-13中标杨浦翔殷路930/934弄修缮（479.22万元）","risk_level":"INFO","risk_flags":"集团控股子公司","source":"https://m.qcc.com/firm/0a2849ee54a5b30b15e4d51392cf1d6c.html","win_count":1,"win_amount_wan":479.22,"agency_count":0,"agency_amount_wan":0.0}],"rule9_governance_collision":{"cross_group_officers":[{"person_id":"per_0026","officer_name":"叶卫东","company_count":2,"roles_chain":"上海建工(董事长、总裁/CURRENT) ↔ 上海建工二建(党委书记、董事长/FORMER)","sources":"上海建工(600170)公告 2026-04,上海建工(600170)高管简历"},{"person_id":"per_0048","officer_name":"宋博","company_count":2,"roles_chain":"上海城投集团(党委副书记、总裁/CURRENT) ↔ 申通地铁集团(党委副书记、总裁/FORMER)","sources":"上海城投集团领导班子宣布会 2025-11,申通地铁公开履历 2025-11"},{"person_id":"per_0053","officer_name":"官远发","company_count":2,"roles_chain":"杨浦滨江集团(党委书记、董事长/CURRENT) ↔ 同济科技(董事/党委职务（跨平台兼任）/CURRENT)","sources":"同济科技(600846)官网/公告,同济科技(600846)官网董事会栏"},{"person_id":"per_0119","officer_name":"杭迎伟","company_count":2,"roles_chain":"上海城投集团(党委书记、董事长/CURRENT) ↔ 上海建工(党委书记、董事长/FORMER)","sources":"上交所债券公告 2025-12,上海建工(600170)公告"},{"person_id":"p_tian_sainan","officer_name":"田赛男","company_count":2,"roles_chain":"上海城投集团(监事会主席/FORMER) ↔ 隧道股份(监事会主席/CURRENT)","sources":"https://www.shanghai.gov.cn/gwk/search/content/9a61f8209e634671afd9fb30b6fb0f5f,http://vip.stock.finance.sina.com.cn/corp/view/vCI_CorpManagerInfo.php?stockid=sh600820&Pcode=30702794&Name=%CC%EF%C8%FC%C4%D0"}],"governance_events":[{"event_id":"ev_yp_xuming_jichu_visit","entity_type":"ORG","entity_id":"dist_yp","event_date":"2026-11-26","event_type":"POST_AWARD_VISIT","severity":"MEDIUM","title":"上海基础集团中标杨浦控江路修缮17天后，杨浦副区长徐明带队赴该公司调研","summary":"2026-11-09 上海建工全资子公司上海基础集团中标杨浦区控江路18弄修缮工程（2,409.85万元，为杨浦调任后连续第4笔建工系中标）；17天后（2026-11-26）刚由杨浦区建管委主任升任副区长的徐明带队赴上海基础集团调研交流。","related_org_id":"dist_yp","source":"https://sfeg.scg.com.cn/scg_jichu_xwzx/2026-12-01/Detail_242015.htm","related_org_name":"杨浦区"},{"event_id":"ev_scg_ct_related_party","entity_type":"COMPANY","entity_id":"comp_scg_parent","event_date":"2026-08-27","event_type":"RELATED_PARTY_DISCLOSURE","severity":"HIGH","title":"上海建工（600170）2026半年报正式将上海城投列为法定“其他关联方”","summary":"因原董事长杭迎伟调任上海城投董事长，上海建工在2026年半年度报告中正式将上海城投（集团）有限公司披露为“其他关联方”，并披露分包工程关联收入（2,137.10万元等）；同期建工系在城投中标吴淞江桥梁2.22亿元、城投水务4,685万元及S5沪嘉高速5.64亿元等标段。","related_org_id":"soe_ind_jg","source":"http://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=600170&id=12546250","related_org_name":"上海建工"},{"event_id":"ev_tian_sainan_cross","entity_type":"PERSON","entity_id":"p_tian_sainan","event_date":"2025-12-12","event_type":"CROSS_APPOINTMENT_END","severity":"HIGH","title":"田赛男此前双任上海城投 & 隧道股份监事会主席（2025-12免去城投职务）","summary":"公开高管档案与市政府公文显示，田赛男在2025年12月前同时担任发包方（上海城投）与核心中标方（隧道股份）监事会主席；两家企业在S5沪嘉高速等项目中存在多标段交替中标与高额业务往来。","related_org_id":"soe_cit_ct","source":"https://www.shanghai.gov.cn/gwk/search/content/9a61f8209e634671afd9fb30b6fb0f5f","related_org_name":"上海城投集团"}]},"rule10_discipline_window_audit":[{"event_id":"ev_ct_jiang_indict","entity_type":"ORG","entity_id":"soe_cit_ct","event_date":"2026-03-17","event_type":"EXPULSION_INDICTMENT","severity":"HIGH","title":"蒋曙杰被“双开”（2026-02-27）并因涉嫌受贿罪被提起公诉（2026-03-17）","summary":"上海市纪委监委通报蒋曙杰严重违纪违法被开除党籍和公职；检察机关依法以涉嫌受贿罪提起公诉，建议对其任内（2025-09前）城投重大发包项目做历史合规回溯。","related_org_id":"soe_cit_ct","source":"https://news.qq.com/rain/a/20260317A07MOR00","related_org_name":"上海城投集团","pre_event_procs":3,"pre_event_amount_wan":5956.7,"post_event_procs":8,"post_event_amount_wan":227603.96},{"event_id":"ev_ct_jiang_probe","entity_type":"ORG","entity_id":"soe_cit_ct","event_date":"2025-09-15","event_type":"DISCIPLINE_PROBE","severity":"HIGH","title":"上海城投原党委书记、董事长蒋曙杰接受纪律审查和监察调查","summary":"2025年9月原董事长蒋曙杰被查；同期原上海建工党委书记、董事长杭迎伟调任上海城投党委书记、董事长（形成2025-09/12关键人事切换窗口）。","related_org_id":"soe_cit_ct","source":"https://www.sohu.com/a/991378773_121123724","related_org_name":"上海城投集团","pre_event_procs":3,"pre_event_amount_wan":5956.7,"post_event_procs":8,"post_event_amount_wan":227603.96},{"event_id":"ev_ct_huxin_bribery","entity_type":"ORG","entity_id":"soe_cit_ct","event_date":"2025-06-01","event_type":"DISCIPLINE_JUDICIAL","severity":"HIGH","title":"上海城投原副总裁胡欣受贿案（6,743万元）","summary":"原上海城投（集团）有限公司副总裁胡欣涉嫌受贿 6,743 万元案公开披露，构成上海城投高层反腐前序案件。","related_org_id":"soe_cit_ct","source":"https://www.toutiao.com/article/7607056599026369062/","related_org_name":"上海城投集团","pre_event_procs":3,"pre_event_amount_wan":5956.7,"post_event_procs":8,"post_event_amount_wan":227603.96}]},"procurements":[{"proc_id":"proc_yp_2026_05","project_name":"杨浦区2025年住宅修缮工程（上海建工四建中标标段）","lot_group":"","vertical":"杨浦区","award_date":"2026-12-14","year":"2026","amount_wan_rmb":5121.14,"owner_entity_raw":"杨浦区住宅修缮招标主体（上海祥浦监理咨询代理）","owner_org_name":"杨浦区","district_name":"杨浦区","agency_name":"上海祥浦监理咨询","winner_name":"上海建工四建","winner_parent":"上海建工集团","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"上海市房管局住宅修缮招投标平台/寻标宝 2026-12-14"},{"proc_id":"proc_yp_2026_04","project_name":"杨浦滨江改扩建工程（项目编号2602YP0114）","lot_group":"","vertical":"杨浦区","award_date":"2026-11-23","year":"2026","amount_wan_rmb":6960.01,"owner_entity_raw":"上海杨浦滨江置业管理有限公司","owner_org_name":"杨浦开发平台","district_name":"杨浦区","agency_name":"—","winner_name":"上海建工二建","winner_parent":"上海建工集团","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"杨浦滨江改扩建工程合同公告（寻标宝 2026-11-23 / 2026-12-04）"},{"proc_id":"proc_yp_2026_03","project_name":"杨浦区2024年同济新村等屋面及相关设施改造工程","lot_group":"","vertical":"杨浦区","award_date":"2026-11-20","year":"2026","amount_wan_rmb":8940.33,"owner_entity_raw":"上海卫百辛建设发展有限公司","owner_org_name":"杨浦区国资委","district_name":"杨浦区","agency_name":"上海亿越咨询","winner_name":"上海市政总院","winner_parent":"上海建工集团","runner_up":"—","risk_badge":"代理处罚:1条","procurement_method":"公开招标","source":"上海市房管局住宅修缮招投标平台 2026-11-20"},{"proc_id":"proc_real_02","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工4标","lot_group":"S5_HUJIA_2026","vertical":"上海城投集团","award_date":"2026-11-13","year":"2026","amount_wan_rmb":79285.67,"owner_entity_raw":"上海城投公路/市级快速路改造项目（途经普陀桃浦、宝山南大）","owner_org_name":"上海城投集团","district_name":"普陀区","agency_name":"—","winner_name":"上海建工","winner_parent":"上海建工集团","runner_up":"上海隧道工程 (79498.0万)","risk_badge":"","procurement_method":"公开招标","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"proc_id":"proc_real_04","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工6标","lot_group":"S5_HUJIA_2026","vertical":"上海城投集团","award_date":"2026-11-13","year":"2026","amount_wan_rmb":56398.82,"owner_entity_raw":"上海城投公路/市级快速路改造项目（途经普陀桃浦、宝山南大）","owner_org_name":"上海城投集团","district_name":"普陀区","agency_name":"—","winner_name":"中铁一局","winner_parent":"中国中铁股份有限公司","runner_up":"中铁上海局 (56789.2万)","risk_badge":"","procurement_method":"公开招标","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"proc_id":"proc_real_03","project_name":"S5沪嘉高速（中环路～嘉闵高架联络线）功能提升工程施工5标","lot_group":"S5_HUJIA_2026","vertical":"上海城投集团","award_date":"2026-11-13","year":"2026","amount_wan_rmb":39798.47,"owner_entity_raw":"上海城投公路/市级快速路改造项目（途经普陀桃浦、宝山南大）","owner_org_name":"上海城投集团","district_name":"普陀区","agency_name":"—","winner_name":"上海城建市政","winner_parent":"隧道股份（上海城建集团）","runner_up":"上海建工 (40129.1万)","risk_badge":"","procurement_method":"公开招标","source":"S5沪嘉高速施工4/5/6标中标候选人公示（ZAKER 2026-11-13）"},{"proc_id":"proc_yp_2026_06","project_name":"杨浦区2025年控江路18弄等屋面及相关设施改造工程（2603YP0009-C01）","lot_group":"yp_renovation_2025_2026","vertical":"杨浦区","award_date":"2026-11-09","year":"2026","amount_wan_rmb":2409.85,"owner_entity_raw":"上海桥升商贸置业有限公司","owner_org_name":"杨浦区","district_name":"杨浦区","agency_name":"上海建科咨询","winner_name":"上海基础集团","winner_parent":"上海建工集团","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"上海市住宅修缮工程招投标电子化交易平台 (2603YP0009-C01, 2026-11-09)"},{"proc_id":"proc_ct_2026_07","project_name":"上海城投水务2026年度智慧水表集中采购项目（宁水集团中标）","lot_group":"ct_water_meter_2026","vertical":"上海城投集团","award_date":"2026-09-23","year":"2026","amount_wan_rmb":14900.0,"owner_entity_raw":"上海城投水务（集团）有限公司","owner_org_name":"上海城投集团","district_name":"市级跨区","agency_name":"—","winner_name":"宁水集团","winner_parent":"宁波水表（集团）股份有限公司","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"同花顺财经/宁水集团喜报 (2026-09-23)"},{"proc_id":"proc_real_05","project_name":"2026-2027年城投集团非全电子水表集中采购项目","lot_group":"","vertical":"上海城投集团","award_date":"2026-09-18","year":"2026","amount_wan_rmb":9936.0,"owner_entity_raw":"上海城投水务（集团）有限公司供水分公司","owner_org_name":"上海城投集团","district_name":"市级跨区","agency_name":"上海申轩咨询","winner_name":"山科智能","winner_parent":"杭州山科智能科技股份有限公司","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"山科智能（300897）上市公司中标公告（新浪财经/搜狐 2026-09-18）"},{"proc_id":"proc_ct_2026_05","project_name":"吴淞江工程（上海段）（练祁河-蕰藻浜）桥梁工程施工2标","lot_group":"","vertical":"上海城投集团","award_date":"2026-08-26","year":"2026","amount_wan_rmb":22200.0,"owner_entity_raw":"上海城投（集团）有限公司","owner_org_name":"上海城投集团","district_name":"市级跨区","agency_name":"—","winner_name":"上海建工","winner_parent":"上海建工集团","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"上海建工（600170）中标公告（新浪财经/同壁财经 2026-08-26）"},{"proc_id":"proc_real_06","project_name":"城投公路集团道路设施全寿命健康远程诊疗系统的技术及平台研发","lot_group":"","vertical":"上海城投集团","award_date":"2026-08-13","year":"2026","amount_wan_rmb":400.0,"owner_entity_raw":"上海城投公路投资（集团）有限公司","owner_org_name":"上海城投集团","district_name":"市级跨区","agency_name":"—","winner_name":"中公高科","winner_parent":"中公高科养护科技股份有限公司","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"中公高科（603860）公开中标公告（新浪财经/同壁财经 2026-08-13）"},{"proc_id":"proc_yp_2026_02","project_name":"杨浦区2025年虬江码头路8弄屋面及相关设施改造工程","lot_group":"","vertical":"杨浦区","award_date":"2026-07-24","year":"2026","amount_wan_rmb":442.5,"owner_entity_raw":"上海实誉城市建设管理有限公司","owner_org_name":"杨浦区","district_name":"杨浦区","agency_name":"上海煌浦咨询","winner_name":"上海住建工程","winner_parent":"上海住建工程集团有限公司","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"上海市房管局住宅修缮招投标平台 2026-07-24"},{"proc_id":"proc_ct_2026_06","project_name":"上海城投水务（集团）有限公司设备更新工程设计采购项目（上海市政总院预中标）","lot_group":"ct_water_2026","vertical":"上海城投集团","award_date":"2026-06-05","year":"2026","amount_wan_rmb":4685.0,"owner_entity_raw":"上海城投水务（集团）有限公司","owner_org_name":"上海城投集团","district_name":"市级跨区","agency_name":"—","winner_name":"上海市政总院","winner_parent":"上海建工集团","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"公开招标中标候选人公示/搜狐行业报道 (2026-06-06)"},{"proc_id":"proc_real_01","project_name":"普陀区石泉路75弄整体结构性修缮（改造）工程","lot_group":"","vertical":"普陀区","award_date":"2026-05-18","year":"2026","amount_wan_rmb":5813.3,"owner_entity_raw":"上海西部企业（集团）有限公司","owner_org_name":"普陀城建平台","district_name":"普陀区","agency_name":"上海月久咨询","winner_name":"上海建工二建","winner_parent":"上海建工集团","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"上海市房管局住宅修缮工程招投标电子化交易平台 2026-05-18"},{"proc_id":"proc_yp_2026_01","project_name":"杨浦区2024年怀德路201弄小区屋面及相关设施改造工程","lot_group":"","vertical":"杨浦区","award_date":"2026-03-31","year":"2026","amount_wan_rmb":1406.96,"owner_entity_raw":"上海建科工程项目管理有限公司","owner_org_name":"杨浦区","district_name":"杨浦区","agency_name":"上海同济监理咨询","winner_name":"上海中旭建设","winner_parent":"上海中旭建设工程有限公司","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"上海市房管局住宅修缮招投标平台 2026-03-31"},{"proc_id":"proc_yp_2025_03","project_name":"杨浦区2025年政立路1588弄1-2号等屋面及相关设施改造工程","lot_group":"","vertical":"杨浦区","award_date":"2025-11-10","year":"2025","amount_wan_rmb":2068.33,"owner_entity_raw":"上海桥升商贸置业有限公司","owner_org_name":"杨浦区","district_name":"杨浦区","agency_name":"上海亿越咨询","winner_name":"上海濑江建设","winner_parent":"上海濑江建设工程有限公司","runner_up":"—","risk_badge":"中标人处罚:16条 · 代理处罚:1条","procurement_method":"公开招标","source":"上海市房管局住宅修缮招投标平台 2025-11-10"},{"proc_id":"proc_yp_2025_02","project_name":"杨浦区2024年宏翔公寓（东）等屋面及相关设施改造工程","lot_group":"","vertical":"杨浦区","award_date":"2025-09-15","year":"2025","amount_wan_rmb":2292.25,"owner_entity_raw":"上海桥升商贸置业有限公司","owner_org_name":"杨浦区","district_name":"杨浦区","agency_name":"上海亿越咨询","winner_name":"上海舜申建筑","winner_parent":"上海舜申建筑工程有限公司","runner_up":"—","risk_badge":"代理处罚:1条","procurement_method":"公开招标","source":"上海市房管局住宅修缮招投标平台 2025-09-15"},{"proc_id":"proc_yp_2025_01","project_name":"杨浦区2023年翔殷路930、934弄屋面及相关设施改造工程","lot_group":"","vertical":"杨浦区","award_date":"2025-02-13","year":"2025","amount_wan_rmb":479.22,"owner_entity_raw":"上海卫百辛建设发展有限公司","owner_org_name":"杨浦区国资委","district_name":"杨浦区","agency_name":"上海煌浦咨询","winner_name":"上海皓科加固","winner_parent":"上海皓科加固工程有限公司","runner_up":"上海天德建设 (479.9万)","risk_badge":"","procurement_method":"公开招标","source":"上海市房管局住宅修缮招投标平台 2025-02-13"},{"proc_id":"proc_ct_2024_01","project_name":"2024~2025年上海城投污水处理有限公司下属单位西派克（Seepex）品牌产品备件采购项目","lot_group":"ct_water_ops_2024","vertical":"上海城投集团","award_date":"2024-08-11","year":"2024","amount_wan_rmb":667.43,"owner_entity_raw":"上海城投污水处理有限公司","owner_org_name":"上海城投集团","district_name":"市级跨区","agency_name":"—","winner_name":"上海金鎿环保","winner_parent":"上海金鎿环保科技有限公司","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"上海城投污水处理有限公司中标候选人公示 PDF (2024-08-11)"},{"proc_id":"proc_yp_2024_02","project_name":"新江湾城G1-02A地块学校建设工程（同济科技公告2024-027）","lot_group":"","vertical":"杨浦区","award_date":"2024-06-15","year":"2024","amount_wan_rmb":71436.2,"owner_entity_raw":"上海市杨浦区教育局","owner_org_name":"杨浦区","district_name":"杨浦区","agency_name":"—","winner_name":"上海同济建设","winner_parent":"上海市杨浦区国资委（同济科技系）","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"同济科技（600846）公告编号2024-027（巨潮资讯/财联社 2024-06-15）"},{"proc_id":"proc_ct_2024_02","project_name":"上海城投水务（集团）有限公司自来水业务受理分公司技防改造项目","lot_group":"ct_water_ops_2024","vertical":"上海城投集团","award_date":"2024-06-15","year":"2024","amount_wan_rmb":76.8,"owner_entity_raw":"上海城投水务（集团）有限公司自来水业务受理分公司","owner_org_name":"上海城投集团","district_name":"市级跨区","agency_name":"—","winner_name":"上海邦视电子","winner_parent":"上海邦视电子科技有限公司","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"建设通/公开中标业绩 (2024年度)"},{"proc_id":"proc_yp_2024_01","project_name":"杨浦区黄兴路/凤城路/周家嘴路/控江路地块建设工程（同济科技公告2024-020）","lot_group":"","vertical":"杨浦区","award_date":"2024-05-18","year":"2024","amount_wan_rmb":138315.33,"owner_entity_raw":"上海卫百辛（集团）有限公司","owner_org_name":"杨浦区国资委","district_name":"杨浦区","agency_name":"—","winner_name":"上海同济建设","winner_parent":"上海市杨浦区国资委（同济科技系）","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"同济科技（600846）公告编号2024-020（上交所/巨潮资讯 2024-05-18）"},{"proc_id":"proc_ct_2023_01","project_name":"2023-2024年小口径物联网远传水表采购项目","lot_group":"","vertical":"上海城投集团","award_date":"2023-07-14","year":"2023","amount_wan_rmb":5212.47,"owner_entity_raw":"上海城投水务（集团）有限公司供水分公司","owner_org_name":"上海城投集团","district_name":"市级跨区","agency_name":"—","winner_name":"山科智能","winner_parent":"杭州山科智能科技股份有限公司","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"山科智能（300897）上市公司中标公告（财联社 2023-07-14）"},{"proc_id":"proc_yp_2023_01","project_name":"上海市杨浦区长海路街道334、336街坊办公项目工程","lot_group":"","vertical":"杨浦区","award_date":"2023-06-01","year":"2023","amount_wan_rmb":126600.0,"owner_entity_raw":"上海数宇云图科技发展有限公司","owner_org_name":"杨浦区","district_name":"杨浦区","agency_name":"—","winner_name":"上海同济建设","winner_parent":"上海市杨浦区国资委（同济科技系）","runner_up":"—","risk_badge":"","procurement_method":"公开招标","source":"同济科技（600846）上市公司中标公告（界面新闻 2023-06-01）"}]};
     const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const fmtWan = (v) => Number(v || 0).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-    // Tab switching
     function activateTab(key) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === key));
       document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + key));
@@ -422,6 +268,118 @@
       btn.onclick = () => activateTab(btn.dataset.tab);
     });
     if (window.location.hash === "#table") activateTab("table");
+
+    // 0. Render R8 + R9 + R10 (Phase 4A Deep Audit)
+    function renderR8910() {
+      const r8 = DASH_DATA.signals.rule8_contractor_risk_flags || [];
+      const r9 = DASH_DATA.signals.rule9_governance_collision || {};
+      const r10 = DASH_DATA.signals.rule10_discipline_window_audit || [];
+      const container = document.getElementById("tab-r8910");
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <h2>规则 R8：中标人及高频代理行政处罚与工商异常核查（${r8.length} 家）</h2>
+            <span class="pill pill-high">HIGH 级行政处罚预警：${r8.filter(x => x.risk_level === 'HIGH').length} 家</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>企业名称</th>
+                  <th>角色类型</th>
+                  <th>风险级别</th>
+                  <th class="num-cell">行政处罚</th>
+                  <th>关联中标 / 代理</th>
+                  <th>统一社会信用代码 / 法人 / 参保</th>
+                  <th>公开核验摘要</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${r8.map(x => {
+                  const pillCls = x.risk_level === 'HIGH' ? 'pill-high' : (x.risk_level === 'LOW' ? 'pill-ok' : 'pill-down');
+                  const relParts = [];
+                  if (x.win_count) relParts.push(`中标 ${x.win_count}笔 / ${fmtWan(x.win_amount_wan)}万`);
+                  if (x.agency_count) relParts.push(`代理 ${x.agency_count}笔 / ${fmtWan(x.agency_amount_wan)}万`);
+                  const meta = [x.credit_code, x.legal_rep ? `法人:${x.legal_rep}` : null, x.insured_staff ? `参保:${x.insured_staff}人` : null, x.reg_capital_wan ? `注册资本:${x.reg_capital_wan}万` : null].filter(Boolean).join(" · ");
+                  return `
+                    <tr>
+                      <td><strong>${esc(x.short_name)}</strong></td>
+                      <td>${esc(x.company_type)}</td>
+                      <td><span class="pill ${pillCls}">${esc(x.risk_level)}</span></td>
+                      <td class="num-cell"><strong style="color:${x.admin_penalty_count > 0 ? 'var(--red)' : 'var(--muted)'}">${x.admin_penalty_count}</strong></td>
+                      <td>${esc(relParts.join(" / ") || "招标业主")}</td>
+                      <td style="color:var(--muted)">${esc(meta || "—")}</td>
+                      <td>${esc(x.penalty_summary)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>规则 R9：跨集团董监高交叉任职、法定关联方与中标后调研碰撞</h2>
+            <span class="pill pill-med">${(r9.cross_group_officers || []).length} 名跨企高管 · ${(r9.governance_events || []).length} 项公开碰撞</span>
+          </div>
+          <div class="lead-grid" style="margin-bottom:12px;">
+            ${(r9.governance_events || []).map(ev => `
+              <div class="lead-card ${ev.severity === 'HIGH' ? 'high' : 'med'}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <span class="pill ${ev.severity === 'HIGH' ? 'pill-high' : 'pill-med'}">${esc(ev.event_type)} · ${esc(ev.severity)}</span>
+                  <span style="font-size:12px;color:var(--muted)">${esc(ev.event_date)}</span>
+                </div>
+                <div class="lead-title">${esc(ev.title)}</div>
+                <div class="lead-note">${esc(ev.summary)}</div>
+                <div style="font-size:11px;color:var(--subtle)">公开来源：${esc(ev.source)}</div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>跨企任职人物</th>
+                  <th class="num-cell">涉及企业数</th>
+                  <th>跨集团/政企交叉任职链</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(r9.cross_group_officers || []).map(co => `
+                  <tr>
+                    <td><strong>${esc(co.officer_name)}</strong></td>
+                    <td class="num-cell">${co.company_count}</td>
+                    <td>${esc(co.roles_chain)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>规则 R10：公开纪检 / 司法涉案背景与高敏时间窗回溯（${r10.length} 项）</h2>
+          </div>
+          <div class="lead-grid">
+            ${r10.map(ev => `
+              <div class="lead-card high">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <span class="pill pill-high">${esc(ev.event_type)} · ${esc(ev.related_org_name || "—")}</span>
+                  <span style="font-size:12px;color:var(--muted)">${esc(ev.event_date)}</span>
+                </div>
+                <div class="lead-title">${esc(ev.title)}</div>
+                <div class="lead-note">${esc(ev.summary)}</div>
+                <div class="lead-meta">时间窗标段对比：事件前 <strong>${ev.pre_event_procs || 0}</strong> 笔（${fmtWan(ev.pre_event_amount_wan)}万） vs 事件后 <strong>${ev.post_event_procs || 0}</strong> 笔（${fmtWan(ev.post_event_amount_wan)}万）</div>
+                <div style="font-size:11px;color:var(--subtle)">公开来源：${esc(ev.source)}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
 
     // 1. Render R6 Share Shift
     function renderR6() {
@@ -503,7 +461,6 @@
         <div class="card">
           <div class="card-head">
             <h2>规则 R2：同母公司陪标与跨标段交替集群（${r2Filtered.length} 条）</h2>
-            <span style="font-size:12px;color:var(--muted)">识别同一标段关联主体报价紧贴或相邻标段寡头交替中标模式</span>
           </div>
           <div class="lead-grid">
             ${r2Filtered.map(s => `
@@ -606,7 +563,7 @@
       `;
     }
 
-    // 4. Render 19 Procurements Table
+    // 4. Render Full Procurements Table
     function getFilteredProcs() {
       const q = document.getElementById("procSearch").value.trim().toLowerCase();
       const v = document.getElementById("procVertical").value;
@@ -615,7 +572,7 @@
         if (v !== "ALL" && p.vertical !== v) return false;
         if (y !== "ALL" && p.year !== y) return false;
         if (q) {
-          const hay = `${p.project_name} ${p.owner_entity_raw} ${p.winner_name} ${p.winner_parent} ${p.agency_name} ${p.source} ${p.vertical}`.toLowerCase();
+          const hay = `${p.project_name} ${p.owner_entity_raw} ${p.winner_name} ${p.winner_parent} ${p.agency_name} ${p.risk_badge} ${p.source} ${p.vertical}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -638,6 +595,7 @@
           <td>${esc(p.winner_parent)}</td>
           <td style="color:var(--muted)">${esc(p.runner_up)}</td>
           <td style="white-space:nowrap">${esc(p.agency_name)}</td>
+          <td>${p.risk_badge ? `<span class="pill pill-high">${esc(p.risk_badge)}</span>` : '<span style="color:var(--subtle)">—</span>'}</td>
           <td style="color:var(--subtle)">${esc(p.source)}</td>
         </tr>
       `).join("");
@@ -649,17 +607,18 @@
     document.getElementById("exportProcCsv").onclick = () => {
       const rows = getFilteredProcs();
       const csvEsc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const header = ["proc_id","中标日期","切口","项目名称","金额(万元)","发包业主","中标主体","穿透母公司","第二候选人","招标代理","公开来源"];
+      const header = ["proc_id","中标日期","切口","项目名称","金额(万元)","发包业主","中标主体","穿透母公司","第二候选人","招标代理","工商处罚标签","公开来源"];
       const lines = [header.map(csvEsc).join(",")];
       rows.forEach(p => {
-        lines.push([p.proc_id,p.award_date,p.vertical,p.project_name,p.amount_wan_rmb,p.owner_entity_raw,p.winner_name,p.winner_parent,p.runner_up,p.agency_name,p.source].map(csvEsc).join(","));
+        lines.push([p.proc_id,p.award_date,p.vertical,p.project_name,p.amount_wan_rmb,p.owner_entity_raw,p.winner_name,p.winner_parent,p.runner_up,p.agency_name,p.risk_badge,p.source].map(csvEsc).join(","));
       });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" }));
-      a.download = "shanghai_phase3_real_procurements.csv";
+      a.download = "shanghai_phase4a_real_procurements.csv";
       a.click();
     };
 
+    renderR8910();
     renderR6();
     renderR12();
     renderR73();

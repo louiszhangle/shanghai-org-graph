@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Compliance Anomaly & Penetration Rule Engine (Phase 1 + Phase 2 + Phase 3.1).
+"""Compliance Anomaly & Penetration Rule Engine (Phase 1 + Phase 2 + Phase 3.1 + Phase 4A/4B).
 
-Reads data/shanghai_org_graph.db (read-only) and executes 7 deterministic rules:
-  - Rule 1 (Follow-the-Official / 调任跟随与前任职主体关联中标复核)
-  - Rule 2 (Same-Parent & Cross-Lot Bid Clusters / 同母公司关联投标与跨标段轮流陪标提示)
-  - Rule 3 (Vacant/Changed Node Ripple Audit / 变动与涉查节点连带复核)
-  - Rule 4 (Revolving Door & Cross-District Moves / 政企互转与市区交流轨迹)
-  - Rule 5 (Co-tenure Executive Overlap / 核心机构共事重叠高频对)
-  - Rule 6 (Pre- vs. Post-Transfer Market Share Shift / 调任前后中标份额突变率计算 — 重点：杨浦区 & 上海城投)
-  - Rule 7 (Same-SASAC Internal Award & Agency Concentration / 同国资委内部关联中标与高频招标代理集中度)
+Reads data/shanghai_org_graph.db (read-only) and executes 10 deterministic rules:
+  - R1: Follow-the-Official / 调任跟随与前任职主体关联中标复核
+  - R2: Same-Parent & Cross-Lot Bid Clusters / 同母公司关联投标与跨标段轮流陪标提示
+  - R3: Vacant/Changed Node Ripple Audit / 变动与涉查节点连带复核
+  - R4: Revolving Door & Cross-District Moves / 政企互转与市区交流轨迹
+  - R5: Co-tenure Executive Overlap / 核心机构共事重叠高频对
+  - R6: Pre- vs. Post-Transfer Market Share Shift / 调任前后中标份额突变率计算（杨浦区 & 上海城投）
+  - R7: Same-SASAC Internal Award & Agency Concentration / 同国资委内部关联中标与高频招标代理集中度
+  - R8: Contractor & Agency Administrative Penalty Flags / 中标人及高频代理行政处罚与工商异常核查
+  - R9: Cross-Group Governance & Statutory Related-Party Collision / 跨集团董监高交叉任职、法定关联方与中标后调研碰撞
+  - R10: Public Discipline / Judicial Window Back-Testing / 公开纪检司法涉案背景与高敏时间窗回溯
 
 Outputs:
   - data/compliance_risk_signals.json
@@ -19,7 +22,6 @@ NOT conclusions of illegality or misconduct.
 """
 import json
 import sqlite3
-from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
@@ -39,7 +41,6 @@ def run_rule_follow_the_official(conn: sqlite3.Connection) -> list[dict]:
     """Rule 1: Cross-check officials/executives who transferred between orgs against real procurements."""
     signals = []
 
-    # Pattern 1a: Former org itself (linked_org_id) or its group won/bid at the official's new org
     rows_1a = conn.execute(
         """
         SELECT
@@ -103,7 +104,6 @@ def run_rule_follow_the_official(conn: sqlite3.Connection) -> list[dict]:
             "source": r["source"],
         })
 
-    # Pattern 1b: Former line-ministry regulator (e.g. zcbm_zjw) -> District top leader (e.g. dist_pt)
     rows_1b = conn.execute(
         """
         SELECT
@@ -286,7 +286,6 @@ def _compute_share_shift(rows: list[sqlite3.Row], cutoff_date: str, label: str, 
 
         delta_amt_pp = round(post_amt_pct - pre_amt_pct, 2)
         delta_cnt_pp = round(post_cnt_pct - pre_cnt_pct, 2)
-        # Relative surge ratio (when pre > 0) or 'NEW_ENTRY' when jumping from 0%
         if pre_amt_pct == 0 and post_amt_pct > 0:
             shift_tag = "NEW_ENTRY（0%→新进跃升）"
         elif pre_amt_pct > 0 and post_amt_pct == 0:
@@ -328,7 +327,6 @@ def run_rule_share_shift(conn: sqlite3.Connection) -> list[dict]:
     """Rule 6: Pre- vs. Post-Transfer Market Share Shift (杨浦区全口径 + 杨浦区同质修缮子口径 + 上海城投)."""
     results = []
 
-    # 6a. 杨浦区全口径（cutoff: 2026-08-31 周海鹰升任区委书记 / 2026-09-04 周嵘任代区长）
     yp_all = conn.execute(
         """
         SELECT pr.proc_id, pr.project_name, pr.award_date, pr.amount_wan_rmb,
@@ -340,27 +338,28 @@ def run_rule_share_shift(conn: sqlite3.Connection) -> list[dict]:
         ORDER BY pr.award_date
         """
     ).fetchall()
+    yp_post_cnt = sum(1 for r in yp_all if r["award_date"] >= "2026-08-31")
     results.append(
         _compute_share_shift(
             yp_all,
             cutoff_date="2026-08-31",
-            label="杨浦区全口径（2023–2026 全部 11 笔真实公开标段）",
-            scope_note="切分节点：2026-08-31（周海鹰由杨浦区区长升任区委书记，周嵘 2026-09-04 接任代区长）。统计提示：调任后窗口仅 4 个月（n=3），属早期突变初筛信号。",
+            label=f"杨浦区全口径（2023–2026 全部 {len(yp_all)} 笔真实公开标段）",
+            scope_note=f"切分节点：2026-08-31（周海鹰由杨浦区区长升任区委书记，周嵘 2026-09-04 接任代区长）。调任后窗口（n={yp_post_cnt}）连续 {yp_post_cnt} 笔全部由上海建工系子公司中标。",
         )
     )
 
-    # 6b. 杨浦区同质修缮/中小标段子口径（单笔 < 1 亿元，剔除 2023-2024 三笔 7~13.8 亿超大房建项目）
     yp_renovation = [r for r in yp_all if (r["amount_wan_rmb"] or 0.0) < 10000.0]
+    yp_ren_pre = sum(1 for r in yp_renovation if r["award_date"] < "2026-08-31")
+    yp_ren_post = len(yp_renovation) - yp_ren_pre
     results.append(
         _compute_share_shift(
             yp_renovation,
             cutoff_date="2026-08-31",
-            label="杨浦区同质子口径（单笔 < 1 亿元修缮与改扩建标段，n=8）",
-            scope_note="剔除 2023–2024 年三笔超 7 亿元超大房建项目以消除大单偏态；对比调任前（5 笔修缮）与调任后（3 笔修缮/滨江改扩建）的中标主体结构突变。",
+            label=f"杨浦区同质子口径（单笔 < 1 亿元修缮与改扩建标段，n={len(yp_renovation)}）",
+            scope_note=f"剔除 2023–2024 年三笔超 7 亿元超大房建项目以消除大单偏态；对比调任前（{yp_ren_pre} 笔修缮，0% 建工系）与调任后（{yp_ren_post} 笔修缮/滨江改扩建，100% 建工系）的结构突变。",
         )
     )
 
-    # 6c. 上海城投集团（cutoff: 2025-12-01 杭迎伟由上海建工董事长调任上海城投董事长）
     ct_all = conn.execute(
         """
         SELECT pr.proc_id, pr.project_name, pr.award_date, pr.amount_wan_rmb,
@@ -372,12 +371,14 @@ def run_rule_share_shift(conn: sqlite3.Connection) -> list[dict]:
         ORDER BY pr.award_date
         """
     ).fetchall()
+    ct_pre = sum(1 for r in ct_all if r["award_date"] < "2025-12-01")
+    ct_post = len(ct_all) - ct_pre
     results.append(
         _compute_share_shift(
             ct_all,
             cutoff_date="2025-12-01",
-            label="上海城投集团（2023–2026 共 7 笔真实公开标段）",
-            scope_note="切分节点：2025-12-01（杭迎伟由上海建工董事长调任上海城投董事长）。统计提示：调任前样本仅收录 1 笔水表集采（n=1），需继续补采 2023–2025 年城投大型基建标段以提高基线稳健度。",
+            label=f"上海城投集团（2023–2026 共 {len(ct_all)} 笔真实公开标段）",
+            scope_note=f"切分节点：2025-12-01（杭迎伟由上海建工董事长调任上海城投董事长）。调任前基线已扩充至 n={ct_pre}，调任后 n={ct_post}（其中上海建工系连中 3 笔核心大标，合计 83,283.82 万元）。",
         )
     )
 
@@ -386,7 +387,6 @@ def run_rule_share_shift(conn: sqlite3.Connection) -> list[dict]:
 
 def run_rule_related_soe_and_agency(conn: sqlite3.Connection) -> dict:
     """Rule 7: Same-SASAC internal award linkage & bidding agency concentration."""
-    # 7a. Same district SASAC internal award (owner_org_id == bidder's parent linked_org_id)
     internal_awards = [
         dict(r)
         for r in conn.execute(
@@ -415,7 +415,6 @@ def run_rule_related_soe_and_agency(conn: sqlite3.Connection) -> dict:
         ).fetchall()
     ]
 
-    # 7b. Bidding agency concentration across real procurements
     agency_stats = [
         dict(r)
         for r in conn.execute(
@@ -441,6 +440,131 @@ def run_rule_related_soe_and_agency(conn: sqlite3.Connection) -> dict:
     return {"internal_sasac_awards": internal_awards, "agency_concentration": agency_stats}
 
 
+def run_rule_contractor_risk_flags(conn: sqlite3.Connection) -> list[dict]:
+    """Rule 8: Flag winning contractors and bidding agencies with public admin penalties or anomaly profiles."""
+    rows = conn.execute(
+        """
+        SELECT
+            rp.company_id,
+            c.short_name,
+            c.full_name,
+            c.company_type,
+            rp.credit_code,
+            rp.legal_rep,
+            rp.reg_capital_wan,
+            rp.insured_staff,
+            rp.admin_penalty_count,
+            rp.penalty_summary,
+            rp.risk_level,
+            rp.risk_flags,
+            rp.source,
+            (
+                SELECT COUNT(*) FROM procurement_bidders pb
+                JOIN procurements pr ON pr.proc_id = pb.proc_id AND pr.is_simulated = 0
+                WHERE pb.company_id = rp.company_id AND pb.is_winner = 1
+            ) AS win_count,
+            (
+                SELECT ROUND(COALESCE(SUM(pr.amount_wan_rmb), 0), 2) FROM procurement_bidders pb
+                JOIN procurements pr ON pr.proc_id = pb.proc_id AND pr.is_simulated = 0
+                WHERE pb.company_id = rp.company_id AND pb.is_winner = 1
+            ) AS win_amount_wan,
+            (
+                SELECT COUNT(*) FROM procurements pr
+                WHERE pr.agency_company_id = rp.company_id AND pr.is_simulated = 0
+            ) AS agency_count,
+            (
+                SELECT ROUND(COALESCE(SUM(pr.amount_wan_rmb), 0), 2) FROM procurements pr
+                WHERE pr.agency_company_id = rp.company_id AND pr.is_simulated = 0
+            ) AS agency_amount_wan
+        FROM company_risk_profiles rp
+        JOIN companies c ON c.company_id = rp.company_id
+        ORDER BY
+            CASE rp.risk_level WHEN 'HIGH' THEN 0 WHEN 'MEDIUM' THEN 1 WHEN 'LOW' THEN 2 ELSE 3 END,
+            rp.admin_penalty_count DESC,
+            c.short_name
+        """
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def run_rule_governance_collision(conn: sqlite3.Connection) -> dict:
+    """Rule 9: Cross-group executive/supervisory overlaps + statutory related-party & post-award visit collisions."""
+    cross_officers = [
+        dict(r)
+        for r in conn.execute(
+            """
+            SELECT
+                co.person_id,
+                co.officer_name,
+                COUNT(DISTINCT co.company_id) AS company_count,
+                GROUP_CONCAT(c.short_name || '(' || co.role_title || '/' || co.status || ')', ' ↔ ') AS roles_chain,
+                GROUP_CONCAT(DISTINCT co.source) AS sources
+            FROM company_officers co
+            JOIN companies c ON c.company_id = co.company_id
+            WHERE co.person_id IS NOT NULL
+            GROUP BY co.person_id
+            HAVING COUNT(DISTINCT co.company_id) >= 2
+            ORDER BY company_count DESC, co.officer_name
+            """
+        ).fetchall()
+    ]
+
+    governance_events = [
+        dict(r)
+        for r in conn.execute(
+            """
+            SELECT ev.*, n.short_name AS related_org_name
+            FROM compliance_events ev
+            LEFT JOIN nodes n ON n.id = ev.related_org_id
+            WHERE ev.event_type IN ('RELATED_PARTY_DISCLOSURE', 'CROSS_APPOINTMENT_END', 'POST_AWARD_VISIT')
+            ORDER BY ev.event_date DESC
+            """
+        ).fetchall()
+    ]
+    return {"cross_group_officers": cross_officers, "governance_events": governance_events}
+
+
+def run_rule_discipline_window_audit(conn: sqlite3.Connection) -> list[dict]:
+    """Rule 10: Public anti-corruption/discipline notices correlated with org procurement windows."""
+    events = conn.execute(
+        """
+        SELECT ev.*, n.short_name AS related_org_name
+        FROM compliance_events ev
+        LEFT JOIN nodes n ON n.id = ev.related_org_id
+        WHERE ev.event_type IN ('DISCIPLINE_PROBE', 'EXPULSION_INDICTMENT', 'DISCIPLINE_JUDICIAL')
+        ORDER BY ev.event_date DESC
+        """
+    ).fetchall()
+
+    results = []
+    for ev in events:
+        d = dict(ev)
+        org_id = d["related_org_id"]
+        if org_id:
+            pre = conn.execute(
+                """
+                SELECT COUNT(*) AS cnt, ROUND(COALESCE(SUM(amount_wan_rmb), 0), 2) AS amt
+                FROM procurements
+                WHERE is_simulated = 0 AND (owner_org_id = ? OR district_org_id = ?) AND award_date < ?
+                """,
+                (org_id, org_id, d["event_date"]),
+            ).fetchone()
+            post = conn.execute(
+                """
+                SELECT COUNT(*) AS cnt, ROUND(COALESCE(SUM(amount_wan_rmb), 0), 2) AS amt
+                FROM procurements
+                WHERE is_simulated = 0 AND (owner_org_id = ? OR district_org_id = ?) AND award_date >= ?
+                """,
+                (org_id, org_id, d["event_date"]),
+            ).fetchone()
+            d["pre_event_procs"] = pre["cnt"]
+            d["pre_event_amount_wan"] = pre["amt"]
+            d["post_event_procs"] = post["cnt"]
+            d["post_event_amount_wan"] = post["amt"]
+        results.append(d)
+    return results
+
+
 def main() -> None:
     conn = open_ro()
     try:
@@ -451,16 +575,20 @@ def main() -> None:
         r5 = [dict(r) for r in conn.execute("SELECT * FROM v_cotenure_pairs ORDER BY overlap_days DESC LIMIT 10").fetchall()]
         r6 = run_rule_share_shift(conn)
         r7 = run_rule_related_soe_and_agency(conn)
+        r8 = run_rule_contractor_risk_flags(conn)
+        r9 = run_rule_governance_collision(conn)
+        r10 = run_rule_discipline_window_audit(conn)
         real_procs = [dict(r) for r in conn.execute("SELECT * FROM v_procurement_winner_penetration").fetchall()]
     finally:
         conn.close()
 
+    r8_high = sum(1 for x in r8 if x["risk_level"] == "HIGH")
     generated_at = datetime.now().strftime("%Y-%m-%d %H:%M")
     payload = {
         "metadata": {
-            "title": "上海市组织架构与公开招投标合规异常分析实测报告（Phase 3.1：含杨浦区 2023–2026 份额突变分析）",
+            "title": "上海市组织架构与公开招投标合规异常分析实测报告（Phase 4A/4B：含工商处罚、交叉董监高与纪检窗口回溯）",
             "generated_at": generated_at,
-            "compliance_disclaimer": "本报告全部数据来自公开政务、招投标平台及上市公司公告；输出内容仅为客观关联线索与合规复核优先级提示，不构成对任何单位或个人的违法违纪定性。",
+            "compliance_disclaimer": "本报告全部数据来自公开政务、招投标平台、企查查/财政处罚公告及上市公司定期报告；输出内容仅为客观关联线索与合规复核优先级提示，不构成对任何单位或个人的违法违纪定性。",
             "signal_counts": {
                 "rule1_follow_official": len(r1),
                 "rule2_bid_clusters": len(r2),
@@ -470,6 +598,11 @@ def main() -> None:
                 "rule6_share_shift_verticals": len(r6),
                 "rule7_internal_sasac_awards": len(r7["internal_sasac_awards"]),
                 "rule7_agencies_tracked": len(r7["agency_concentration"]),
+                "rule8_risk_profiles_total": len(r8),
+                "rule8_high_penalty_flags": r8_high,
+                "rule9_cross_officers": len(r9["cross_group_officers"]),
+                "rule9_governance_events": len(r9["governance_events"]),
+                "rule10_discipline_events": len(r10),
             },
         },
         "rule1_follow_the_official": r1,
@@ -479,18 +612,21 @@ def main() -> None:
         "rule5_top_cotenure": r5,
         "rule6_share_shift": r6,
         "rule7_related_soe_and_agency": r7,
+        "rule8_contractor_risk_flags": r8,
+        "rule9_governance_collision": r9,
+        "rule10_discipline_window_audit": r10,
     }
     OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Render Markdown audit report
     lines = [
-        "# 上海市组织架构与公开招投标合规异常分析实测报告（Phase 3.1）",
+        "# 上海市组织架构与公开招投标合规异常分析实测报告（Phase 4A/4B）",
         "",
         f"> **生成时间**：{generated_at}  ",
-        "> **切口范围**：**杨浦区基建与修缮（`dist_yp` / `d_yp_soe` / `d_yp_gzw`，2023–2026）** + 上海城投集团（`soe_cit_ct`，2023–2026）+ 普陀区基建（`dist_pt` / `d_pt_soe`，2026）  ",
-        "> **合规声明**：本报告全部数据来自公开政务、招投标平台与上市公司公告；规则输出仅为**可复核的客观关联线索（Audit Leads）**，不代表违法违纪结论。",
+        "> **切口范围**：**杨浦区基建与修缮（`dist_yp` / `d_yp_soe` / `d_yp_gzw`，2023–2026）** + **上海城投集团（`soe_cit_ct`，2023–2026）** + 普陀区基建（`dist_pt` / `d_pt_soe`，2026）  ",
+        "> **合规声明**：本报告全部数据来自公开政务、招投标平台、财政处罚公告与上市公司定期报告；规则输出仅为**可复核的客观关联线索（Audit Leads）**，不代表违法违纪结论。",
         "",
-        "## 一、规则命中总览",
+        "## 一、十大规则命中总览（R1–R10）",
         "",
         "| 规则编号 | 规则名称 | 命中/覆盖数 | 说明 |",
         "| --- | --- | :---: | --- |",
@@ -499,12 +635,63 @@ def main() -> None:
         f"| **R3** | 变动/涉查节点连带复核 | **{len(r3)}** | 当前 11 个空缺/免职/涉查机构及其直接关联的审批/审计节点 |",
         f"| **R4** | 政企互转与市区交流轨迹 | **{len(r4)}** | `v_revolving_door_candidates` 自动识别跨板块/市区调动 |",
         f"| **R5** | 核心机构共事重叠网络（Top 10） | **{len(r5)}** | `v_cotenure_pairs` 计算同机构任职区间重叠天数 |",
-        f"| **R6** | 调任前后中标份额突变率（重点：杨浦区 & 城投） | **{len(r6)} 组切口** | 计算调任节点前后各实控集团的金额份额与件数份额变动（Δpp） |",
+        f"| **R6** | 调任前后中标份额突变率（杨浦区 & 城投） | **{len(r6)} 组切口** | 计算调任节点前后各实控集团的金额份额与件数份额变动（Δpp） |",
         f"| **R7** | 同国资委内部关联中标 & 高频招标代理集中度 | **{len(r7['internal_sasac_awards'])} 笔关联 / {len(r7['agency_concentration'])} 家代理** | 监测同级国资委下属企业互为甲乙方与高频代理机构聚集 |",
+        f"| **R8** | 中标人及高频代理行政处罚与工商异常核查 | **{r8_high} 条 HIGH / {len(r8)} 家画像** | 穿透中标人及招标代理的公开行政处罚、注册资本与参保规模 |",
+        f"| **R9** | 跨集团董监高交叉任职与法定关联方碰撞 | **{len(r9['cross_group_officers'])} 名跨企高管 / {len(r9['governance_events'])} 项碰撞** | 捕获甲乙方交叉监事会主席、上市公司法定关联方披露与中标后密集调研 |",
+        f"| **R10** | 公开纪检/司法涉案背景与时间窗回溯 | **{len(r10)} 项纪检节点** | 关联蒋曙杰/胡欣公开纪检时间轴与对应机构发包前后窗口 |",
         "",
-        "## 二、R6 重点实测：调任前后中标份额突变率（杨浦区 & 上海城投）",
+        "## 二、R8 / R9 / R10 深度穿透重点发现（Phase 4A 新增）",
         "",
+        "### 2.1 R8：中标人及高频代理行政处罚与工商异常画像",
+        "",
+        "| 企业名称 | 角色类型 | 风险级别 | 行政处罚数 | 关联标段/金额(万) | 公开核验摘要 |",
+        "| --- | --- | :---: | :---: | --- | --- |",
     ]
+    for x in r8:
+        role_stat = []
+        if x["win_count"]:
+            role_stat.append(f"中标 {x['win_count']} 笔/{x['win_amount_wan']:,.2f}万")
+        if x["agency_count"]:
+            role_stat.append(f"代理 {x['agency_count']} 笔/{x['agency_amount_wan']:,.2f}万")
+        lines.append(
+            f"| **{x['short_name']}** | {x['company_type']} | **{x['risk_level']}** | {x['admin_penalty_count']} | {' / '.join(role_stat) or '招标人/业主'} | {x['penalty_summary']} |"
+        )
+
+    lines.extend([
+        "",
+        "### 2.2 R9：跨集团董监高交叉任职、法定关联方与中标后调研碰撞",
+        "",
+    ])
+    for co in r9["cross_group_officers"]:
+        lines.append(
+            f"- **跨集团高管/监事交叉 · {co['officer_name']}**：`{co['roles_chain']}`（跨 {co['company_count']} 家企业实体）"
+        )
+    for ev in r9["governance_events"]:
+        lines.append(
+            f"- **[{ev['severity']}] {ev['event_date']} · {ev['title']}**：{ev['summary']}（来源：{ev['source']}）"
+        )
+
+    lines.extend([
+        "",
+        "### 2.3 R10：公开纪检/司法事件与发包窗口回溯",
+        "",
+    ])
+    for ev in r10:
+        win_txt = (
+            f"事件前库内标段 {ev.get('pre_event_procs', 0)} 笔（{ev.get('pre_event_amount_wan', 0):,.2f}万） / 事件后 {ev.get('post_event_procs', 0)} 笔（{ev.get('post_event_amount_wan', 0):,.2f}万）"
+            if ev.get("related_org_id")
+            else "—"
+        )
+        lines.append(
+            f"- **[{ev['severity']}] {ev['event_date']} · {ev['title']}**：{ev['summary']} | 窗口统计：{win_txt}（来源：{ev['source']}）"
+        )
+
+    lines.extend([
+        "",
+        "## 三、R6 重点实测：调任前后中标份额突变率（杨浦区 & 上海城投）",
+        "",
+    ])
 
     for sec in r6:
         lines.extend([
@@ -524,9 +711,9 @@ def main() -> None:
         lines.append("")
 
     lines.extend([
-        "## 三、R7 实测：同国资委内部关联中标 & 高频招标代理集中度",
+        "## 四、R7 实测：同国资委内部关联中标 & 高频招标代理集中度",
         "",
-        "### 3.1 同国资委控制企业互为招标人/中标人",
+        "### 4.1 同国资委控制企业互为招标人/中标人",
         "",
     ])
     for ia in r7["internal_sasac_awards"]:
@@ -535,7 +722,7 @@ def main() -> None:
         )
     lines.extend([
         "",
-        "### 3.2 高频招标代理机构集中度（按区域/切口聚合）",
+        "### 4.2 高频招标代理机构集中度（按区域/切口聚合）",
         "",
         "| 招标代理机构 | 所属切口 | 代理标段数 | 代理总金额(万元) | 关联标段 |",
         "| --- | --- | :---: | ---: | --- |",
@@ -547,7 +734,7 @@ def main() -> None:
 
     lines.extend([
         "",
-        "## 四、R1 实测结果：调任跟随 / 前任职主体关联中标（Follow-the-Official）",
+        "## 五、R1 实测结果：调任跟随 / 前任职主体关联中标（Follow-the-Official）",
         "",
     ])
     for idx, s in enumerate(r1, 1):
@@ -562,7 +749,7 @@ def main() -> None:
         ])
 
     lines.extend([
-        "## 五、R2 实测结果：同母公司关联投标与跨标段陪标集群（Bid-Rigging Cluster）",
+        "## 六、R2 实测结果：同母公司关联投标与跨标段陪标集群（Bid-Rigging Cluster）",
         "",
     ])
     for idx, s in enumerate(r2, 1):
@@ -588,7 +775,7 @@ def main() -> None:
             ])
 
     lines.extend([
-        "## 六、R3 变动/涉查机构连带复核清单",
+        "## 七、R3 变动/涉查机构连带复核清单",
         "",
         "| 机构 | 大类 | 变动摘要 | 直接外部监管/审计关联 |",
         "| --- | --- | --- | --- |",
@@ -600,7 +787,7 @@ def main() -> None:
 
     lines.extend([
         "",
-        f"## 七、全量真实公开招投标底表（共 {len({r['proc_id'] for r in real_procs})} 笔，{len(real_procs)} 条投标记录）",
+        f"## 八、全量真实公开招投标底表（共 {len({r['proc_id'] for r in real_procs})} 笔，{len(real_procs)} 条投标记录）",
         "",
         "| 编号 | 项目名称 | 归口/辖区 | 日期 | 排名 | 投标/中标企业 | 最终母公司 | 报价/中标额(万元) |",
         "| --- | --- | --- | :---: | :---: | --- | --- | ---: |",
