@@ -242,7 +242,6 @@ def render_html(data: dict) -> str:
     </div>
     <nav class="nav">
       <a class="btn" href="./index.html">项目主页</a>
-      <a class="btn" href="./yangpu_person_network.html">杨浦子图</a>
       <a class="btn" href="./shanghai_org_graph_v2.html">v2 组织图谱</a>
       <a class="btn" href="./shanghai_risk_dashboard.html">风控看板</a>
       <button id="exportCsv" class="btn">导出 CSV</button>
@@ -252,6 +251,7 @@ def render_html(data: dict) -> str:
   <div class="toolbar">
     <input id="searchBox" class="input" type="text" placeholder="搜索人名/机构/圈层..." style="width:145px;" />
     <button id="strongOnlyBtn" class="btn btn-active" title="隐藏常规条线归口边，仅突出真实共事/签约/校友/招投标/评标纽带">强关系穿透</button>
+    <button id="yangpuOnlyBtn" class="btn" title="仅显示杨浦区生态圈及其直接关联人物">仅看杨浦</button>
     <button id="boardBtn" class="btn">跨圈层桥接榜</button>
     <select id="pathA" class="select" style="max-width:140px;"></select>
     <span style="color:var(--subtle)">→</span>
@@ -277,6 +277,7 @@ def render_html(data: dict) -> str:
   // Default to Strong Ties mode (hides routine org-chart ASSOCIATION edges so real bridges shine!)
   const activeTypes = new Set(Object.keys(DATA.tie_meta).filter(k => k !== "ASSOCIATION"));
   let strongOnly = true;
+  let yangpuOnly = false;
   let showBoard = false;
   let selectedId = "per_0119"; // 杭迎伟 (bridges Pudong + SCG + Chengtou + Yangpu + Xuhui + Hongkou + Songjiang + Tunnel Co.)
   let hoveredId = null;
@@ -445,7 +446,11 @@ def render_html(data: dict) -> str:
   }}
   window.addEventListener("resize", resize);
   function toWorld(sx, sy) {{ return {{ x: (sx - cam.x) / cam.k, y: (sy - cam.y) / cam.k }}; }}
+  function isYangpuNode(n) {{
+    return n.circle === "杨浦区生态圈" || n.id.startsWith("yp_p_") || n.circle === "招投标企业/代理/专家" || (n.note || "").includes("杨浦") || (n.bio || "").includes("杨浦");
+  }}
   function matchesSearch(n) {{
+    if (yangpuOnly && !isYangpuNode(n)) return false;
     if (!searchQ) return true;
     return `${{n.name}} ${{n.circle}} ${{n.note}} ${{n.bio}}`.toLowerCase().includes(searchQ);
   }}
@@ -470,6 +475,7 @@ def render_html(data: dict) -> str:
       if (!activeTypes.has(e.tie_type)) continue;
       const a = byId.get(e.person_a_id);
       const b = byId.get(e.person_b_id);
+      if (yangpuOnly && !pathResult && (!isYangpuNode(a) || !isYangpuNode(b))) continue;
       const inPath = pathResult && pathResult.edgeIds.has(e.tie_id);
       const touches = e.person_a_id === focusId || e.person_b_id === focusId;
       const color = (DATA.tie_meta[e.tie_type] || ["","#94a3b8"])[1];
@@ -642,6 +648,7 @@ def render_html(data: dict) -> str:
     renderChips();
     draw();
   }};
+  document.getElementById("yangpuOnlyBtn").onclick = (e) => {{ yangpuOnly = !yangpuOnly; e.currentTarget.classList.toggle("btn-active", yangpuOnly); draw(); }};
   document.getElementById("boardBtn").onclick = () => {{ showBoard = !showBoard; renderSidebar(); }};
   document.getElementById("searchBox").addEventListener("input", e => {{ searchQ = e.target.value.trim().toLowerCase(); draw(); }});
   document.getElementById("findPathBtn").onclick = () => {{
