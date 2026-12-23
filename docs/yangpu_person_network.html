@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>杨浦区人物关系纽带子图（person_ties_public）</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0;
+      --text: #0f172a; --muted: #475569; --subtle: #64748b;
+      --primary: #2563eb; --amber: #d97706; --red: #dc2626;
+      --slate-soft: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); font-size: 13px; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .app { display: flex; flex-direction: column; height: 100vh; }
+    .topbar {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand h1 { margin: 0; font-size: 15px; font-weight: 700; }
+    .brand p { margin: 0; font-size: 11px; color: var(--muted); }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 12px; cursor: pointer; font-weight: 500;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { color: #fff; opacity: 0.92; }
+    .toolbar {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    .select, .input {
+      padding: 5px 8px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 12px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-left: auto; }
+    .chip {
+      padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); font-size: 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .chip.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .main { flex: 1; display: flex; min-height: 0; position: relative; }
+    .canvas-wrap { flex: 1; position: relative; overflow: hidden; background: radial-gradient(circle at 20% 20%, #ffffff 0%, #f1f5f9 100%); }
+    canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    .legend {
+      position: absolute; left: 12px; bottom: 12px; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 11px;
+      display: flex; flex-direction: column; gap: 4px; max-width: 220px;
+    }
+    .sidebar {
+      width: 370px; max-width: 44vw; background: var(--card); border-left: 1px solid var(--border);
+      overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .panel-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    }
+    .panel-box h3 { margin: 0 0 6px; font-size: 13px; }
+    .pill {
+      display: inline-block; padding: 1px 7px; border-radius: 999px;
+      font-size: 10px; font-weight: 600; color: #fff; white-space: nowrap;
+    }
+    .tie-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 9px; margin-top: 6px; display: flex; flex-direction: column; gap: 3px;
+    }
+    .hop-card {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+      padding: 8px 10px; margin-top: 6px;
+    }
+    @media (max-width: 820px) {
+      .main { flex-direction: column; }
+      .sidebar { width: 100%; max-width: 100%; height: 46%; border-left: none; border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>杨浦区人物关系纽带子图（41 人 · 59 条公开可核验纽带）</h1>
+      <p>聚焦杨浦党政核心班子、同济科技/滨江/城投/卫百辛高管、高校智库、中标国企民企法人与重复评标专家（零隐私推测，全部可溯源）</p>
+    </div>
+    <nav class="nav">
+      <a class="btn" href="./index.html">项目主页</a>
+      <a class="btn" href="./shanghai_org_graph_v2.html">v2 组织架构图谱</a>
+      <a class="btn" href="./shanghai_risk_dashboard.html">风控看板 (R1–R10)</a>
+      <button id="exportCsv" class="btn">导出纽带 CSV</button>
+    </nav>
+  </header>
+
+  <div class="toolbar">
+    <input id="searchBox" class="input" type="text" placeholder="搜索人名/单位/标签..." style="width:155px;" />
+    <span style="color:var(--muted);font-size:11px;">最短路径：</span>
+    <select id="pathA" class="select"></select>
+    <span style="color:var(--subtle)">→</span>
+    <select id="pathB" class="select"></select>
+    <button id="findPathBtn" class="btn btn-primary">查隔几跳</button>
+    <button id="clearPathBtn" class="btn">清除</button>
+    <div id="tieChips" class="chips"></div>
+  </div>
+
+  <div class="main">
+    <div class="canvas-wrap">
+      <canvas id="netCanvas"></canvas>
+      <div id="legendBox" class="legend"></div>
+    </div>
+    <aside class="sidebar" id="sidebar"></aside>
+  </div>
+</div>
+
+<script>
+  const DATA = {"nodes":[{"id":"per_0039","name":"周海鹰","birth":"1971-10","gender":"男","status":"在任","bio":"1992-07参加工作，研究生，工学硕士，工程师。曾任静安区副区长、静安区委常委/副区长，杨浦区委常委/副区长、区委副书记、区长，2026-08-31任杨浦区委书记（2026-11当选十二届区委书记）。","source_url":"https://www.jfdaily.com/news/detail?id=1169180","circle":"区委/区府核心","color":"#2563eb","degree":12,"education":[{"edu_id":"edu_0004","person_id":"per_0039","institution":"未公开院校（官方简历）","school_or_dept":null,"major":"工学","degree_level":"硕士","study_mode":"研究生","start_year":null,"end_year":null,"source":"上海市杨浦区人民政府官网","source_url":"https://www.shyp.gov.cn/shypq/dzldxx-qw/20211209/398321.html","verified_as_of":"2026-12-23"}],"career":[{"person_id":"per_0039","org_name_raw":"静安区人民政府","role":"副区长、区委常委","start_date":"2014-06","end_date":"2019-12","tenure_status":"已卸任"},{"person_id":"per_0039","org_name_raw":"上海市杨浦区人民政府","role":"区委常委、副区长 / 区委副书记","start_date":"2021-12","end_date":"2023-07","tenure_status":"跨岗升任"},{"person_id":"per_0039","org_name_raw":"上海市静安区人民政府","role":"区委常委、副区长","start_date":null,"end_date":"2023-05-25","tenure_status":"跨岗升任"},{"person_id":"per_0039","org_name_raw":"上海市杨浦区人民政府","role":"区委副书记、区长","start_date":null,"end_date":"2026-09-04","tenure_status":"跨岗升任"},{"person_id":"per_0039","org_name_raw":"上海市杨浦区人民政府","role":"区委书记","start_date":null,"end_date":null,"tenure_status":"在任"},{"person_id":"per_0039","org_name_raw":"上海市黄浦区豫园街道","role":"党工委副书记、街道办事处主任","start_date":null,"end_date":null,"tenure_status":"已卸任"},{"person_id":"per_0039","org_name_raw":"上海新黄浦（集团）有限责任公司","role":"党委书记、纪委书记","start_date":null,"end_date":null,"tenure_status":"已卸任"},{"person_id":"per_0039","org_name_raw":"上海外滩投资开发（集团）有限公司","role":"党委书记、董事长","start_date":null,"end_date":null,"tenure_status":"已卸任"}]},{"id":"per_0037","name":"周嵘","birth":"1974-04","gender":"男","status":"在任","bio":"在职研究生，经济学硕士。曾任虹口区委常委、常务副区长；2023-10调任杨浦区委副书记；2026-09任杨浦区委副书记、副区长、代理区长（2026-11连任副书记）。","source_url":"http://district.ce.cn/newarea/sddy/202310/20/t20231020_38757783.shtml","circle":"区委/区府核心","color":"#2563eb","degree":8,"education":[{"edu_id":"edu_0005","person_id":"per_0037","institution":"未公开院校（官方简历）","school_or_dept":null,"major":"经济学","degree_level":"硕士","study_mode":"在职研究生","start_year":null,"end_year":null,"source":"上海市杨浦区人民政府官网","source_url":"https://www.shyp.gov.cn/shypq/dzldxx-qf/20260907/6b1a709e33764c02af0c49b7f1ac2765.html","verified_as_of":"2026-12-23"}],"career":[{"person_id":"per_0037","org_name_raw":"上海市杨浦区人民政府","role":"代区长","start_date":null,"end_date":null,"tenure_status":"在任"},{"person_id":"per_0037","org_name_raw":"中共上海市杨浦区委员会","role":"区委副书记、一级巡视员","start_date":null,"end_date":"2026-09","tenure_status":"跨岗升任"},{"person_id":"per_0037","org_name_raw":"虹口区人民政府","role":"区委常委、常务副区长","start_date":null,"end_date":"2023-10","tenure_status":"已卸任"}]},{"id":"per_0053","name":"官远发","birth":"1968-03","gender":"男","status":"在任","bio":"同济大学工学博士，高级工程师。现任杨浦滨江投资开发（集团）有限公司党委书记、董事长，兼上海同济科技实业股份有限公司党委书记、董事长（2025-07-25起）。","source_url":"https://vip.stock.finance.sina.com.cn/corp/view/vCI_CorpManagerInfo.php?stockid=600846&Pcode=30751972&Name=%B9%D9%D4%B6%B7%A2","circle":"滨江/同济科技系","color":"#059669","degree":8,"education":[{"edu_id":"edu_0001","person_id":"per_0053","institution":"同济大学","school_or_dept":null,"major":"工学","degree_level":"博士","study_mode":"未注明","start_year":null,"end_year":null,"source":"同济科技(600846)高管简历","source_url":"https://www.tjkjsy.com.cn/team","verified_as_of":"2026-12-23"}],"career":[{"person_id":"per_0053","org_name_raw":"上海杨浦区属滨江/城市建设平台（代表）","role":"董事长（杨浦滨江投资开发集团）","start_date":null,"end_date":null,"tenure_status":"在任"}]},{"id":"per_0240","name":"余翔","birth":"1966-10","gender":"男","status":"在任","bio":"公共管理硕士。现任杨浦区国资委党委书记、主任，区集资委主任；曾兼任上海同济科技实业股份有限公司董事长（2025-07-24辞任）。","source_url":"https://finance.sina.cn/stock/ssgs/2025-07-23/detail-infhncvt3689181.d.html?vt=4","circle":"国资/城投/卫百辛/财政","color":"#0284c7","degree":7,"education":[{"edu_id":"edu_0009","person_id":"per_0240","institution":"未公开院校（官方简历）","school_or_dept":null,"major":"公共管理","degree_level":"硕士","study_mode":"在职","start_year":null,"end_year":null,"source":"同济科技(600846)高管简历","source_url":null,"verified_as_of":"2026-12-23"}],"career":[{"person_id":"per_0240","org_name_raw":"上海市杨浦区国有资产监督管理委员会","role":"党委书记、主任","start_date":null,"end_date":null,"tenure_status":"已卸任"},{"person_id":"per_0240","org_name_raw":"上海同济科技实业股份有限公司","role":"董事长","start_date":null,"end_date":null,"tenure_status":"在任"}]},{"id":"per_0082","name":"徐明","birth":"1978-11","gender":"男","status":"在任","bio":"大学，公共管理硕士。曾任杨浦区建管党工委副书记、建管委主任、交通委主任、水务局局长、一级调研员；2025-12公示拟任副区长，现任杨浦区副区长。","source_url":"http://renshi.people.com.cn/n1/2025/1222/c139617-40629297.html","circle":"区委/区府核心","color":"#2563eb","degree":7,"education":[],"career":[{"person_id":"per_0082","org_name_raw":"杨浦区建管委/交通委/水务局","role":"区建管党工委副书记、建管委主任、交通委主任、水务局局长","start_date":"2022-12","end_date":"2026-01","tenure_status":"已卸任"},{"person_id":"per_0082","org_name_raw":"上海市杨浦区人民政府","role":"副区长","start_date":"2026-11","end_date":null,"tenure_status":"在任"},{"person_id":"per_0082","org_name_raw":"上海市杨浦区建设和交通委员会","role":"主任（建管委）","start_date":null,"end_date":null,"tenure_status":"在任"}]},{"id":"per_0238","name":"肖林","birth":"1975-11","gender":"男","status":"在任","bio":"研究生，经济学博士；现任杨浦区委常委、常务副区长，区政府党组副书记","source_url":"https://www.shyp.gov.cn/shypq/dzldxx-qw/20260928/514179.html","circle":"区委/区府核心","color":"#2563eb","degree":7,"education":[{"edu_id":"edu_0007","person_id":"per_0238","institution":"未公开院校（官方简历）","school_or_dept":null,"major":"经济学","degree_level":"博士","study_mode":"研究生","start_year":null,"end_year":null,"source":"上海市杨浦区人民政府官网","source_url":"https://www.shyp.gov.cn/shypq/dzldxx-qw/20260928/514179.html","verified_as_of":"2026-12-23"}],"career":[{"person_id":"per_0238","org_name_raw":"上海市杨浦区人民政府","role":"区委常委、常务副区长","start_date":"2026-09","end_date":null,"tenure_status":"在任"}]},{"id":"yp_p_lu_yun","name":"陆芸","birth":"","gender":"女","status":"在任","bio":"上海桥升商贸置业有限公司（1994年成立，杨浦区宁国路228号）法定代表人；杨浦区多笔屋面修缮工程招标业主。","source_url":"https://m.qcc.com/firm/c09eef9a4cf21fd9d931eec2ef9b42eb.html","circle":"中标国企/民企/代理/业主","color":"#d97706","degree":5,"education":[],"career":[]},{"id":"per_0239","name":"刘晋元","birth":"1978-01","gender":"男","status":"在任","bio":"研究生，法律硕士；现任杨浦区委常委、副区长","source_url":"https://www.shyp.gov.cn/shypq/dzldxx-qf/20240708/458880.html","circle":"区委/区府核心","color":"#2563eb","degree":4,"education":[{"edu_id":"edu_0008","person_id":"per_0239","institution":"未公开院校（官方简历）","school_or_dept":null,"major":"法律","degree_level":"硕士","study_mode":"研究生","start_year":null,"end_year":null,"source":"上海市杨浦区人民政府官网","source_url":"https://www.shyp.gov.cn/shypq/dzldxx-qf/20240708/458880.html","verified_as_of":"2026-12-23"}],"career":[{"person_id":"per_0239","org_name_raw":"上海市杨浦区人民政府","role":"区委常委、副区长","start_date":"2024-07","end_date":null,"tenure_status":"在任"}]},{"id":"yp_p_zhang_siqun","name":"张思群","birth":"","gender":"男","status":"在任","bio":"上海市基础工程集团有限公司（上海建工全资子公司）董事长；2026-11-26陪同杨浦副区长徐明调研。","source_url":"https://sfeg.scg.com.cn/scg_jichu_xwzx/2026-12-01/Detail_242015.htm","circle":"中标国企/民企/代理/业主","color":"#d97706","degree":4,"education":[],"career":[]},{"id":"yp_p_zhang_ye","name":"张晔","birth":"1961-06","gender":"男","status":"在任","bio":"硕士，副教授，国家一级注册结构工程师，上海市建设工程评标专家。同济科技(600846)董事、总经理，兼上海同济建设董事长、同济环境工程科技董事长。","source_url":"https://vip.stock.finance.sina.com.cn/corp/view/vCI_CorpManagerInfo.php?stockid=600846&Pcode=30071358&Name=%D5%C5%EA%CA","circle":"滨江/同济科技系","color":"#059669","degree":4,"education":[],"career":[]},{"id":"yp_p_zhou_xiang","name":"周翔","birth":"","gender":"","status":"在任","bio":"上海市住宅修缮工程评标委员会专家；重复出现在杨浦区政立路1588弄(2025-11-10, 濑江建设中标)与控江路18弄(2026-11-09, 上海基础集团中标)两份标段评委名单中，业主均为上海桥升商贸置业。","source_url":"http://xsjypt.fgj.sh.gov.cn/cebea-bid-result!view.do?_showHead=true&packageId=65de05f3-e7be-4277-b524-48f3693a611f","circle":"评标委员会专家","color":"#dc2626","degree":3,"education":[],"career":[]},{"id":"yp_p_song_yang","name":"宋扬","birth":"","gender":"男","status":"在任","bio":"2026-09起任杨浦区副区长。","source_url":"https://www.sufe.edu.cn/20/7b/c13552a270459/page.htm","circle":"区委/区府核心","color":"#2563eb","degree":3,"education":[],"career":[]},{"id":"yp_p_ying_zheng","name":"应征","birth":"","gender":"男","status":"在任","bio":"现任杨浦区委常委、组织部部长，区委党校校长。","source_url":"https://www.shyp.gov.cn/shypq/zzbzfld/","circle":"纪检/政法/组织/常委","color":"#7c3aed","degree":3,"education":[],"career":[]},{"id":"yp_p_xu_haisheng","name":"徐海生","birth":"1979-08","gender":"男","status":"在任","bio":"大学，理学学士。现任杨浦区委常委、宣传部部长（2026-11连任）。","source_url":"https://www.shyp.gov.cn/shypq/dzldxx-qw/20260928/514180.html","circle":"纪检/政法/组织/常委","color":"#7c3aed","degree":3,"education":[],"career":[]},{"id":"yp_p_lu_zhibin","name":"陆志斌","birth":"1972-11","gender":"男","status":"在任","bio":"大学，公共管理硕士。现任杨浦区委常委、政法委书记（2026-11连任十二届区委常委）。","source_url":"https://www.shyp.gov.cn/shypq/dzldxx-qw/20250427/479360.html","circle":"纪检/政法/组织/常委","color":"#7c3aed","degree":3,"education":[],"career":[]},{"id":"yp_p_liu_wei","name":"刘伟","birth":"1978-05","gender":"男","status":"在任","bio":"研究生，经济学博士。2026-09起任杨浦区委副书记，2026-11连任第十二届区委副书记。","source_url":"https://www.shyp.gov.cn/shypq/dzldxx-qw/20260903/512762.html","circle":"区委/区府核心","color":"#2563eb","degree":2,"education":[],"career":[]},{"id":"yp_p_wei_chang","name":"卫昌","birth":"","gender":"男","status":"在任","bio":"上海煌浦建设咨询有限公司法定代表人（1993年成立，杨浦区高频修缮招标代理，交通委信用AA级）。","source_url":"https://m.jianlihr.com/company/70139.html","circle":"中标国企/民企/代理/业主","color":"#d97706","degree":2,"education":[],"career":[]},{"id":"yp_p_wu_bing","name":"吴冰","birth":"","gender":"","status":"在任","bio":"杨浦城投集团党委书记、董事长。","source_url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20250724/486147.html","circle":"国资/城投/卫百辛/财政","color":"#0284c7","degree":2,"education":[],"career":[]},{"id":"yp_p_yin_yujie","name":"尹宇杰","birth":"","gender":"男","status":"在任","bio":"上海市基础工程集团有限公司总裁；2026-11-26陪同杨浦副区长徐明调研。","source_url":"https://sfeg.scg.com.cn/scg_jichu_xwzx/2026-12-01/Detail_242015.htm","circle":"中标国企/民企/代理/业主","color":"#d97706","degree":2,"education":[],"career":[]},{"id":"yp_p_zhang_hongwei","name":"张宏伟","birth":"","gender":"男","status":"在任","bio":"上海亿越工程咨询有限公司法定代表人（杨浦区高频修缮招标代理，2024-11曾遭闵行财政局政采警告处罚）。","source_url":"https://m.caigou2003.com/article/yllzc?articleId=911156468353335296","circle":"中标国企/民企/代理/业主","color":"#d97706","degree":2,"education":[],"career":[]},{"id":"yp_p_zhang_shangwu","name":"张尚武","birth":"","gender":"男","status":"在任","bio":"同济大学建筑与城市规划学院教授、上海同济城市规划设计研究院院长；杨浦滨江+同济科技复兴岛联组学习主讲专家。","source_url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20250901/489235.html","circle":"高校智库/市住建","color":"#0891b2","degree":2,"education":[],"career":[]},{"id":"yp_p_shen_tianhua","name":"沈田华","birth":"","gender":"","status":"在任","bio":"同济科技副总经理，兼同济房产董事长、总经理、党支部书记。","source_url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20250901/489235.html","circle":"滨江/同济科技系","color":"#059669","degree":2,"education":[],"career":[]},{"id":"yp_p_wang_mingzhong","name":"王明忠","birth":"1962-02","gender":"男","status":"退休/卸任","bio":"硕士，教授级高级工程师。曾任同济科技(600846)董事长、上海同灏工程管理有限公司董事。","source_url":"https://vip.stock.finance.sina.com.cn/corp/view/vCI_CorpManagerInfo.php?stockid=600846&Pcode=30032151&Name=%CD%F5%C3%F7%D6%D2","circle":"滨江/同济科技系","color":"#059669","degree":2,"education":[],"career":[]},{"id":"per_0142","name":"王桢","birth":"1970-03","gender":"男","status":"在任","bio":"中央党校研究生；历任共青团杨浦区委书记、杨浦区委常委/副区长、上海市民政局副局长、市住建委副主任，现任市住建委主任","source_url":"","circle":"高校智库/市住建","color":"#0891b2","degree":2,"education":[{"edu_id":"edu_0003","person_id":"per_0142","institution":"中共中央党校","school_or_dept":null,"major":null,"degree_level":"中央党校研究生","study_mode":"党校","start_year":null,"end_year":null,"source":"上海市住建委官网机构领导","source_url":"https://zjw.sh.gov.cn/jgld/index.html","verified_as_of":"2026-12-23"}],"career":[{"person_id":"per_0142","org_name_raw":"上海市住房和城乡建设管理委员会","role":"副主任","start_date":"2019-08","end_date":"2024-12-31","tenure_status":"跨岗升任"},{"person_id":"per_0142","org_name_raw":"上海市住房和城乡建设管理委员会","role":"主任","start_date":"2024-12-31","end_date":null,"tenure_status":"在任"},{"person_id":"per_0142","org_name_raw":"上海市杨浦区人民政府","role":"区委常委、副区长","start_date":null,"end_date":null,"tenure_status":"跨部门调任"},{"person_id":"per_0142","org_name_raw":"上海市民政局","role":"副局长","start_date":null,"end_date":"2019-08","tenure_status":"跨部门调任"}]},{"id":"per_0180","name":"薛侃","birth":"1972-07","gender":"男","status":"在任","bio":"大学学历，法律硕士；历任福州市委常委/鼓楼区委书记、福建省委改革办常务副主任、杨浦区区长、杨浦区委书记，现任上海市委社会工作部部长","source_url":"","circle":"区委/区府核心","color":"#2563eb","degree":2,"education":[{"edu_id":"edu_0006","person_id":"per_0180","institution":"未公开院校（官方简历）","school_or_dept":null,"major":"法律","degree_level":"硕士","study_mode":"大学/法律硕士","start_year":null,"end_year":null,"source":"人民网/中国经济网简历","source_url":"http://renshi.people.com.cn/n1/2020/0102/c139617-31532405.html","verified_as_of":"2026-12-23"}],"career":[{"person_id":"per_0180","org_name_raw":"上海市杨浦区人民政府","role":"区委副书记、代区长、区长","start_date":"2019-12","end_date":"2023-06","tenure_status":"跨岗升任"},{"person_id":"per_0180","org_name_raw":"中共上海市委社会工作部","role":"市委社会工作部部长","start_date":"2026","end_date":null,"tenure_status":"在任"},{"person_id":"per_0180","org_name_raw":"上海市杨浦区人民政府","role":"区委书记（前任区长）","start_date":null,"end_date":"2026-08-31","tenure_status":"已卸任"},{"person_id":"per_0180","org_name_raw":"中共福州市委 / 福建省委改革办","role":"福州市委常委、鼓楼区委书记 / 福建省委改革办常务副主任","start_date":null,"end_date":"2019-12","tenure_status":"跨部门调任"}]},{"id":"yp_p_qian_liang","name":"钱亮","birth":"","gender":"","status":"在任","bio":"杨浦滨江投资开发（集团）有限公司党委副书记、纪委书记、工会主席。","source_url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20250901/489235.html","circle":"滨江/同济科技系","color":"#059669","degree":2,"education":[],"career":[]},{"id":"yp_p_yu_qi","name":"于奇","birth":"","gender":"男","status":"在任","bio":"现任杨浦区委常委、区人武部大校政委（2026-11连任）。","source_url":"https://www.shyp.gov.cn/shypq/zzbzfld/","circle":"纪检/政法/组织/常委","color":"#7c3aed","degree":1,"education":[],"career":[]},{"id":"yp_p_yu_yang","name":"于洋","birth":"","gender":"男","status":"在任","bio":"现任杨浦区委常委、统战部部长，区政协党组副书记，区社会主义学院院长。","source_url":"https://www.shyp.gov.cn/shypq/zzbzfld/","circle":"纪检/政法/组织/常委","color":"#7c3aed","degree":1,"education":[],"career":[]},{"id":"yp_p_bao_xiaolan","name":"包晓岚","birth":"","gender":"","status":"在任","bio":"杨浦城投集团党委副书记、总经理。","source_url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20250724/486147.html","circle":"国资/城投/卫百辛/财政","color":"#0284c7","degree":1,"education":[],"career":[]},{"id":"yp_p_bao_lei","name":"包蕾","birth":"1975-02","gender":"女","status":"在任","bio":"研究生，法学博士。现任杨浦区委常委、区纪委书记、区监委主任（2026-11连任）。","source_url":"https://www.shyp.gov.cn/shypq/dzldxx-qw/20250701/484042.html","circle":"纪检/政法/组织/常委","color":"#7c3aed","degree":1,"education":[],"career":[]},{"id":"per_0086","name":"戴丽芳","birth":"1968-12","gender":"女","status":"在任","bio":"在职研究生，工学学士。2011年曾任杨浦区卫生局局长助理、行财科科长；后任杨浦区财政局副局长、三级调研员，拟任区政府工作部门党务正职。","source_url":"https://www.shyueyanghospital.com/Html/News/Articles/105847.html","circle":"国资/城投/卫百辛/财政","color":"#0284c7","degree":1,"education":[],"career":[{"person_id":"per_0086","org_name_raw":"杨浦区卫生局","role":"局长助理、行财科科长","start_date":"2011-10","end_date":null,"tenure_status":"已卸任"},{"person_id":"per_0086","org_name_raw":"上海市杨浦区财政局","role":"局长","start_date":null,"end_date":null,"tenure_status":"在任"}]},{"id":"yp_p_fang_zhengjie","name":"方正杰","birth":"","gender":"男","status":"在任","bio":"杨浦区人民检察院党组书记、副检察长、代理检察长。","source_url":"https://www.shyp.gov.cn/shypq/zzbzfld/","circle":"纪检/政法/组织/常委","color":"#7c3aed","degree":1,"education":[],"career":[]},{"id":"yp_p_li_yaobing","name":"李耀兵","birth":"","gender":"男","status":"在任","bio":"上海中旭建设工程有限公司法定代表人（2003年成立，注册资本4060万，杨浦区包头路221号）；2026-03中标杨浦怀德路201弄修缮。","source_url":"https://m.qcc.com/firm/3378167022b9e8050aa4916168ad1c3c.html","circle":"中标国企/民企/代理/业主","color":"#d97706","degree":1,"education":[],"career":[]},{"id":"yp_p_shen_lian","name":"沈炼","birth":"","gender":"男","status":"在任","bio":"2026-09起任杨浦区副区长、市公安局杨浦分局党委书记、局长、督察长。","source_url":"https://m.sohu.com/a/1080872247_121124620/","circle":"区委/区府核心","color":"#2563eb","degree":1,"education":[],"career":[]},{"id":"yp_p_wang_hao","name":"王浩","birth":"","gender":"男","status":"调离/升任","bio":"2026-02杨浦区政府分工文件显示任杨浦区副区长，分管教育、卫健、文旅、体育等。","source_url":"https://www.shyp.gov.cn/zhengwu/qfb-gzfg/2026/61/1696.html","circle":"区委/区府核心","color":"#2563eb","degree":1,"education":[],"career":[]},{"id":"yp_p_wang_suogeng","name":"王锁庚","birth":"","gender":"男","status":"在任","bio":"上海皓科建设集团有限公司（上海皓科加固母公司，注册资本5800万）法定代表人；子公司2025-02中标杨浦翔殷路修缮。","source_url":"https://m.qcc.com/firm/0a2849ee54a5b30b15e4d51392cf1d6c.html","circle":"中标国企/民企/代理/业主","color":"#d97706","degree":1,"education":[],"career":[]},{"id":"yp_p_gou_ruhu","name":"苟如虎","birth":"","gender":"男","status":"调离/升任","bio":"2026-02杨浦区政府分工文件显示任杨浦区副区长（分阶段协助各副区长工作）。","source_url":"https://www.shyp.gov.cn/zhengwu/qfb-gzfg/2026/61/1696.html","circle":"区委/区府核心","color":"#2563eb","degree":1,"education":[],"career":[]},{"id":"yp_p_xu_rui","name":"许瑞","birth":"","gender":"","status":"在任","bio":"杨浦滨江集团运营企划中心总经理。","source_url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20250901/489235.html","circle":"滨江/同济科技系","color":"#059669","degree":1,"education":[],"career":[]},{"id":"yp_p_xie_wenbo","name":"谢闻波","birth":"","gender":"男","status":"在任","bio":"杨浦区人民法院党组书记、副院长、代理院长。","source_url":"https://www.shyp.gov.cn/shypq/zzbzfld/","circle":"纪检/政法/组织/常委","color":"#7c3aed","degree":1,"education":[],"career":[]},{"id":"yp_p_wei_ge","name":"韦歌","birth":"","gender":"","status":"在任","bio":"杨浦滨江置业公司党支部书记、总经理。","source_url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20250901/489235.html","circle":"滨江/同济科技系","color":"#059669","degree":1,"education":[],"career":[]},{"id":"yp_p_han_shenghua","name":"韩胜华","birth":"","gender":"","status":"在任","bio":"上海卫百辛（集团）有限公司党委书记、董事长。","source_url":"https://gov.eastday.com/renda/node5902/node6688/node6755/node6761/userobject1ai1270078.html","circle":"国资/城投/卫百辛/财政","color":"#0284c7","degree":1,"education":[],"career":[]}],"edges":[{"tie_id":"tie_yp_sc_03","person_a_id":"yp_p_yin_yujie","person_b_id":"yp_p_zhang_siqun","tie_type":"CO_TENURE","strength":5,"event_date":"2026-11-26","context_label":"上海基础集团董事长-总裁","snippet":"同为上海市基础工程集团（上海建工全资子公司）核心经营班子。","source_url":"https://sfeg.scg.com.cn/scg_jichu_xwzx/2026-12-01/Detail_242015.htm","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_01","person_a_id":"per_0037","person_b_id":"per_0039","tie_type":"CO_TENURE","strength":5,"event_date":"2026-11-20","context_label":"杨浦区委正副书记搭档","snippet":"十二届杨浦区委全会选举周海鹰为书记、周嵘为副书记（兼代区长）；2023-10起已长期同班子共事。","source_url":"http://district.ce.cn/newarea/sddy/202611/t20261123_3302765.shtml","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_02","person_a_id":"per_0039","person_b_id":"yp_p_liu_wei","tie_type":"CO_TENURE","strength":5,"event_date":"2026-11-20","context_label":"杨浦区委班子","snippet":"十二届杨浦区委书记周海鹰与新任区委副书记刘伟同班子共事。","source_url":"http://district.ce.cn/newarea/sddy/202611/t20261123_3302765.shtml","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_04","person_a_id":"per_0039","person_b_id":"per_0238","tie_type":"CO_TENURE","strength":5,"event_date":"2026-11-20","context_label":"杨浦区委常委","snippet":"周海鹰与常务副区长肖林同任十二届区委常委。","source_url":"http://district.ce.cn/newarea/sddy/202611/t20261123_3302765.shtml","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_05","person_a_id":"per_0037","person_b_id":"per_0238","tie_type":"CO_TENURE","strength":5,"event_date":"2026-11-20","context_label":"杨浦区政府正副职","snippet":"代区长周嵘与常务副区长肖林同任区政府党组正副书记。","source_url":"https://www.shyp.gov.cn/shypq/zzbzfld/","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_06","person_a_id":"per_0037","person_b_id":"per_0239","tie_type":"CO_TENURE","strength":5,"event_date":"2026-11-20","context_label":"杨浦区政府正副职","snippet":"代区长周嵘与区委常委、副区长刘晋元同班子共事。","source_url":"https://www.shyp.gov.cn/shypq/zzbzfld/","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_07","person_a_id":"per_0037","person_b_id":"per_0082","tie_type":"CO_TENURE","strength":5,"event_date":"2026-11-20","context_label":"杨浦区政府正副职","snippet":"代区长周嵘与分管城建条线副区长徐明同班子共事。","source_url":"https://www.shyp.gov.cn/shypq/zzbzfld/","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_10","person_a_id":"per_0238","person_b_id":"per_0239","tie_type":"CO_TENURE","strength":5,"event_date":"2026-09-28","context_label":"杨浦常务与副区长","snippet":"肖林与刘晋元同期履新杨浦区委常委、常务副区长/副区长。","source_url":"https://www.cnfin.com/qy-lb/detail/20260930/4476636_1.html","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_ho_01","person_a_id":"per_0039","person_b_id":"per_0180","tie_type":"HANDOVER","strength":5,"event_date":"2026-08-31","context_label":"杨浦区委书记交接","snippet":"原杨浦区委书记薛侃与接任区委书记周海鹰曾在2021-12至2023-06同班子共事574天。","source_url":"https://www.jfdaily.com/news/detail?id=1169180","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_tj_01","person_a_id":"per_0053","person_b_id":"yp_p_qian_liang","tie_type":"CO_TENURE","strength":5,"event_date":"2025-09-01","context_label":"杨浦滨江领导班子","snippet":"滨江集团党委书记/董事长官远发与党委副书记/纪委书记钱亮。","source_url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20250901/489235.html","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_ho_03","person_a_id":"per_0053","person_b_id":"per_0240","tie_type":"HANDOVER","strength":5,"event_date":"2025-07-25","context_label":"同济科技董事长交接","snippet":"2025-07-24余翔（杨浦区国资委书记/主任）辞任同济科技董事长，官远发（杨浦滨江党委书记/董事长）接任。","source_url":"https://vip.stock.finance.sina.com.cn/corp/view/vCI_CorpManagerInfo.php?stockid=600846&Pcode=30751972&Name=%B9%D9%D4%B6%B7%A2","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_tj_05","person_a_id":"per_0053","person_b_id":"yp_p_zhang_ye","tie_type":"CO_TENURE","strength":5,"event_date":"2025-07-25","context_label":"同济科技董事长-总经理","snippet":"官远发（董事长）与张晔（董事、总经理、上海市评标专家）。","source_url":"https://vip.stock.finance.sina.com.cn/corp/view/vCI_CorpManagerInfo.php?stockid=600846&Pcode=30071358&Name=%D5%C5%EA%CA","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_ct_04","person_a_id":"per_0053","person_b_id":"per_0240","tie_type":"ASSOCIATION","strength":5,"event_date":"2025-07-25","context_label":"杨浦区国资委-滨江-同济科技","snippet":"余翔（国资委）与官远发（滨江集团+同济科技双董事长）构成国资委核心授权经营链。","source_url":"https://vip.stock.finance.sina.com.cn/corp/view/vCI_CorpManagerInfo.php?stockid=600846&Pcode=30751972&Name=%B9%D9%D4%B6%B7%A2","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_ct_01","person_a_id":"yp_p_bao_xiaolan","person_b_id":"yp_p_wu_bing","tie_type":"CO_TENURE","strength":5,"event_date":"2025-07-24","context_label":"杨浦城投正副职搭档","snippet":"杨浦城投董事长吴冰与总经理包晓岚共同主持2025半年度工作会及党委中心组学习。","source_url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20250724/486147.html","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_tj_09","person_a_id":"per_0240","person_b_id":"yp_p_zhang_ye","tie_type":"CO_TENURE","strength":5,"event_date":"2024-06-15","context_label":"同济科技原董事长-总经理","snippet":"余翔任同济科技董事长期间，张晔任董事、总经理（同济建设董事长）。","source_url":"https://vip.stock.finance.sina.com.cn/corp/view/vCI_CorpManagerInfo.php?stockid=600846&Pcode=30071358&Name=%D5%C5%EA%CA","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_sc_01","person_a_id":"per_0082","person_b_id":"yp_p_zhang_siqun","tie_type":"CO_APPEARANCE","strength":4,"event_date":"2026-11-26","context_label":"中标17天后赴基础集团调研","snippet":"2026-11-09上海基础集团中标杨浦控江路18弄修缮(2,409.85万)后第17天，杨浦副区长徐明带队赴该公司调研，董事长张思群陪同。","source_url":"https://sfeg.scg.com.cn/scg_jichu_xwzx/2026-12-01/Detail_242015.htm","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_sc_02","person_a_id":"per_0082","person_b_id":"yp_p_yin_yujie","tie_type":"CO_APPEARANCE","strength":4,"event_date":"2026-11-26","context_label":"中标17天后赴基础集团调研","snippet":"2026-11-26徐明带队赴上海基础集团调研，总裁尹宇杰陪同。","source_url":"https://sfeg.scg.com.cn/scg_jichu_xwzx/2026-12-01/Detail_242015.htm","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_03","person_a_id":"per_0037","person_b_id":"yp_p_liu_wei","tie_type":"CO_TENURE","strength":4,"event_date":"2026-11-20","context_label":"杨浦区委副书记同列","snippet":"同任杨浦区第十二届委员会副书记。","source_url":"http://district.ce.cn/newarea/sddy/202611/t20261123_3302765.shtml","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_13","person_a_id":"per_0039","person_b_id":"yp_p_lu_zhibin","tie_type":"CO_TENURE","strength":4,"event_date":"2026-11-20","context_label":"杨浦区委常委","snippet":"十二届区委书记周海鹰与政法委书记陆志斌。","source_url":"http://district.ce.cn/newarea/sddy/202611/t20261123_3302765.shtml","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_14","person_a_id":"per_0039","person_b_id":"yp_p_bao_lei","tie_type":"CO_TENURE","strength":4,"event_date":"2026-11-20","context_label":"杨浦区委常委/纪委","snippet":"十二届区委书记周海鹰与纪委书记包蕾。","source_url":"http://district.ce.cn/newarea/sddy/202611/t20261123_3302765.shtml","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_15","person_a_id":"per_0039","person_b_id":"yp_p_ying_zheng","tie_type":"CO_TENURE","strength":4,"event_date":"2026-11-20","context_label":"杨浦区委常委/组织","snippet":"十二届区委书记周海鹰与组织部长应征。","source_url":"http://district.ce.cn/newarea/sddy/202611/t20261123_3302765.shtml","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_16","person_a_id":"per_0039","person_b_id":"yp_p_xu_haisheng","tie_type":"CO_TENURE","strength":4,"event_date":"2026-11-20","context_label":"杨浦区委常委/宣传","snippet":"十二届区委书记周海鹰与宣传部长徐海生。","source_url":"http://district.ce.cn/newarea/sddy/202611/t20261123_3302765.shtml","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_17","person_a_id":"per_0039","person_b_id":"yp_p_yu_yang","tie_type":"CO_TENURE","strength":4,"event_date":"2026-11-20","context_label":"杨浦区委常委/统战","snippet":"十二届区委书记周海鹰与统战部长于洋。","source_url":"http://district.ce.cn/newarea/sddy/202611/t20261123_3302765.shtml","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_18","person_a_id":"per_0039","person_b_id":"yp_p_yu_qi","tie_type":"CO_TENURE","strength":4,"event_date":"2026-11-20","context_label":"杨浦区委常委/人武","snippet":"十二届区委书记周海鹰与人武部政委于奇。","source_url":"http://district.ce.cn/newarea/sddy/202611/t20261123_3302765.shtml","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_bz_01","person_a_id":"yp_p_lu_yun","person_b_id":"yp_p_zhang_siqun","tie_type":"BIZ_LINK","strength":4,"event_date":"2026-11-09","context_label":"控江路18弄业主-中标方","snippet":"上海桥升置业（陆芸）发包控江路18弄修缮(2,409.85万)，上海基础集团（张思群）中标。","source_url":"http://xsjypt.fgj.sh.gov.cn/cebea-bid-result!view.do?_showHead=true&packageId=65de05f3-e7be-4277-b524-48f3693a611f","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_bz_02","person_a_id":"yp_p_lu_yun","person_b_id":"yp_p_zhou_xiang","tie_type":"CO_PANEL","strength":4,"event_date":"2026-11-09","context_label":"评委跨标段2次评审桥升项目","snippet":"专家周翔连续出现在桥升置业（陆芸）发包的政立路1588弄(2025-11-10)与控江路18弄(2026-11-09)两标段评标委员会。","source_url":"http://xsjypt.fgj.sh.gov.cn/cebea-bid-result!view.do?_showHead=true&packageId=7475cc1e-1718-4bb4-967c-5b27b27d5eb4","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_11","person_a_id":"per_0082","person_b_id":"per_0238","tie_type":"CO_TENURE","strength":4,"event_date":"2026-11-01","context_label":"杨浦区政府副职","snippet":"常务副区长肖林与副区长徐明同班子。","source_url":"https://www.shyp.gov.cn/shypq/zzbzfld/","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_12","person_a_id":"per_0082","person_b_id":"per_0239","tie_type":"CO_TENURE","strength":4,"event_date":"2026-11-01","context_label":"杨浦区政府副职","snippet":"副区长刘晋元与副区长徐明同班子。","source_url":"https://www.shyp.gov.cn/shypq/zzbzfld/","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_08","person_a_id":"per_0037","person_b_id":"yp_p_shen_lian","tie_type":"CO_TENURE","strength":4,"event_date":"2026-09-25","context_label":"杨浦区政府领导","snippet":"代区长周嵘与副区长兼公安局长沈炼同班子共事。","source_url":"https://www.shyp.gov.cn/shypq/zzbzfld/","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_09","person_a_id":"per_0037","person_b_id":"yp_p_song_yang","tie_type":"CO_TENURE","strength":4,"event_date":"2026-09-25","context_label":"杨浦区政府领导","snippet":"代区长周嵘与副区长宋扬同班子共事。","source_url":"https://www.shyp.gov.cn/shypq/zzbzfld/","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_ct_03","person_a_id":"per_0240","person_b_id":"yp_p_han_shenghua","tie_type":"ASSOCIATION","strength":4,"event_date":"2025-12-01","context_label":"杨浦区国资监管上下级","snippet":"余翔任杨浦区国资委党委书记/主任，直接监管上海卫百辛集团（韩胜华）。","source_url":"https://gov.eastday.com/renda/node5902/node6688/node6755/node6761/userobject1ai1270078.html","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_bz_04","person_a_id":"yp_p_lu_yun","person_b_id":"yp_p_zhang_hongwei","tie_type":"BIZ_LINK","strength":4,"event_date":"2025-11-10","context_label":"桥升业主-亿越代理(曾受罚)","snippet":"上海亿越咨询（张宏伟，2024-11曾被闵行财政局政采警告）高频代理杨浦区住宅修缮工程。","source_url":"https://m.caigou2003.com/article/yllzc?articleId=911156468353335296","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_tj_02","person_a_id":"per_0053","person_b_id":"yp_p_xu_rui","tie_type":"CO_TENURE","strength":4,"event_date":"2025-09-01","context_label":"杨浦滨江管理层","snippet":"董事长官远发与运营企划中心总经理许瑞。","source_url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20250901/489235.html","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_tj_03","person_a_id":"per_0053","person_b_id":"yp_p_wei_ge","tie_type":"CO_TENURE","strength":4,"event_date":"2025-09-01","context_label":"杨浦滨江子公司","snippet":"董事长官远发与滨江置业总经理韦歌。","source_url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20250901/489235.html","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_tj_04","person_a_id":"per_0053","person_b_id":"yp_p_shen_tianhua","tie_type":"CO_TENURE","strength":4,"event_date":"2025-09-01","context_label":"同济科技班子","snippet":"同济科技董事长官远发与副总经理/同济房产董事长沈田华。","source_url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20250901/489235.html","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_ct_02","person_a_id":"per_0240","person_b_id":"yp_p_wu_bing","tie_type":"ASSOCIATION","strength":4,"event_date":"2025-07-24","context_label":"杨浦区国资监管上下级","snippet":"余翔任杨浦区国资委党委书记/主任，直接监管杨浦城投集团（吴冰）。","source_url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20250724/486147.html","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_ho_02","person_a_id":"per_0037","person_b_id":"per_0180","tie_type":"HANDOVER","strength":4,"event_date":"2023-10-20","context_label":"杨浦区委班子共事","snippet":"周嵘2023-10调任杨浦区委副书记时，薛侃任杨浦区委书记。","source_url":"http://district.ce.cn/newarea/sddy/202310/20/t20231020_38757783.shtml","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_ho_04","person_a_id":"per_0240","person_b_id":"yp_p_wang_mingzhong","tie_type":"HANDOVER","strength":4,"event_date":"2022-06-30","context_label":"同济科技历任董事长","snippet":"王明忠与余翔先后担任同济科技（杨浦国资委实控）董事长。","source_url":"https://vip.stock.finance.sina.com.cn/corp/view/vCI_CorpManagerInfo.php?stockid=600846&Pcode=30032151&Name=%CD%F5%C3%F7%D6%D2","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_tj_10","person_a_id":"yp_p_wang_mingzhong","person_b_id":"yp_p_zhang_ye","tie_type":"CO_TENURE","strength":4,"event_date":"2021-01-01","context_label":"同济科技原管理层","snippet":"王明忠（前董事长）与张晔（总经理/同济建设董事长）长期共事。","source_url":"https://vip.stock.finance.sina.com.cn/corp/view/vCI_CorpManagerInfo.php?stockid=600846&Pcode=30032151&Name=%CD%F5%C3%F7%D6%D2","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_ct_05","person_a_id":"per_0086","person_b_id":"per_0240","tie_type":"ASSOCIATION","strength":3,"event_date":"2026-12-20","context_label":"杨浦财政-国资协同条线","snippet":"戴丽芳（杨浦区财政局副局长）与余翔（杨浦区国资委主任）同属区财资监管口。","source_url":"http://www.enshuicard.com/ciyu/11754254330_ebdbdf.html","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_19","person_a_id":"yp_p_lu_zhibin","person_b_id":"yp_p_xie_wenbo","tie_type":"CO_TENURE","strength":3,"event_date":"2026-11-20","context_label":"杨浦政法系统","snippet":"政法委书记陆志斌与杨浦区法院代理院长谢闻波。","source_url":"https://www.shyp.gov.cn/shypq/zzbzfld/","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_20","person_a_id":"yp_p_fang_zhengjie","person_b_id":"yp_p_lu_zhibin","tie_type":"CO_TENURE","strength":3,"event_date":"2026-11-20","context_label":"杨浦政法系统","snippet":"政法委书记陆志斌与杨浦区检察院代理检察长方正杰。","source_url":"https://www.shyp.gov.cn/shypq/zzbzfld/","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_bz_03","person_a_id":"yp_p_zhang_siqun","person_b_id":"yp_p_zhou_xiang","tie_type":"CO_PANEL","strength":3,"event_date":"2026-11-09","context_label":"控江路18弄评委-中标人","snippet":"周翔任控江路18弄评标委员会专家，标段由上海基础集团（张思群）中标。","source_url":"http://xsjypt.fgj.sh.gov.cn/cebea-bid-result!view.do?_showHead=true&packageId=65de05f3-e7be-4277-b524-48f3693a611f","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_bz_08","person_a_id":"per_0082","person_b_id":"yp_p_lu_yun","tie_type":"ASSOCIATION","strength":3,"event_date":"2026-11-09","context_label":"区建管委/房管条线-修缮业主","snippet":"徐明原任杨浦建管委主任/水务局长，桥升置业为杨浦多笔住宅修缮招标业主。","source_url":"http://xsjypt.fgj.sh.gov.cn/cebea-bid-result!view.do?_showHead=true&packageId=65de05f3-e7be-4277-b524-48f3693a611f","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_hist_02","person_a_id":"per_0039","person_b_id":"per_0142","tie_type":"ASSOCIATION","strength":3,"event_date":"2026-08-31","context_label":"市房管/住建-杨浦区委","snippet":"王桢（原杨浦团委书记出身、市住建条线）与杨浦区委书记周海鹰。","source_url":"https://www.toutiao.com/article/6739737699462152718/","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_bz_05","person_a_id":"yp_p_li_yaobing","person_b_id":"yp_p_zhang_hongwei","tie_type":"BIZ_LINK","strength":3,"event_date":"2026-03-31","context_label":"代理-杨浦本地中标施工企","snippet":"怀德路201弄修缮(1,406.96万)中标人为上海中旭建设（李耀兵）。","source_url":"https://m.qcc.com/firm/3378167022b9e8050aa4916168ad1c3c.html","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_21","person_a_id":"yp_p_gou_ruhu","person_b_id":"yp_p_wang_hao","tie_type":"CO_TENURE","strength":3,"event_date":"2026-02-26","context_label":"杨浦区政府分工","snippet":"同列2026-02杨浦区政府副区长工作分工通知。","source_url":"https://www.shyp.gov.cn/zhengwu/qfb-gzfg/2026/61/1696.html","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_hist_01","person_a_id":"per_0082","person_b_id":"per_0142","tie_type":"ASSOCIATION","strength":3,"event_date":"2025-12-22","context_label":"市住建委-杨浦建管条线","snippet":"王桢（曾任共青团杨浦区委书记、市住建委副主任/房管局长）与徐明（原杨浦建管委主任）同属市-区住建监管条线。","source_url":"https://finance.sina.com.cn/china/dfjj/2019-09-23/doc-iicezueu7849661.shtml","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_bz_07","person_a_id":"yp_p_lu_yun","person_b_id":"yp_p_wei_chang","tie_type":"BIZ_LINK","strength":3,"event_date":"2025-09-15","context_label":"杨浦修缮业主-煌浦代理","snippet":"同属杨浦2024–2026住宅修缮项目生态圈。","source_url":"https://m.jianlihr.com/company/70139.html","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_tj_06","person_a_id":"yp_p_qian_liang","person_b_id":"yp_p_shen_tianhua","tie_type":"CO_APPEARANCE","strength":3,"event_date":"2025-09-01","context_label":"滨江+同济科技联组学习同框","snippet":"两人分别领学中央政治局会议与党外人士座谈会精神，对接复兴岛开发。","source_url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20250901/489235.html","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_tj_07","person_a_id":"per_0053","person_b_id":"yp_p_zhang_shangwu","tie_type":"ALUMNI","strength":3,"event_date":"2025-09-01","context_label":"同济大学校友/智库联动","snippet":"同济工学博士官远发主持联学，特邀同济规划设计院院长张尚武授课对接复兴岛规划。","source_url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20250901/489235.html","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_bz_06","person_a_id":"yp_p_wang_suogeng","person_b_id":"yp_p_wei_chang","tie_type":"BIZ_LINK","strength":3,"event_date":"2025-02-13","context_label":"煌浦代理-皓科建设集团","snippet":"上海煌浦咨询（卫昌）代理杨浦多笔修缮；皓科加固母公司为皓科建设（王锁庚）。","source_url":"https://m.qcc.com/firm/0a2849ee54a5b30b15e4d51392cf1d6c.html","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_bz_09","person_a_id":"yp_p_zhang_ye","person_b_id":"yp_p_zhou_xiang","tie_type":"ASSOCIATION","strength":2,"event_date":"2026-11-09","context_label":"同为上海市建设工程评标专家库","snippet":"张晔（同济科技总经理）与周翔同具上海市建设工程/修缮评标专家身份。","source_url":"https://vip.stock.finance.sina.com.cn/corp/view/vCI_CorpManagerInfo.php?stockid=600846&Pcode=30071358&Name=%D5%C5%EA%CA","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_ca_01","person_a_id":"per_0238","person_b_id":"yp_p_xu_haisheng","tie_type":"CO_APPEARANCE","strength":2,"event_date":"2026-09-17","context_label":"上财区校合作座谈会同框","snippet":"肖林、徐海生共同出席上海财经大学与杨浦区区校合作座谈会。","source_url":"https://www.sufe.edu.cn/20/7b/c13552a270459/page.htm","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_ca_02","person_a_id":"per_0238","person_b_id":"yp_p_ying_zheng","tie_type":"CO_APPEARANCE","strength":2,"event_date":"2026-09-17","context_label":"上财区校合作座谈会同框","snippet":"肖林、应征共同出席上海财经大学与杨浦区区校合作座谈会。","source_url":"https://www.sufe.edu.cn/20/7b/c13552a270459/page.htm","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_ca_03","person_a_id":"per_0238","person_b_id":"yp_p_song_yang","tie_type":"CO_APPEARANCE","strength":2,"event_date":"2026-09-17","context_label":"上财区校合作座谈会同框","snippet":"肖林、宋扬共同出席上海财经大学与杨浦区区校合作座谈会。","source_url":"https://www.sufe.edu.cn/20/7b/c13552a270459/page.htm","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_ca_04","person_a_id":"per_0239","person_b_id":"yp_p_song_yang","tie_type":"CO_APPEARANCE","strength":2,"event_date":"2026-09-17","context_label":"上财区校合作座谈会同框","snippet":"刘晋元、宋扬共同出席上海财经大学与杨浦区区校合作座谈会。","source_url":"https://www.sufe.edu.cn/20/7b/c13552a270459/page.htm","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_ca_05","person_a_id":"yp_p_xu_haisheng","person_b_id":"yp_p_ying_zheng","tie_type":"CO_APPEARANCE","strength":2,"event_date":"2026-09-17","context_label":"上财区校合作座谈会同框","snippet":"徐海生、应征共同出席上海财经大学与杨浦区区校合作座谈会。","source_url":"https://www.sufe.edu.cn/20/7b/c13552a270459/page.htm","verified_as_of":"2026-12-23"},{"tie_id":"tie_yp_tj_08","person_a_id":"per_0039","person_b_id":"yp_p_zhang_shangwu","tie_type":"CO_APPEARANCE","strength":2,"event_date":"2018-11-26","context_label":"同济大学城市风险研究院互动","snippet":"周海鹰任静安区副区长期间参与同济大学城市风险管理研究院公开研讨。","source_url":"https://urmi.tongji.edu.cn/_t1033/ea/13/c19695a190995/page.htm","verified_as_of":"2026-12-23"}],"tie_meta":{"CO_TENURE":["同班子共事","#3b82f6"],"HANDOVER":["职务交接","#8b5cf6"],"CO_APPEARANCE":["公开同框/调研","#f59e0b"],"CO_PANEL":["跨标段评标共现","#dc2626"],"ALUMNI":["校友/智库联动","#10b981"],"ASSOCIATION":["监管/协会条线","#64748b"],"BIZ_LINK":["招投标甲乙方/代理","#ea580c"]},"summary":{"node_count":41,"edge_count":59,"tie_counts":{"CO_TENURE":30,"HANDOVER":4,"ASSOCIATION":8,"CO_APPEARANCE":9,"BIZ_LINK":5,"CO_PANEL":2,"ALUMNI":1}}};
+  const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+  // State
+  const activeTypes = new Set(Object.keys(DATA.tie_meta));
+  let selectedId = "per_0082"; // Default focus: 徐明 (crosses govt + SOE bid visit + bridge!)
+  let hoveredId = null;
+  let searchQ = "";
+  let pathResult = null; // { nodes: Set, edgeIds: Set, hops: [] }
+
+  // Prepare nodes with initial circular-by-circle layout
+  const byId = new Map();
+  const nodes = DATA.nodes.map((n, idx) => {
+    const circleOrder = ["区委/区府核心","纪检/政法/组织/常委","国资/城投/卫百辛/财政","滨江/同济科技系","高校智库/市住建","中标国企/民企/代理/业主","评标委员会专家"];
+    const ci = Math.max(0, circleOrder.indexOf(n.circle));
+    const baseAngle = (ci / circleOrder.length) * Math.PI * 2 - Math.PI / 2;
+    const jitter = ((idx * 37) % 100) / 100 * 0.7 - 0.35;
+    const rad = n.circle === "区委/区府核心" ? 130 : (190 + (idx % 3) * 45);
+    const obj = {
+      ...n,
+      x: Math.cos(baseAngle + jitter) * rad,
+      y: Math.sin(baseAngle + jitter) * rad,
+      vx: 0, vy: 0,
+      r: Math.max(11, Math.min(24, 10 + n.degree * 1.4)),
+    };
+    byId.set(obj.id, obj);
+    return obj;
+  });
+  const edges = DATA.edges;
+
+  // Populate dropdowns
+  const pathASel = document.getElementById("pathA");
+  const pathBSel = document.getElementById("pathB");
+  DATA.nodes.forEach(n => {
+    pathASel.add(new Option(`${n.name} (${n.circle})`, n.id));
+    pathBSel.add(new Option(`${n.name} (${n.circle})`, n.id));
+  });
+  pathASel.value = "per_0039"; // 周海鹰
+  pathBSel.value = "yp_p_zhou_xiang"; // 周翔
+
+  // Legend
+  const circlesSeen = new Map();
+  nodes.forEach(n => circlesSeen.set(n.circle, n.color));
+  document.getElementById("legendBox").innerHTML = `<div style="font-weight:700;margin-bottom:2px;">人物圈层图例</div>` +
+    Array.from(circlesSeen.entries()).map(([lbl, col]) =>
+      `<div style="display:flex;align-items:center;gap:6px;"><span class="dot" style="background:${col}"></span><span>${esc(lbl)}</span></div>`
+    ).join("");
+
+  // Tie chips
+  const chipsEl = document.getElementById("tieChips");
+  function renderChips() {
+    chipsEl.innerHTML = Object.entries(DATA.tie_meta).map(([k, [label, col]]) => {
+      const cnt = DATA.summary.tie_counts[k] || 0;
+      const cls = activeTypes.has(k) ? "chip active" : "chip";
+      return `<button class="${cls}" data-type="${k}"><span class="dot" style="background:${col}"></span>${esc(label)} (${cnt})</button>`;
+    }).join("");
+    chipsEl.querySelectorAll(".chip").forEach(btn => {
+      btn.onclick = () => {
+        const t = btn.dataset.type;
+        if (activeTypes.has(t)) activeTypes.delete(t); else activeTypes.add(t);
+        renderChips();
+        draw();
+      };
+    });
+  }
+  renderChips();
+
+  // BFS Shortest Path
+  function computeShortestPath(srcId, dstId) {
+    if (srcId === dstId) return { nodes: new Set([srcId]), edgeIds: new Set(), hops: [] };
+    const adj = new Map();
+    nodes.forEach(n => adj.set(n.id, []));
+    edges.forEach(e => {
+      if (!activeTypes.has(e.tie_type)) return;
+      adj.get(e.person_a_id).push({ to: e.person_b_id, edge: e });
+      adj.get(e.person_b_id).push({ to: e.person_a_id, edge: e });
+    });
+    const q = [srcId];
+    const prev = new Map([[srcId, null]]);
+    while (q.length) {
+      const u = q.shift();
+      if (u === dstId) break;
+      for (const item of (adj.get(u) || [])) {
+        if (!prev.has(item.to)) {
+          prev.set(item.to, { from: u, edge: item.edge });
+          q.push(item.to);
+        }
+      }
+    }
+    if (!prev.has(dstId)) return null;
+    const pNodes = new Set([dstId]);
+    const pEdges = new Set();
+    const hops = [];
+    let cur = dstId;
+    while (prev.get(cur) !== null) {
+      const step = prev.get(cur);
+      pNodes.add(step.from);
+      pEdges.add(step.edge.tie_id);
+      hops.unshift({ from: step.from, to: cur, edge: step.edge });
+      cur = step.from;
+    }
+    return { nodes: pNodes, edgeIds: pEdges, hops };
+  }
+
+  // Force simulation (simple deterministic settle)
+  function stepSim(iters = 1) {
+    for (let k = 0; k < iters; k++) {
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        // Center gravity
+        a.vx -= a.x * 0.008;
+        a.vy -= a.y * 0.008;
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const distSq = dx * dx + dy * dy + 25;
+          const force = 2600 / distSq;
+          const dist = Math.sqrt(distSq);
+          const fx = (dx / dist) * force;
+          const fy = (dy / dist) * force;
+          a.vx -= fx; a.vy -= fy;
+          b.vx += fx; b.vy += fy;
+        }
+      }
+      for (const e of edges) {
+        const a = byId.get(e.person_a_id);
+        const b = byId.get(e.person_b_id);
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        const target = e.strength >= 5 ? 78 : (e.strength >= 4 ? 105 : 145);
+        const pull = (dist - target) * 0.025 * (e.strength / 3);
+        const fx = (dx / dist) * pull;
+        const fy = (dy / dist) * pull;
+        a.vx += fx; a.vy += fy;
+        b.vx -= fx; b.vy -= fy;
+      }
+      for (const n of nodes) {
+        n.vx *= 0.82; n.vy *= 0.82;
+        n.x += n.vx; n.y += n.vy;
+      }
+    }
+  }
+  stepSim(180);
+
+  // Canvas rendering & pan/zoom
+  const canvas = document.getElementById("netCanvas");
+  const ctx = canvas.getContext("2d");
+  let dpr = window.devicePixelRatio || 1;
+  let cam = { x: 0, y: 0, k: 0.92 };
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    cam.x = rect.width / 2;
+    cam.y = rect.height / 2;
+    draw();
+  }
+  window.addEventListener("resize", resize);
+
+  function toWorld(sx, sy) {
+    return { x: (sx - cam.x) / cam.k, y: (sy - cam.y) / cam.k };
+  }
+
+  function matchesSearch(n) {
+    if (!searchQ) return true;
+    const hay = `${n.name} ${n.circle} ${n.bio}`.toLowerCase();
+    return hay.includes(searchQ);
+  }
+
+  function draw() {
+    const w = canvas.width / dpr;
+    const h = canvas.height / dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.save();
+    ctx.translate(cam.x, cam.y);
+    ctx.scale(cam.k, cam.k);
+
+    const focusId = hoveredId || selectedId;
+    const focusNbrs = new Set([focusId]);
+    edges.forEach(e => {
+      if (!activeTypes.has(e.tie_type)) return;
+      if (e.person_a_id === focusId) focusNbrs.add(e.person_b_id);
+      if (e.person_b_id === focusId) focusNbrs.add(e.person_a_id);
+    });
+
+    // Edges
+    for (const e of edges) {
+      if (!activeTypes.has(e.tie_type)) continue;
+      const a = byId.get(e.person_a_id);
+      const b = byId.get(e.person_b_id);
+      const inPath = pathResult && pathResult.edgeIds.has(e.tie_id);
+      const touchesFocus = e.person_a_id === focusId || e.person_b_id === focusId;
+      const color = (DATA.tie_meta[e.tie_type] || ["","#94a3b8"])[1];
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      if (pathResult) {
+        ctx.strokeStyle = inPath ? "#dc2626" : "#cbd5e1";
+        ctx.lineWidth = inPath ? 3.4 : 1;
+        ctx.globalAlpha = inPath ? 1 : 0.25;
+      } else {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = touchesFocus ? Math.max(2, e.strength * 0.65) : Math.max(1, e.strength * 0.35);
+        ctx.globalAlpha = touchesFocus ? 0.92 : 0.28;
+      }
+      ctx.stroke();
+    }
+
+    // Nodes
+    for (const n of nodes) {
+      const isMatch = matchesSearch(n);
+      const inPath = pathResult && pathResult.nodes.has(n.id);
+      const isFocus = n.id === selectedId || n.id === hoveredId;
+      const dimmed = pathResult ? !inPath : (!isMatch || (focusId && !focusNbrs.has(n.id)));
+
+      ctx.globalAlpha = dimmed ? 0.2 : 1;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = n.color;
+      ctx.fill();
+      ctx.lineWidth = (isFocus || inPath) ? 3 : 1.5;
+      ctx.strokeStyle = inPath ? "#dc2626" : (isFocus ? "#0f172a" : "#ffffff");
+      ctx.stroke();
+
+      ctx.font = (isFocus || inPath || n.degree >= 6) ? "bold 12px sans-serif" : "11px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = "#0f172a";
+      ctx.fillText(n.name, n.x, n.y + n.r + 3);
+    }
+    ctx.restore();
+  }
+
+  function renderSidebar() {
+    const el = document.getElementById("sidebar");
+    const blocks = [];
+
+    if (pathResult !== null) {
+      if (pathResult.hops.length === 0 && pathASel.value !== pathBSel.value) {
+        blocks.push(`<div class="panel-box"><h3>路径查询结果</h3><div style="color:var(--muted)">当前启用纽带类型下未连通。</div></div>`);
+      } else {
+        const aName = byId.get(pathASel.value)?.name || "";
+        const bName = byId.get(pathBSel.value)?.name || "";
+        const hopsHtml = pathResult.hops.map((h, i) => {
+          const [tLabel, tCol] = DATA.tie_meta[h.edge.tie_type] || [h.edge.tie_type, "#475569"];
+          const u = byId.get(h.from)?.name;
+          const v = byId.get(h.to)?.name;
+          return `<div class="hop-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <strong>第 ${i+1} 跳：${esc(u)} ↔ ${esc(v)}</strong>
+              <span class="pill" style="background:${tCol}">${esc(tLabel)}</span>
+            </div>
+            <div style="font-size:11px;color:var(--muted);margin-top:3px;">${esc(h.edge.context_label)}（${esc(h.edge.event_date || "公开核验")} · 强度 ${h.edge.strength}/5）</div>
+            <div style="font-size:11px;margin-top:3px;">${esc(h.edge.snippet)}</div>
+            ${h.edge.source_url ? `<div style="margin-top:3px;font-size:10px;"><a href="${esc(h.edge.source_url)}" target="_blank">公开来源 ↗</a></div>` : ""}
+          </div>`;
+        }).join("");
+        blocks.push(`<div class="panel-box"><h3>最短路径：${esc(aName)} → ${esc(bName)}（共 ${pathResult.hops.length} 跳）</h3>${hopsHtml}</div>`);
+      }
+    }
+
+    const n = byId.get(selectedId);
+    if (n) {
+      const myTies = edges
+        .filter(e => e.person_a_id === n.id || e.person_b_id === n.id)
+        .sort((a, b) => b.strength - a.strength);
+      const eduHtml = n.education.length
+        ? n.education.map(ed => `<div style="font-size:11px;color:var(--muted);">🎓 ${esc(ed.institution || "未公开院校")} · ${esc(ed.degree_level || "")} ${esc(ed.major || "")}</div>`).join("")
+        : "";
+      const tiesHtml = myTies.map(e => {
+        const otherId = e.person_a_id === n.id ? e.person_b_id : e.person_a_id;
+        const other = byId.get(otherId);
+        const [tLabel, tCol] = DATA.tie_meta[e.tie_type] || [e.tie_type, "#475569"];
+        return `<div class="tie-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <a href="#" data-jump="${otherId}" style="font-weight:700;color:var(--text);">${esc(other?.name)} <span style="font-weight:400;color:var(--subtle);font-size:10px;">(${esc(other?.circle)})</span></a>
+            <span class="pill" style="background:${tCol}">${esc(tLabel)} · ${e.strength}/5</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted);">${esc(e.context_label)} · ${esc(e.event_date || "—")}</div>
+          <div style="font-size:11px;">${esc(e.snippet)}</div>
+          ${e.source_url ? `<a href="${esc(e.source_url)}" target="_blank" style="font-size:10px;">来源链接 ↗</a>` : ""}
+        </div>`;
+      }).join("");
+
+      blocks.push(`<div class="panel-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <h3 style="margin:0;font-size:16px;">${esc(n.name)}</h3>
+          <span class="pill" style="background:${n.color}">${esc(n.circle)}</span>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin:4px 0;">${n.birth ? `出生：${esc(n.birth)} · ` : ""}状态：${esc(n.status || "在任")} · 纽带数：${n.degree}</div>
+        ${eduHtml}
+        <div style="font-size:12px;margin-top:6px;line-height:1.5;">${esc(n.bio)}</div>
+        ${n.source_url ? `<div style="margin-top:6px;font-size:11px;"><a href="${esc(n.source_url)}" target="_blank">公开履历来源 ↗</a></div>` : ""}
+      </div>`);
+
+      blocks.push(`<div class="panel-box"><h3>直接公开纽带（${myTies.length} 条，点击人名跳转）</h3>${tiesHtml}</div>`);
+    }
+
+    el.innerHTML = blocks.join("");
+    el.querySelectorAll("[data-jump]").forEach(a => {
+      a.onclick = (ev) => {
+        ev.preventDefault();
+        selectedId = a.dataset.jump;
+        renderSidebar();
+        draw();
+      };
+    });
+  }
+
+  // Mouse interactions
+  let dragging = false, dragStart = { x: 0, y: 0 }, camStart = { x: 0, y: 0 }, moved = false;
+  function hitTest(sx, sy) {
+    const p = toWorld(sx, sy);
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      const dx = p.x - n.x, dy = p.y - n.y;
+      if (dx * dx + dy * dy <= (n.r + 5) * (n.r + 5)) return n;
+    }
+    return null;
+  }
+  canvas.addEventListener("mousedown", e => {
+    dragging = true; moved = false;
+    dragStart = { x: e.offsetX, y: e.offsetY };
+    camStart = { x: cam.x, y: cam.y };
+  });
+  window.addEventListener("mousemove", e => {
+    const rect = canvas.getBoundingClientRect();
+    const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+    if (dragging) {
+      const dx = sx - dragStart.x, dy = sy - dragStart.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+      cam.x = camStart.x + dx; cam.y = camStart.y + dy;
+      draw();
+    } else if (sx >= 0 && sy >= 0 && sx <= rect.width && sy <= rect.height) {
+      const h = hitTest(sx, sy);
+      const next = h ? h.id : null;
+      if (next !== hoveredId) { hoveredId = next; canvas.style.cursor = h ? "pointer" : "grab"; draw(); }
+    }
+  });
+  window.addEventListener("mouseup", e => {
+    if (!dragging) return;
+    dragging = false;
+    if (!moved) {
+      const rect = canvas.getBoundingClientRect();
+      const h = hitTest(e.clientX - rect.left, e.clientY - rect.top);
+      if (h) { selectedId = h.id; renderSidebar(); draw(); }
+    }
+  });
+  canvas.addEventListener("wheel", e => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.1 : 0.91;
+    const before = toWorld(e.offsetX, e.offsetY);
+    cam.k = Math.max(0.35, Math.min(2.6, cam.k * factor));
+    cam.x = e.offsetX - before.x * cam.k;
+    cam.y = e.offsetY - before.y * cam.k;
+    draw();
+  }, { passive: false });
+
+  // Controls
+  document.getElementById("searchBox").addEventListener("input", e => {
+    searchQ = e.target.value.trim().toLowerCase();
+    draw();
+  });
+  document.getElementById("findPathBtn").onclick = () => {
+    const res = computeShortestPath(pathASel.value, pathBSel.value);
+    pathResult = res || { nodes: new Set(), edgeIds: new Set(), hops: [] };
+    renderSidebar();
+    draw();
+  };
+  document.getElementById("clearPathBtn").onclick = () => {
+    pathResult = null;
+    renderSidebar();
+    draw();
+  };
+  document.getElementById("exportCsv").onclick = () => {
+    const csvEsc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const header = ["tie_id","人物A","人物B","纽带类型","强度(1-5)","日期","场景标签","公开依据","来源URL"];
+    const lines = [header.map(csvEsc).join(",")];
+    edges.forEach(e => {
+      lines.push([e.tie_id, byId.get(e.person_a_id)?.name, byId.get(e.person_b_id)?.name, e.tie_type, e.strength, e.event_date, e.context_label, e.snippet, e.source_url].map(csvEsc).join(","));
+    });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" }));
+    a.download = "yangpu_person_ties_public.csv";
+    a.click();
+  };
+
+  resize();
+  renderSidebar();
+</script>
+</body>
+</html>

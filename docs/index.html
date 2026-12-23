@@ -17,6 +17,8 @@
       --success: #16a34a;
       --amber: #d97706;
       --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
     }
     * { box-sizing: border-box; }
     body {
@@ -112,6 +114,7 @@
       white-space: nowrap;
     }
     .pill-main { background: var(--accent-soft); color: var(--accent); }
+    .pill-yp { background: var(--purple-soft); color: var(--purple); }
     .pill-risk { background: var(--amber-soft); color: var(--amber); }
     .pill-time { background: #ecfdf5; color: var(--success); }
     .pill-arch { background: #f1f5f9; color: var(--muted); }
@@ -132,7 +135,7 @@
 <body>
   <div class="wrap">
     <header>
-      <span class="badge">数据基线：2026-12-23（Phase 4A 深度穿透 + Phase 4B 人物网已同步）</span>
+      <span class="badge">数据基线：2026-12-23（已新增杨浦人物关系纽带子图 · 41人/59条纽带）</span>
       <h1>上海市组织架构与公开任免关系图谱</h1>
       <p class="subtitle">基于公开政务、人大任免、公开招投标、财政处罚公告与上市公司定期报告梳理的可溯源治理分析底座。</p>
     </header>
@@ -143,12 +146,12 @@
         <div class="label">图谱节点（230机构 + 18岗位 + 6模拟项目）</div>
       </div>
       <div class="stat">
-        <div class="num">200 / 230</div>
-        <div class="label">一把手已核验（87.0%，含 11 条变动）</div>
+        <div class="num">41 人 / 59 纽带</div>
+        <div class="label">杨浦人物关系子图（7 类公开纽带 / 支持最短路径）</div>
       </div>
       <div class="stat">
-        <div class="num">246 / 281</div>
-        <div class="label">Phase 4B 规范化人物与 10 年履历（20 条轨迹 / 33 对共事）</div>
+        <div class="num">277 / 285</div>
+        <div class="label">全库规范化人物与 10 年公开履历记录</div>
       </div>
       <div class="stat">
         <div class="num">24 笔 / 60.58 亿</div>
@@ -157,12 +160,20 @@
     </section>
 
     <main class="grid">
+      <a class="card" href="./yangpu_person_network.html">
+        <div class="card-top">
+          <h2>杨浦区人物关系纽带子图（新增 · 最短路径查询）</h2>
+          <span class="pill pill-yp">41 人 · 59 纽带</span>
+        </div>
+        <p>覆盖十二届杨浦区委常委与副区长、同济科技/杨浦滨江/杨浦城投/卫百辛高管、高校规划专家、中标国企民企法人与重复评标专家周翔；支持按 7 类纽带筛选，一键查询任意两人隔了几跳及每跳公开依据。</p>
+      </a>
+
       <a class="card" href="./shanghai_org_graph_v2.html">
         <div class="card-top">
           <h2>交互式组织架构图谱（v2 主图谱 · 已同步 Phase 2–4A/4B）</h2>
           <span class="pill pill-main">推荐入口</span>
         </div>
-        <p>保留 254 节点干净画布，增量挂载 12 个琥珀外环高亮节点与一键筛选；点击任意节点可在右侧详情栏直接穿透查看 10 年跨岗履历/共事网络、关联真实招投标与 R1–R10 深度合规线索（含工商处罚、跨集团董监高与纪检窗口）。</p>
+        <p>保留 254 节点干净画布，增量挂载 12 个琥珀外环高亮节点与一键筛选；点击任意节点可在右侧详情栏直接穿透查看 10 年跨岗履历/共事网络、关联真实招投标与 R1–R10 深度合规线索。</p>
       </a>
 
       <a class="card" href="./shanghai_risk_dashboard.html">
@@ -170,15 +181,15 @@
           <h2>公开招投标与合规风控实测看板（Phase 4A / 4B）</h2>
           <span class="pill pill-risk">24 笔真实标段 · R1–R10</span>
         </div>
-        <p>聚焦杨浦区（n=12）与上海城投（n=11）切口，新增 R8 中标人/代理行政处罚预警、R9 跨集团监事会主席交叉任职与法定关联方披露、R10 公开纪检时间窗回溯，并同步更新 R6 调任前后份额突变率及 24 笔真实标段检索与 CSV 导出。</p>
+        <p>聚焦杨浦区（n=12）与上海城投（n=11）切口，提供 R8 中标人/代理行政处罚预警、R9 跨集团监事会主席交叉任职与法定关联方披露、R10 公开纪检时间窗回溯及 R6 份额突变率对比。</p>
       </a>
 
       <a class="card" href="./shanghai_tenure_timeline.html">
         <div class="card-top">
           <h2>关键人员履历时间轴、流转与共事看板（Phase 2 / 4B）</h2>
-          <span class="pill pill-time">281 条履历</span>
+          <span class="pill pill-time">285 条履历</span>
         </div>
-        <p>全量整合 246 位规范化人员、281 条 10 年公开履历（含 20 条跨岗/政企流转轨迹与 33 对共事重叠网络），支持板块/状态筛选与 CSV 导出。</p>
+        <p>全量整合 277 位规范化人员、285 条 10 年公开履历（含跨岗/政企流转轨迹与共事重叠网络），支持板块/状态筛选与 CSV 导出。</p>
       </a>
 
       <a class="card" href="./shanghai_org_graph.html">
@@ -191,7 +202,7 @@
     </main>
 
     <footer>
-      合规说明：本项目仅整理公开政务、招投标、财政处罚与上市公司定期报告信息；图谱中 6 个项目节点为流程演示用脱敏模拟数据，Phase 4A/4B 看板中的规则输出仅为客观关联线索（Audit Leads），不构成违法违纪定性。
+      合规说明：本项目仅整理公开政务、招投标、财政处罚与上市公司定期报告信息；`person_relations` 私有敏感表保持 0 行，图谱中 6 个项目节点为流程演示用脱敏模拟数据，规则输出仅为客观关联线索（Audit Leads），不构成违法违纪定性。
     </footer>
   </div>
 </body>
