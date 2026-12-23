@@ -60,6 +60,8 @@
 - [x] **统一数据存储层（SQLite）与多跳查询 CLI**：
   - 新增 `scripts/build_sqlite_db.py`，原子生成 `data/shanghai_org_graph.db`（6 张基础表 + 12 个索引 + 5 个分析视图，含 `PRAGMA foreign_key_check` 校验）；
   - 新增只读查询工具 `scripts/query_graph.py`，支持 `summary` / `vacant` / `search` / `chain` / `neighbors --hops N` / `person` / `sql`（支持 `--json` 输出）。
+- [x] **Phase 2 Schema 升级文档与人员履历规范定稿**：
+  - 新增 `docs/SCHEMA_PHASE2.md`、`schemas/phase2_migration.sql`、`schemas/person_career_record.schema.json`、`schemas/sample_person_career.json`，定义 5 张增量表与 3 个分析视图（`v_person_career_timeline`、`v_cotenure_pairs`、`v_revolving_door_candidates`），并在临时库副本完成 DDL 与外键校验。
 
 ### 待完成（按优先级建议）
 - [ ] **剩余 30 个长尾节点补采（可选）**：
