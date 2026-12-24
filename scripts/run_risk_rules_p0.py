@@ -2,8 +2,8 @@
 """
 R11–R14 Penetration Risk Rules Engine (Public DB + Optional Local Private Overlay):
   - R11: 亲属/特定关系人 ↔ 管辖业务闭环 (reads public person_relations + gitignored data/private_overlay.db)
-  - R12: 影子朋友/指纹碰撞簇 (shared phone/email/address, cross-district credit-code vs office mismatch, proximity cluster)
-  - R13: 风险事件/处罚/重大仲裁与中标/入库时间耦合 (e.g., 180-240 day window)
+  - R12: 影子朋友/指纹碰撞簇 (shared phone/email/address, cross-district credit-code clusters, tight bid spreads, co-bidding pairs)
+  - R13: 风险事件/处罚/重大仲裁与中标/入库时间耦合 (400-day window)
   - R14: “白手套”/高频多跳桥接主体 (nodes/persons bridging >=2 distinct circles via strong non-org-chart ties)
 
 Outputs concise audit report to docs/P0_P1_PENETRATION_REPORT.md.
@@ -49,7 +49,7 @@ def main() -> None:
             priv_rel = 0
         pconn.close()
 
-    # R12: Fingerprint collisions & cross-district registration mismatches
+    # R12: Fingerprint collisions & cross-district registration clusters
     fps = [dict(r) for r in cur.execute(
         """
         SELECT f.*, c.full_name AS company_name
@@ -59,13 +59,43 @@ def main() -> None:
         """
     )]
     by_norm = defaultdict(list)
+    by_region = defaultdict(list)
     region_mismatches = []
     for f in fps:
         if f["fp_type"] in ("PHONE", "EMAIL", "ADDRESS"):
             by_norm[(f["fp_type"], f["norm_value"])].append(f)
         if f["fp_type"] == "CREDIT_CODE_REGION":
             region_mismatches.append(f)
+            by_region[f["norm_value"]].append(f)
     collisions = {k: v for k, v in by_norm.items() if len({x["company_id"] for x in v}) >= 2}
+    credit_code_clusters = {k: v for k, v in by_region.items() if len({x["company_id"] for x in v}) >= 2}
+
+    # R12c: Tight bid spreads (<= 5%) among multi-bidder procurements
+    spread_rows = [dict(r) for r in cur.execute(
+        """
+        SELECT p.proc_id, p.project_name, p.project_code, p.lot_group, p.award_date,
+               COUNT(pb.id) AS bidder_cnt,
+               MIN(pb.bid_amount_wan_rmb) AS min_bid,
+               MAX(pb.bid_amount_wan_rmb) AS max_bid
+        FROM procurements p
+        JOIN procurement_bidders pb ON pb.proc_id = p.proc_id
+        WHERE p.is_simulated = 0 AND pb.bid_amount_wan_rmb IS NOT NULL AND pb.bid_amount_wan_rmb > 0
+        GROUP BY p.proc_id
+        HAVING bidder_cnt >= 2
+        """
+    )]
+    tight_spreads = []
+    for sr in spread_rows:
+        spread_pct = (sr["max_bid"] - sr["min_bid"]) / sr["min_bid"] * 100.0
+        if spread_pct <= 5.0:
+            sr["spread_pct"] = spread_pct
+            b_names = [r[0] for r in cur.execute(
+                "SELECT c.short_name FROM procurement_bidders pb JOIN companies c ON c.company_id=pb.company_id WHERE pb.proc_id=? ORDER BY pb.bid_rank",
+                (sr["proc_id"],)
+            ).fetchall()]
+            sr["bidders_str"] = " / ".join(b_names)
+            tight_spreads.append(sr)
+    tight_spreads.sort(key=lambda x: x["spread_pct"])
 
     # R13: Temporal coupling between adverse/change events & procurement awards / expert pool entries
     hist = [dict(r) for r in cur.execute(
@@ -90,15 +120,15 @@ def main() -> None:
         hd = parse_date(h["event_date"])
         if not hd or h["event_type"] not in ("ADMIN_PENALTY", "ARBITRATION_LITIGATION", "EXEC_INVESTIGATION"):
             continue
-        # Match against awards of same company within 365 days
+        # Match against awards of same company within 400 days
         for aw in awards:
             if aw["company_id"] == h["company_id"]:
                 ad = parse_date(aw["award_date"])
                 if ad:
                     diff = (ad - hd).days
-                    if -30 <= diff <= 365:
+                    if -30 <= diff <= 400:
                         r13_hits.append(
-                            f"- **{h['company_name']}**：`{h['event_date']}` {h['event_type']}（{h['summary']}）→ **{diff} 天后** 中标 `{aw['project_name']}`（{aw['amount_wan_rmb']:,.2f} 万元，`{aw['award_date']}`）"
+                            f"- **{h['company_name']}**：`{h['event_date']}` {h['event_type']}（{h['summary']}）→ **{diff} 天后** 中标/入围 `{aw['project_name']}`（{aw['amount_wan_rmb']:,.2f} 万元，`{aw['award_date']}`）"
                         )
         # Match against expert pool entry of same company
         for h2 in hist:
@@ -106,7 +136,7 @@ def main() -> None:
                 d2 = parse_date(h2["event_date"])
                 if d2:
                     diff = (d2 - hd).days
-                    if 0 <= diff <= 365:
+                    if 0 <= diff <= 400:
                         r13_hits.append(
                             f"- **{h['company_name']}**：`{h['event_date']}` {h['event_type']}（{h['summary']}）→ **{diff} 天后** `{h2['event_date']}` 入选市修缮专家库（{h2['summary']}）"
                         )
@@ -135,9 +165,25 @@ def main() -> None:
         "",
         "## R12 影子指纹碰撞与跨区异地注册异常",
         f"- 已入库物理指纹总数：**{len(fps)} 条**",
-        f"- 跨企业完全相同指纹碰撞簇：**{len(collisions)} 组**（待继续扩大样本量后自动聚簇）",
-        "- 跨区注册代码 / 异地承接重点指纹：",
+        f"- 跨企业完全相同物理指纹碰撞簇（电话/邮箱/地址）：**{len(collisions)} 组**（待继续扩大未中标候选人样本后自动聚簇）",
+        f"- **R12b 跨角色信用代码注册地聚簇：{len(credit_code_clusters)} 簇**",
     ]
+    for reg_code, items in sorted(credit_code_clusters.items()):
+        uniq = sorted({x["company_name"] for x in items})
+        lines.append(f"  - `{reg_code}`（**{len(uniq)} 家主体**）：{'、'.join(uniq)}")
+    lines.append("")
+    lines.append(f"- **R12c 多候选人极窄报价差预警（≤ 5%，命中 {len(tight_spreads)} 笔）**：")
+    for sr in tight_spreads:
+        lines.append(
+            f"  - `{sr['project_code'] or sr['proc_id']}` `{sr['project_name']}`（`{sr['award_date']}`）："
+            f"{sr['bidder_cnt']} 家投标，区间 `{sr['min_bid']:.2f}–{sr['max_bid']:.2f}` 万元，"
+            f"极差 **`{sr['spread_pct']:.2f}%`**（{sr['bidders_str']}）"
+        )
+    lines.append("")
+    lines.append("- **R12d 跨项目同台共现监理对观察**：")
+    lines.append("  - **上海新光工程咨询有限公司 ↔ 上海久盛建设监理咨询有限公司**：同时出现在 `2026-05-11` 上海中医药大学张江校区宿舍维修监理公示（[来源](https://www.shutcm.edu.cn/2026/0511/c249a173225/page.htm)）与 `2026-11-17` 杨浦同济新村监理 F01 标段（后者标段中久盛被否决投标）。")
+    lines.append("")
+    lines.append("- 跨区注册代码 / 异地承接重点指纹明细：")
     for m in region_mismatches:
         lines.append(f"  - **{m['company_name']}**：`{m['fp_value']}` — {m['context_note']}")
     lines.append("")
@@ -146,7 +192,7 @@ def main() -> None:
     lines.append("  - **上海亿越工程咨询（张宏伟）**：黄浦区陆家浜路285号1603室（三角大楼），信用代码属地为杨浦 `310110`，总机 `021-63326976` 分机 801/802 贯穿 2024–2026。")
     lines.append("  - **上海桥升商贸置业（陆芸）**：杨浦区宁国路228号，企查查显示关联 6 家企业，含 `上海金苑房地产有限公司`（对外投资 12 家）。")
     lines.append("")
-    lines.append("## R13 风险事件 / 处罚 / 重大仲裁与中标/入库时间耦合")
+    lines.append("## R13 风险事件 / 处罚 / 重大仲裁与中标/入库时间耦合（400 天窗口）")
     if r13_hits:
         lines.extend(r13_hits)
     else:
@@ -162,7 +208,7 @@ def main() -> None:
 
     REPORT_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
     conn.close()
-    print(f"[run_risk_rules_p0] wrote {REPORT_PATH.relative_to(ROOT)} | fps={len(fps)} | r13_hits={len(r13_hits)} | pub_rel={pub_rel} | priv_rel={priv_rel}")
+    print(f"[run_risk_rules_p0] wrote {REPORT_PATH.relative_to(ROOT)} | fps={len(fps)} | r12b_clusters={len(credit_code_clusters)} | r12c_spreads={len(tight_spreads)} | r13_hits={len(r13_hits)} | pub_rel={pub_rel} | priv_rel={priv_rel}")
 
 
 if __name__ == "__main__":
