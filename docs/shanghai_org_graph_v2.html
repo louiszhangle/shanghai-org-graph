@@ -1015,6 +1015,25 @@
       const _origSelectNode = selectNode;
       selectNode = function(id, centerOnGraph = false) {
         _origSelectNode(id, centerOnGraph);
+        try {
+          if (id) {
+            const p = document.getElementById("detailPanel");
+            const nd = (typeof nodes !== "undefined" ? nodes.find(x => x.id === id) : null);
+            const kw = nd ? (nd.short_name || nd.name || "").replace("上海市", "").replace("委员会", "").replace("人民政府", "").slice(0, 6) : "";
+            if (p && !p.querySelector(".p0-jump-link")) {
+              const btn = document.createElement("a");
+              btn.className = "p0-jump-link";
+              btn.href = "./shanghai_person_network.html" + (kw ? "?focus=" + encodeURIComponent(kw) : "");
+              btn.style.cssText = "display:inline-flex;align-items:center;gap:4px;margin:8px 0 4px;padding:5px 10px;border-radius:7px;background:#2563eb;color:#fff;font-size:12px;font-weight:600;text-decoration:none;";
+              btn.textContent = "穿透关联人与利益链 ↗";
+              const body = p.querySelector("#detailContent") || p;
+              body.insertBefore(btn, body.firstChild);
+            } else if (p) {
+              const btn = p.querySelector(".p0-jump-link");
+              if (btn) btn.href = "./shanghai_person_network.html" + (kw ? "?focus=" + encodeURIComponent(kw) : "");
+            }
+          }
+        } catch (_e) {}
         const wrap = ensurePhase3Container();
         if (!id || !PHASE3_OVERLAY.by_org[id]) {
           wrap.classList.add("hidden");

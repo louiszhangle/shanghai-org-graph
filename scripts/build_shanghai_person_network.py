@@ -31,6 +31,7 @@ TIE_META = {
     "ALUMNI": ("校友/党校同校", "#10b981"),
     "BIZ_LINK": ("招投标甲乙方/代理", "#ea580c"),
     "ASSOCIATION": ("条线归口/协会", "#94a3b8"),
+    "PRIVATE_LOCAL": ("本地私有叠加（亲属/朋友）", "#be123c"),
 }
 
 
@@ -244,6 +245,8 @@ def render_html(data: dict) -> str:
       <a class="btn" href="./index.html">项目主页</a>
       <a class="btn" href="./shanghai_org_graph_v2.html">v2 组织图谱</a>
       <a class="btn" href="./shanghai_risk_dashboard.html">风控看板</a>
+      <button id="loadPrivateBtn" class="btn" title="仅在本地浏览器内存中读取 private_relations_template.csv，绝不上传或写入仓库">叠加本地私有包</button>
+      <input id="privateFileInput" type="file" accept=".csv" style="display:none;" />
       <button id="exportCsv" class="btn">导出 CSV</button>
     </nav>
   </header>
@@ -670,6 +673,70 @@ def render_html(data: dict) -> str:
     a.download = "shanghai_person_ties_public_all.csv";
     a.click();
   }};
+
+
+  // Support ?focus=<keyword> jump from shanghai_org_graph_v2.html
+  try {{
+    const focusParam = new URLSearchParams(window.location.search).get("focus");
+    if (focusParam) {{
+      const q = focusParam.trim().toLowerCase();
+      document.getElementById("searchBox").value = focusParam;
+      searchQ = q;
+      const hit = nodes.find(n => `${{n.name}} ${{n.note}} ${{n.bio}}`.toLowerCase().includes(q));
+      if (hit) selectedId = hit.id;
+    }}
+  }} catch (_e) {{}}
+
+  // Local-only private CSV overlay (reads purely in browser memory, never uploaded!)
+  const loadBtn = document.getElementById("loadPrivateBtn");
+  const privInput = document.getElementById("privateFileInput");
+  if (loadBtn && privInput) {{
+    loadBtn.onclick = () => privInput.click();
+    privInput.onchange = (ev) => {{
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {{
+        const lines = String(reader.result || "").split(/\r?\n/).filter(l => l.trim());
+        let added = 0;
+        for (let i = 1; i < lines.length; i++) {{
+          const parts = lines[i].split(",").map(x => x.trim().replace(/^"|"$/g, ""));
+          if (parts.length < 3 || !parts[0] || !parts[1]) continue;
+          const [nameA, nameB, relType, conf, relComp, note] = parts;
+          const findOrMake = (nm) => {{
+            let ex = nodes.find(n => n.name === nm);
+            if (!ex) {{
+              ex = {{
+                id: "priv_" + nm, name: nm, birth: "", status: "私有叠加", note: relComp || "本地私有节点",
+                bio: note || "来自本地私有叠加 CSV（仅当前浏览器内存可见）", source_url: "",
+                circle: "本地私有叠加", color: "#be123c", degree: 0, strong_degree: 0, cross_circles: 1,
+                education: [], career: [], x: (Math.random()-0.5)*160, y: (Math.random()-0.5)*160, vx: 0, vy: 0, r: 9
+              }};
+              nodes.push(ex); byId.set(ex.id, ex);
+              pathASel.add(new Option(`${{ex.name}} (私有)`, ex.id));
+              pathBSel.add(new Option(`${{ex.name}} (私有)`, ex.id));
+            }}
+            return ex;
+          }};
+          const a = findOrMake(nameA), b = findOrMake(nameB);
+          edges.push({{
+            tie_id: "priv_e_" + i, person_a_id: a.id, person_b_id: b.id, tie_type: "PRIVATE_LOCAL",
+            strength: 5, event_date: "私有核验", context_label: `私有关系: ${{relType}}${{relComp ? " · " + relComp : ""}}`,
+            snippet: `${{conf || "UNVERIFIED_LEAD"}} | ${{note || "仅本地内存叠加"}}`, source_url: ""
+          }});
+          a.degree++; a.strong_degree++; b.degree++; b.strong_degree++;
+          added++;
+        }}
+        activeTypes.add("PRIVATE_LOCAL");
+        DATA.summary.tie_counts["PRIVATE_LOCAL"] = (DATA.summary.tie_counts["PRIVATE_LOCAL"] || 0) + added;
+        renderChips();
+        renderSidebar();
+        draw();
+        alert(`已在本地浏览器内存中叠加 ${{added}} 条私有关系（未上传服务器、未写入仓库）。`);
+      }};
+      reader.readAsText(file, "utf-8");
+    }};
+  }}
 
   resize();
   renderSidebar();

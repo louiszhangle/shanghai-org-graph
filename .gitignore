@@ -13,3 +13,10 @@ venv/
 *.swo
 .vscode/
 .idea/
+
+# Private local-only relationship overlay (NEVER commit to GitHub)
+data/private_overlay.db
+data/private_overlay*.db
+data/private_*.csv
+data/private_*.json
+private_relations_local.csv
