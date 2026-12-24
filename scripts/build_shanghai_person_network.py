@@ -96,8 +96,13 @@ def load_data() -> dict:
         ctext = " ".join(f"{c['org_name_raw']} {c['role']}" for c in careers)
         circle, color = classify_circle(pid, r["public_bio_summary"] or "", r["disambiguation_note"] or "", ctext)
         circle_of[pid] = circle
+        is_risk = (
+            (r["current_status"] or "") == "被查/处分"
+            or pid in {"city_p_zhang_huizhong", "per_0076", "per_0060", "per_0088", "yp_p_zhang_hongwei", "yp_p_lu_yun", "yp_p_wei_chang"}
+        )
         persons.append({
             "id": pid,
+            "risk_flag": is_risk,
             "name": r["full_name"],
             "birth": r["birth_year_month"] or "",
             "status": r["current_status"] or "",
@@ -255,6 +260,7 @@ def render_html(data: dict) -> str:
     <input id="searchBox" class="input" type="text" placeholder="搜索人名/机构/圈层..." style="width:145px;" />
     <button id="strongOnlyBtn" class="btn btn-active" title="隐藏常规条线归口边，仅突出真实共事/签约/校友/招投标/评标纽带">强关系穿透</button>
     <button id="yangpuOnlyBtn" class="btn" title="仅显示杨浦区生态圈及其直接关联人物">仅看杨浦</button>
+    <button id="riskOnlyBtn" class="btn" style="color:#b91c1c;border-color:#fca5a5;" title="高亮被查/双开/处罚/代理关联焦点人物及其一跳邻域">⚠ 合规/涉查焦点</button>
     <button id="boardBtn" class="btn">跨圈层桥接榜</button>
     <select id="pathA" class="select" style="max-width:140px;"></select>
     <span style="color:var(--subtle)">→</span>
@@ -281,6 +287,7 @@ def render_html(data: dict) -> str:
   const activeTypes = new Set(Object.keys(DATA.tie_meta).filter(k => k !== "ASSOCIATION"));
   let strongOnly = true;
   let yangpuOnly = false;
+  let riskOnly = false;
   let showBoard = false;
   let selectedId = "per_0119"; // 杭迎伟 (bridges Pudong + SCG + Chengtou + Yangpu + Xuhui + Hongkou + Songjiang + Tunnel Co.)
   let hoveredId = null;
@@ -468,6 +475,7 @@ def render_html(data: dict) -> str:
 
     const focusId = hoveredId || selectedId;
     const focusNbrs = new Set([focusId]);
+    if (riskOnly) nodes.filter(x => x.risk_flag).forEach(x => focusNbrs.add(x.id));
     edges.forEach(e => {{
       if (!activeTypes.has(e.tie_type)) return;
       if (e.person_a_id === focusId) focusNbrs.add(e.person_b_id);
@@ -498,10 +506,10 @@ def render_html(data: dict) -> str:
     }}
 
     for (const n of nodes) {{
-      const isMatch = matchesSearch(n);
+      const isMatch = (riskOnly ? (n.risk_flag || focusNbrs.has(n.id)) : matchesSearch(n));
       const inPath = pathResult && pathResult.nodes.has(n.id);
       const isFocus = n.id === selectedId || n.id === hoveredId;
-      const visible = pathResult ? inPath : (isMatch && (n.strong_degree > 0 || !strongOnly || isFocus || focusNbrs.has(n.id)));
+      const visible = pathResult ? inPath : (isMatch && (riskOnly ? (n.risk_flag || focusNbrs.has(n.id)) : (n.strong_degree > 0 || !strongOnly || isFocus || focusNbrs.has(n.id))));
       ctx.globalAlpha = pathResult ? (inPath ? 1 : 0.12) : (visible ? (focusId && !focusNbrs.has(n.id) ? 0.3 : 1) : 0.08);
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
@@ -510,8 +518,15 @@ def render_html(data: dict) -> str:
       ctx.lineWidth = (isFocus || inPath) ? 2.6 : 1;
       ctx.strokeStyle = inPath ? "#dc2626" : (isFocus ? "#0f172a" : "#ffffff");
       ctx.stroke();
+      if (n.risk_flag) {{
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r + 3.5, 0, Math.PI * 2);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#dc2626";
+        ctx.stroke();
+      }}
 
-      if (isFocus || inPath || (n.strong_degree >= 5 && cam.k > 0.6) || (searchQ && isMatch)) {{
+      if (isFocus || inPath || n.risk_flag || (n.strong_degree >= 5 && cam.k > 0.6) || (searchQ && isMatch)) {{
         ctx.font = (isFocus || inPath) ? "bold 12px sans-serif" : "10px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
@@ -565,7 +580,7 @@ def render_html(data: dict) -> str:
       const eduHtml = n.education.map(ed => `<div style="font-size:11px;color:var(--muted);">🎓 ${{esc(ed.institution || "未公开")}} · ${{esc(ed.degree_level || "")}} ${{esc(ed.major || "")}}</div>`).join("");
       blocks.push(`<div class="panel-box">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-          <h3 style="margin:0;font-size:16px;">${{esc(n.name)}}</h3>
+          <h3 style="margin:0;font-size:16px;">${{esc(n.name)}}${{n.risk_flag ? ` <span style="font-size:10px;background:#fee2e2;color:#b91c1c;padding:1px 6px;border-radius:999px;vertical-align:middle;">⚠ 合规/涉查焦点</span>` : ""}}</h3>
           <span class="pill" style="background:${{n.color}}">${{esc(n.circle)}}</span>
         </div>
         <div style="font-size:11px;color:var(--muted);margin:4px 0;">跨 ${{n.cross_circles}} 个圈层 · 强关系 ${{n.strong_degree}} · 总纽带 ${{n.degree}}</div>
@@ -651,6 +666,7 @@ def render_html(data: dict) -> str:
     renderChips();
     draw();
   }};
+  document.getElementById("riskOnlyBtn").onclick = (e) => {{ riskOnly = !riskOnly; e.currentTarget.classList.toggle("btn-active", riskOnly); if (riskOnly) {{ const f = nodes.find(x => x.risk_flag); if (f) selectedId = f.id; }} renderSidebar(); draw(); }};
   document.getElementById("yangpuOnlyBtn").onclick = (e) => {{ yangpuOnly = !yangpuOnly; e.currentTarget.classList.toggle("btn-active", yangpuOnly); draw(); }};
   document.getElementById("boardBtn").onclick = () => {{ showBoard = !showBoard; renderSidebar(); }};
   document.getElementById("searchBox").addEventListener("input", e => {{ searchQ = e.target.value.trim().toLowerCase(); draw(); }});
